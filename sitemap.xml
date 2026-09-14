@@ -2,18 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://fperezies.github.com/4ESO-Digitalizacion/index.html</loc>
-         <lastmod>2026-09-10</lastmod>
+         <lastmod>2026-09-14</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/4ESO-Digitalizacion/HIDDEN/0.presentacion-inicial-digitalizaicon.html</loc>
-         <lastmod>2026-09-10</lastmod>
+         <lastmod>2026-09-14</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/4ESO-Digitalizacion/UD01/index.html</loc>
-         <lastmod>2026-09-10</lastmod>
+         <lastmod>2026-09-14</lastmod>
     </url>
     <url>
-         <loc>https://fperezies.github.com/4ESO-Digitalizacion/UD01/Tareas/Actividad%20comparaci%C3%B3n%20de%20m%C3%B3viles.html</loc>
-         <lastmod>2026-09-10</lastmod>
+         <loc>https://fperezies.github.com/4ESO-Digitalizacion/UD01/1.Introduccion.informatica.html</loc>
+         <lastmod>2026-09-14</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/4ESO-Digitalizacion/UD01/2.arquitectura.ordenador.html</loc>
+         <lastmod>2026-09-14</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/4ESO-Digitalizacion/UD01/Tareas/Estudio%20comparativo%20de%20tel%C3%A9fonos.html</loc>
+         <lastmod>2026-09-14</lastmod>
     </url>
 </urlset>
