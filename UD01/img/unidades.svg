@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Escalera de unidades de información</title>
+  <rect width="900" height="340" rx="16" fill="#FFFDF7"/>
+  <text x="450" y="34" font-size="19" font-weight="700" fill="#263238" text-anchor="middle">Cada escalón es unas mil veces mayor que el anterior</text>
+  <g text-anchor="middle">
+    <rect x="25" y="250" width="130" height="70" rx="10" fill="#ECEFF1" stroke="#90A4AE" stroke-width="2"/>
+    <text x="90" y="277" font-size="17" font-weight="700" fill="#263238">bit</text><text x="90" y="297" font-size="12" fill="#546E7A">un 0 o un 1</text><text x="90" y="313" font-size="18">💡</text>
+
+    <rect x="170" y="215" width="130" height="105" rx="10" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text x="235" y="242" font-size="17" font-weight="700" fill="#0D47A1">Byte (B)</text><text x="235" y="262" font-size="12" fill="#546E7A">8 bits</text><text x="235" y="280" font-size="12" fill="#546E7A">una letra</text><text x="235" y="306" font-size="20">🔤</text>
+
+    <rect x="315" y="180" width="130" height="140" rx="10" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+    <text x="380" y="207" font-size="17" font-weight="700" fill="#1B5E20">Kilobyte (KB)</text><text x="380" y="227" font-size="12" fill="#546E7A">1000 bytes</text><text x="380" y="245" font-size="12" fill="#546E7A">un texto corto</text><text x="380" y="290" font-size="24">📄</text>
+
+    <rect x="460" y="140" width="130" height="180" rx="10" fill="#FFF8E1" stroke="#FFB300" stroke-width="2"/>
+    <text x="525" y="167" font-size="17" font-weight="700" fill="#E65100">Megabyte (MB)</text><text x="525" y="187" font-size="12" fill="#546E7A">1000 KB</text><text x="525" y="205" font-size="12" fill="#546E7A">una foto: 3–4 MB</text><text x="525" y="270" font-size="28">📸</text>
+
+    <rect x="605" y="100" width="130" height="220" rx="10" fill="#FFF3E0" stroke="#FB8C00" stroke-width="2"/>
+    <text x="670" y="127" font-size="17" font-weight="700" fill="#E65100">Gigabyte (GB)</text><text x="670" y="147" font-size="12" fill="#546E7A">1000 MB</text><text x="670" y="165" font-size="12" fill="#546E7A">una película en HD</text><text x="670" y="250" font-size="32">🎬</text>
+
+    <rect x="750" y="60" width="130" height="260" rx="10" fill="#F3E5F5" stroke="#8E24AA" stroke-width="2"/>
+    <text x="815" y="87" font-size="17" font-weight="700" fill="#4A148C">Terabyte (TB)</text><text x="815" y="107" font-size="12" fill="#546E7A">1000 GB</text><text x="815" y="125" font-size="12" fill="#546E7A">un disco grande</text><text x="815" y="230" font-size="36">💽</text>
+  </g>
+  <text x="40" y="80" font-size="13" fill="#546E7A">En base 2, cada escalón es ×1024:</text>
+  <text x="40" y="100" font-size="13" fill="#546E7A">KiB, MiB, GiB, TiB.</text>
+</svg>

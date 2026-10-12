@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador del ciclo de instrucción</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A; --acento: #E65100;
+    --cpu: #FFF3E0; --ram: #E3F2FD; --activo: #FFEB3B;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 980px; margin: 0 auto; padding: 12px 16px 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 4px 0; }
+  button, select { font: inherit; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 10px; padding: 6px 12px; font-weight: 700; color: var(--texto); }
+  button.principal { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .controles { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .maquina { display: grid; grid-template-columns: 1.2fr 70px 1fr; gap: 0; align-items: stretch; }
+  @media (max-width: 720px) { .maquina { grid-template-columns: 1fr; } .bus { min-height: 50px; } }
+  .cpu { background: var(--cpu); border: 3px solid var(--acento); border-radius: 16px; padding: 12px; }
+  .cpu h2, .ram h2, .pantalla h2 { margin: 0 0 8px; font-size: 16px; }
+  .uc { background: #fff; border: 2px solid #FB8C00; border-radius: 12px; padding: 10px; min-height: 86px; }
+  .fase { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
+  .fase span { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #ECEFF1; color: var(--suave); }
+  .fase span.on { background: var(--acento); color: #fff; }
+  .regs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .reg { background: #fff; border: 2px solid #B0BEC5; border-radius: 10px; padding: 6px; text-align: center; transition: background .2s; }
+  .reg .n { font-size: 11px; color: var(--suave); font-weight: 700; }
+  .reg .v { font: 700 20px ui-monospace, Menlo, monospace; min-height: 26px; }
+  .alu { margin-top: 10px; background: #fff; border: 2px solid #8E24AA; border-radius: 12px; padding: 8px; text-align: center; min-height: 52px; transition: background .2s; }
+  .alu .n { font-size: 12px; font-weight: 700; color: #6A1B9A; }
+  .alu .v { font: 700 18px ui-monospace, Menlo, monospace; }
+  .bus { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+  .flecha { width: 100%; height: 10px; border-radius: 5px; background: #CFD8DC; position: relative; transition: background .2s; }
+  .flecha.on { background: var(--acento); }
+  .bus small { font-size: 11px; color: var(--suave); font-weight: 700; }
+  .ram { background: var(--ram); border: 3px solid #1E88E5; border-radius: 16px; padding: 12px; }
+  .celda { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: center; margin: 3px 0; padding: 3px 6px; border-radius: 8px; background: #fff; border: 2px solid transparent; font: 14px ui-monospace, Menlo, monospace; transition: background .2s; }
+  .celda .dir { color: var(--suave); font-weight: 700; }
+  .celda input { width: 84px; font: inherit; border: 1px solid #90A4AE; border-radius: 6px; padding: 1px 4px; }
+  .celda.pc { border-color: var(--acento); }
+  .on-bg { background: var(--activo) !important; }
+  .pantalla { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .pantalla { grid-template-columns: 1fr; } }
+  .monitor { background: #263238; color: #A5D6A7; border-radius: 12px; padding: 10px 12px; font: 20px ui-monospace, Menlo, monospace; min-height: 60px; }
+  .explica { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.45; min-height: 60px; }
+  .leyenda { font-size: 13px; color: var(--suave); margin-top: 8px; line-height: 1.5; }
+  code { font-family: ui-monospace, Menlo, monospace; background: rgba(0,0,0,.06); padding: 0 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Simulador del ciclo de instrucción</h1>
+    <select id="programa" aria-label="Programa">
+      <option value="0">Programa 1: sumar dos números</option>
+      <option value="1">Programa 2: calcular un descuento</option>
+    </select>
+  </header>
+  <div class="controles">
+    <button class="principal" id="paso">▶ Siguiente paso</button>
+    <button id="auto">⏩ Ejecutar solo</button>
+    <button id="reiniciar">↺ Reiniciar</button>
+    <span style="align-self:center;font-size:14px;color:#546E7A">Ciclos completados: <b id="ciclos">0</b></span>
+  </div>
+
+  <div class="maquina">
+    <div class="cpu">
+      <h2>🧠 CPU</h2>
+      <div class="uc">
+        <div class="fase"><span data-f="0">1. Buscar</span><span data-f="1">2. Decodificar</span><span data-f="2">3. Ejecutar</span><span data-f="3">4. Siguiente</span></div>
+        <div><b>Unidad de control:</b> <span id="ucTexto">Lista para empezar.</span></div>
+      </div>
+      <div class="regs">
+        <div class="reg" id="rPC"><div class="n">PC (contador de programa)</div><div class="v"></div></div>
+        <div class="reg" id="rRI"><div class="n">RI (instrucción actual)</div><div class="v"></div></div>
+        <div class="reg" id="rA"><div class="n">A (registro de datos)</div><div class="v"></div></div>
+      </div>
+      <div class="alu" id="alu"><div class="n">ALU (cálculos)</div><div class="v" id="aluV">—</div></div>
+    </div>
+    <div class="bus">
+      <small>bus de direcciones</small><div class="flecha" id="busDir"></div>
+      <small>bus de datos</small><div class="flecha" id="busDat"></div>
+    </div>
+    <div class="ram">
+      <h2>💾 Memoria RAM</h2>
+      <div id="mem"></div>
+    </div>
+  </div>
+
+  <div class="pantalla">
+    <div><b>🖥️ Pantalla (salida)</b><div class="monitor" id="monitor"></div></div>
+    <div class="explica" id="explica" role="status" aria-live="polite"></div>
+  </div>
+  <p class="leyenda">Instrucciones: <code>CARGAR n</code> copia el dato de la celda n en A · <code>SUMAR n</code> / <code>RESTAR n</code> / <code>MULTIPLICAR n</code> / <code>DIVIDIR n</code> operan A con la celda n ·
+  <code>GUARDAR n</code> copia A en la celda n · <code>MOSTRAR n</code> envía la celda n a la pantalla · <code>PARAR</code> termina. Puedes cambiar los datos (celdas en blanco) antes de empezar.</p>
+</div>
+<script>
+(function () {
+  // Cada celda guarda una instrucción [operación, celda] o un dato numérico (null = vacía)
+  const PROGRAMAS = [
+    { mem: [['CARGAR', 7], ['SUMAR', 8], ['GUARDAR', 9], ['MOSTRAR', 9], ['PARAR'], null, null, 5, 3, 0],
+      intro: 'Este programa suma los números de las celdas 7 y 8 y muestra el resultado. Pulsa «Siguiente paso».' },
+    { mem: [['CARGAR', 9], ['MULTIPLICAR', 10], ['DIVIDIR', 11], ['GUARDAR', 12], ['CARGAR', 9], ['RESTAR', 12], ['GUARDAR', 13], ['MOSTRAR', 13], ['PARAR'], 80, 25, 100, 0, 0],
+      intro: 'Este programa calcula el precio con descuento: precio − precio × % ÷ 100. Celda 9: precio (80 €); celda 10: porcentaje (25 %); celda 11: 100.' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let mem, pc, ri, a, fase, ciclos, parado, alu, auto = null, salida;
+  const esInstr = c => Array.isArray(c);
+  const txt = c => c === null || c === undefined ? '' : esInstr(c) ? c.join(' ') : String(c);
+
+  function iniciar() {
+    const p = PROGRAMAS[+$('programa').value];
+    mem = p.mem.map(c => esInstr(c) ? c.slice() : c);
+    pc = 0; ri = null; a = 0; fase = 0; ciclos = 0; parado = false; alu = '—'; salida = [];
+    pararAuto();
+    pintar([], p.intro);
+  }
+
+  function pintar(activos, explicacion) {
+    $('mem').innerHTML = mem.map((c, i) => {
+      const contenido = esInstr(c) ? `<span>${txt(c)}</span>` : `<input type="number" data-i="${i}" value="${c === null ? '' : c}" ${c === null ? 'placeholder="vacía"' : ''}>`;
+      return `<div class="celda ${i === pc && !parado ? 'pc' : ''} ${activos.includes('m' + i) ? 'on-bg' : ''}"><span class="dir">${i}</span>${contenido}</div>`;
+    }).join('');
+    $('mem').querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
+      const v = inp.value === '' ? null : +inp.value;
+      mem[+inp.dataset.i] = v;
+    }));
+    $('rPC').querySelector('.v').textContent = parado ? '—' : pc;
+    $('rRI').querySelector('.v').textContent = ri ? txt(ri) : '';
+    $('rA').querySelector('.v').textContent = fmt(a);
+    ['rPC', 'rRI', 'rA'].forEach(id => $(id).classList.toggle('on-bg', activos.includes(id)));
+    $('alu').classList.toggle('on-bg', activos.includes('alu'));
+    $('aluV').textContent = alu;
+    $('busDir').classList.toggle('on', activos.includes('dir'));
+    $('busDat').classList.toggle('on', activos.includes('dat'));
+    document.querySelectorAll('[data-f]').forEach(s => s.classList.toggle('on', !parado && +s.dataset.f === (fase + 3) % 4 && ciclos + fase > 0));
+    $('monitor').textContent = salida.join('  ');
+    $('ciclos').textContent = ciclos;
+    if (explicacion) $('explica').innerHTML = explicacion;
+  }
+  const fmt = v => (Math.round(v * 100) / 100).toLocaleString('es-ES');
+  const dato = n => (mem[n] === null || esInstr(mem[n])) ? 0 : +mem[n];
+
+  function paso() {
+    if (parado) return;
+    if (fase === 0) {
+      ri = mem[pc];
+      $('ucTexto').textContent = `buscar la instrucción de la celda ${pc}.`;
+      fase = 1;
+      if (!esInstr(ri)) { parado = true; return pintar([], '⚠️ En esa celda no hay una instrucción. El programa se detiene.'); }
+      return pintar(['rPC', 'dir', 'm' + pc, 'dat', 'rRI'], `<b>1. Buscar.</b> El PC vale <b>${pc}</b>: la CPU pide a la RAM la celda ${pc} por el bus de direcciones. La instrucción <code>${txt(ri)}</code> llega por el bus de datos y se guarda en el registro RI.`);
+    }
+    const [op, n] = ri;
+    if (fase === 1) {
+      const sig = { CARGAR: `copiar el dato de la celda ${n} en A`, SUMAR: `sumar a A el dato de la celda ${n}`, RESTAR: `restar a A el dato de la celda ${n}`,
+        MULTIPLICAR: `multiplicar A por el dato de la celda ${n}`, DIVIDIR: `dividir A entre el dato de la celda ${n}`, GUARDAR: `copiar A en la celda ${n}`,
+        MOSTRAR: `enviar el dato de la celda ${n} a la pantalla`, PARAR: 'terminar el programa' }[op];
+      $('ucTexto').textContent = `«${txt(ri)}» significa ${sig}.`;
+      fase = 2;
+      return pintar(['rRI'], `<b>2. Decodificar.</b> La unidad de control interpreta <code>${txt(ri)}</code>: hay que <b>${sig}</b>.`);
+    }
+    if (fase === 2) {
+      fase = 3;
+      let act = [], ex = '';
+      if (op === 'CARGAR') { a = dato(n); alu = '—'; act = ['dir', 'm' + n, 'dat', 'rA']; ex = `Se lee la celda ${n} (vale ${fmt(a)}) y se copia en A.`; }
+      else if (['SUMAR', 'RESTAR', 'MULTIPLICAR', 'DIVIDIR'].includes(op)) {
+        const d = dato(n), s = { SUMAR: '+', RESTAR: '−', MULTIPLICAR: '×', DIVIDIR: '÷' }[op];
+        const r = op === 'SUMAR' ? a + d : op === 'RESTAR' ? a - d : op === 'MULTIPLICAR' ? a * d : (d === 0 ? NaN : a / d);
+        alu = `${fmt(a)} ${s} ${fmt(d)} = ${isNaN(r) ? 'error' : fmt(r)}`;
+        if (isNaN(r)) { parado = true; return pintar(['alu'], '⚠️ La ALU no puede dividir entre 0. El programa se detiene.'); }
+        a = r; act = ['dir', 'm' + n, 'dat', 'alu', 'rA']; ex = `La ALU calcula <b>${alu}</b> y el resultado queda en A.`;
+      }
+      else if (op === 'GUARDAR') { mem[n] = a; alu = '—'; act = ['rA', 'dat', 'dir', 'm' + n]; ex = `El valor de A (${fmt(a)}) viaja por el bus de datos y se escribe en la celda ${n}.`; }
+      else if (op === 'MOSTRAR') { salida.push(fmt(dato(n))); act = ['dir', 'm' + n, 'dat']; ex = `El dato de la celda ${n} (${fmt(dato(n))}) se envía a la pantalla: es una operación de <b>salida</b>.`; }
+      else if (op === 'PARAR') { parado = true; ciclos++; $('ucTexto').textContent = 'programa terminado.'; pararAuto(); return pintar([], `<b>3. Ejecutar.</b> Fin del programa después de ${ciclos} ciclos. Prueba a cambiar los datos y ejecútalo de nuevo.`); }
+      $('ucTexto').textContent = `ejecutar «${txt(ri)}».`;
+      return pintar(act, `<b>3. Ejecutar.</b> ${ex}`);
+    }
+    // fase 3: preparar la siguiente
+    pc++; ciclos++; fase = 0;
+    $('ucTexto').textContent = `el PC pasa a ${pc}.`;
+    pintar(['rPC'], `<b>4. Siguiente.</b> El contador de programa (PC) aumenta en 1 y apunta a la celda <b>${pc}</b>. Ahí estará la siguiente instrucción. Ciclo ${ciclos} completado.`);
+  }
+
+  function pararAuto() { if (auto) { clearInterval(auto); auto = null; $('auto').textContent = '⏩ Ejecutar solo'; } }
+  $('paso').addEventListener('click', () => { pararAuto(); paso(); });
+  $('auto').addEventListener('click', () => {
+    if (auto) return pararAuto();
+    $('auto').textContent = '⏸ Pausa';
+    auto = setInterval(() => { if (parado) pararAuto(); else paso(); }, 900);
+  });
+  $('reiniciar').addEventListener('click', iniciar);
+  $('programa').addEventListener('change', iniciar);
+  iniciar();
+})();
+</script>
+</body>
+</html>

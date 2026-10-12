@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UD1 · El ordenador y los dispositivos digitales</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../reveal/dist/reset.css">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<style>
+/* Colores del sitio (Material amber/orange) y de los SVG e interactivos de la unidad */
+:root {
+  --ambar: #FFC107;
+  --ambar-osc: #FFB300;
+  --acento: #E65100;
+  --fondo: #FFFDF7;
+  --tarjeta: #FFF8E1;
+  --texto: #263238;
+  --suave: #546E7A;
+  --ok: #2E7D32;
+  --ok-fondo: #E8F5E9;
+  --aviso-fondo: #FFF3E0;
+  --info-fondo: #E3F2FD;
+  --r-background-color: var(--fondo);
+  --r-main-font: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-main-font-size: 30px;
+  --r-main-color: var(--texto);
+  --r-heading-font: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-heading-color: var(--texto);
+  --r-heading-font-weight: 700;
+  --r-heading-text-transform: none;
+  --r-heading1-size: 2.1em;
+  --r-heading2-size: 1.45em;
+  --r-heading3-size: 1.1em;
+  --r-link-color: var(--acento);
+  --r-link-color-hover: #BF360C;
+  --r-selection-background-color: var(--ambar);
+}
+.reveal { background: var(--fondo); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { padding-top: 46px; }
+.reveal h2 {
+  border-bottom: 5px solid var(--ambar);
+  padding-bottom: .15em;
+  margin-bottom: .55em;
+}
+.reveal strong, .reveal b { color: var(--acento); }
+.reveal ul, .reveal ol { display: block; margin-left: 1.1em; }
+.reveal li { margin: .25em 0; line-height: 1.3; }
+.reveal p { line-height: 1.35; }
+.reveal small, .reveal .creditos { font-size: .45em; color: var(--suave); }
+.reveal img, .reveal .fig { margin: 0 auto; display: block; }
+.reveal .fig { max-height: 500px; max-width: 100%; width: auto; }
+.reveal .fig.alta { max-height: 560px; }
+.reveal .pie { text-align: center; font-size: .6em; color: var(--suave); margin-top: .3em; }
+.centro { text-align: center; }
+
+/* Barra superior con el bloque actual, como la cabecera del sitio */
+#cabecera {
+  position: fixed; top: 0; left: 0; right: 0; height: 40px; z-index: 30;
+  background: var(--ambar); color: var(--texto);
+  font: 600 17px/40px Roboto, Helvetica, Arial, sans-serif;
+  padding: 0 20px; display: flex; justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15); transition: opacity .3s;
+}
+#cabecera span:last-child { font-weight: 400; }
+#cabecera.oculta { opacity: 0; pointer-events: none; }
+
+/* Portada y separadores de bloque */
+.reveal section.portada, .reveal section.divisor { text-align: center; }
+.reveal section.portada h1 { font-size: 2.2em; margin-top: .4em; }
+.reveal .subtitulo { font-size: 1.05em; color: var(--suave); }
+.reveal .numero {
+  display: inline-block; font-size: 3.6em; font-weight: 900; line-height: 1;
+  color: var(--texto); background: #FFFFFF; border-radius: 50%;
+  width: 1.6em; height: 1.6em; line-height: 1.6em; margin-bottom: .2em;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.reveal section.divisor h1 { font-size: 1.9em; }
+.reveal section.divisor p { font-size: .85em; }
+
+/* Tarjetas y rejillas */
+.rejilla { display: grid; gap: 18px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.tarjeta {
+  background: var(--tarjeta); border: 2px solid var(--ambar-osc); border-radius: 14px;
+  padding: 14px 18px; font-size: .72em; line-height: 1.3;
+}
+.tarjeta h3 { margin: 0 0 .3em; font-size: 1.2em; color: var(--acento); }
+.tarjeta img { max-height: 170px; width: auto; max-width: 100%; border-radius: 8px; background: #fff; margin-bottom: .4em; }
+.tarjeta .icono { font-size: 2em; line-height: 1.1; }
+a.tarjeta { display: block; color: var(--texto); text-decoration: none; }
+
+/* Cajas tipo admonition */
+.caja {
+  border-left: 8px solid var(--acento); background: var(--aviso-fondo);
+  border-radius: 8px; padding: 12px 20px; font-size: .78em; margin: .6em 0;
+}
+.caja.clave { border-color: var(--ambar-osc); background: var(--tarjeta); font-size: .95em; }
+.caja.ok { border-color: var(--ok); background: var(--ok-fondo); }
+.caja.info { border-color: #1565C0; background: var(--info-fondo); }
+.caja p { margin: .2em 0; }
+.etiqueta {
+  display: inline-block; font-size: .6em; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: #fff; background: var(--acento); border-radius: 6px; padding: 2px 10px;
+}
+
+/* Tablas */
+.reveal table { font-size: .62em; margin: 0 auto; border-collapse: collapse; }
+.reveal table th { background: var(--ambar); color: var(--texto); padding: 8px 14px; border: 0; }
+.reveal table td { padding: 7px 14px; border-bottom: 1px solid #FFE082; }
+.reveal table tr:nth-child(even) td { background: var(--tarjeta); }
+
+/* Bits */
+.bits { display: flex; gap: 10px; justify-content: center; margin: .5em 0; }
+.bit {
+  width: 84px; text-align: center; border-radius: 10px; padding: 8px 0;
+  background: #ECEFF1; border: 2px solid #B0BEC5; font-weight: 700;
+}
+.bit .v { font-size: .5em; color: var(--suave); display: block; font-weight: 400; }
+.bit.on { background: var(--ambar); border-color: var(--acento); }
+.mono { font-family: "Roboto Mono", Menlo, Consolas, monospace; }
+.muestra { display: inline-block; width: 1.4em; height: 1.4em; border-radius: 6px; vertical-align: middle; border: 2px solid #90A4AE; }
+
+/* Respuestas que aparecen con un fragmento */
+.respuesta { background: var(--ok-fondo); border-radius: 8px; padding: 4px 14px; color: var(--ok); font-weight: 600; }
+
+/* Número de diapositiva abajo a la izquierda, para no tapar las flechas */
+.reveal .slide-number { left: 12px; right: auto; bottom: 12px; background: #FFFFFF; color: var(--texto); border: 2px solid var(--ambar-osc); border-radius: 6px; font-weight: 700; }
+
+/* Controles en pantalla: solo anterior y siguiente (los cambios de columna se hacen en la vista general) */
+.reveal .controls .navigate-up, .reveal .controls .navigate-down { display: none; }
+
+/* Pista en los separadores: el bloque continúa hacia abajo */
+.reveal section.divisor::after {
+  content: "↓"; display: block; font-size: 1.4em; font-weight: 700; margin-top: .3em;
+  animation: baja 1.6s ease-in-out infinite;
+}
+@keyframes baja { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+.teclas { font-size: .55em; color: var(--suave); text-align: center; margin-top: .8em; }
+kbd { background: #fff; border: 1px solid #B0BEC5; border-bottom-width: 3px; border-radius: 6px; padding: 1px 8px; font-family: inherit; color: var(--texto); }
+
+/* Diapositivas «Idea clave» */
+.reveal section.idea { text-align: center; }
+.reveal section.idea h2 { border: 0; }
+.reveal section.idea .icono { font-size: 2.6em; }
+.reveal section.idea .caja.clave { font-size: 1.1em; border-left: 0; border-top: 8px solid var(--ambar-osc); padding: 24px 36px; }
+</style>
+</head>
+<body>
+<div id="cabecera"><span id="bloque">UD1 · El ordenador y los dispositivos digitales</span><span>Digitalización 4.º ESO</span></div>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ================================================================ PORTADA -->
+<section data-columna="Inicio">
+
+<section class="portada" data-background-gradient="linear-gradient(160deg, #FFFDF7 55%, #FFE082)">
+  <p><span class="etiqueta">Digitalización · 4.º ESO</span></p>
+  <h1>El ordenador y los dispositivos digitales</h1>
+  <p class="subtitulo">Unidad 1 · ¿Qué hay dentro de un ordenador y cómo se elige?</p>
+  <div class="rejilla c3" style="margin-top:1.2em">
+    <div class="tarjeta centro"><div class="icono">💡</div>Ceros y unos</div>
+    <div class="tarjeta centro"><div class="icono">🧠</div>Cómo funciona por dentro</div>
+    <div class="tarjeta centro"><div class="icono">🔧</div>Elegir, desmontar y montar</div>
+  </div>
+  <aside class="notes">Pulsa S para abrir la vista del profesor con estas notas. F pone pantalla completa. Esc muestra todas las diapositivas.</aside>
+</section>
+
+<section>
+  <h2>El reto de la unidad</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">🛒</div><h3>Recomendar un ordenador</h3>
+      Para una <b>persona real</b>, con un presupuesto concreto, justificando cada componente.</div>
+    <div class="tarjeta"><div class="icono">🪛</div><h3>Desmontar y montar una torre</h3>
+      En grupo, con una torre del aula, hasta que <b>vuelva a arrancar</b>.</div>
+  </div>
+  <table style="margin-top:1em">
+    <tr><th>Página</th><th>Qué harás</th><th>Interactivo</th></tr>
+    <tr><td><a href="#/1">1. Introducción</a></td><td>Ceros y unos, unidades, tipos de ordenadores</td><td>💡 Laboratorio digital</td></tr>
+    <tr><td><a href="#/2">2. Arquitectura</a></td><td>CPU, memorias, placa base, arranque</td><td>🧠 Ciclo de instrucción</td></tr>
+    <tr><td><a href="#/3">3. Elegir un ordenador</a></td><td>Qué mirar al comprar, compatibilidad</td><td>🔧 Configurador de PC</td></tr>
+    <tr><td><a href="#/4">4. Montaje y desmontaje</a></td><td>Conectores, seguridad, orden, diagnóstico</td><td>🔌 Placa real · 🛠️ Simulador</td></tr>
+  </table>
+  <p class="teclas"><kbd>←</kbd> <kbd>→</kbd> anterior y siguiente · <kbd>↑</kbd> <kbd>↓</kbd> solo dentro del bloque · <kbd>Esc</kbd> vista general (ahí <kbd>←</kbd> <kbd>→</kbd> cambian de bloque)</p>
+</section>
+
+</section>
+
+<!-- ================================================================ 1. INTRODUCCIÓN -->
+<section data-columna="1 · Introducción">
+
+<section class="divisor" data-bloque="1 · Introducción a la informática" data-background-color="#FFC107">
+  <div class="numero">1</div>
+  <h1>Introducción a la informática</h1>
+  <p>Ceros y unos · unidades de medida · tipos de ordenadores</p>
+</section>
+
+<section>
+  <h2>¿Por qué estudiar esto si no voy a ser informático?</h2>
+  <img class="fig" style="max-height:380px" src="img/Informatica-para-todos.png" alt="La informática en distintas profesiones">
+  <p class="pie">Justicia, emprendimiento, sociología, periodismo… todas trabajan con datos digitales</p>
+  <div class="caja clave fragment"><p>No hace falta construir un ordenador: hace falta saber <b>sacarle partido</b> para que la tecnología trabaje para ti.</p></div>
+</section>
+
+<section>
+  <h2>¿Qué es un ordenador?</h2>
+  <p>Una <b>máquina electrónica programable</b> que procesa datos: <b>entrada → proceso → salida</b>, guardando lo necesario.</p>
+  <p style="font-size:.8em">Ejecuta un <b>programa</b> paso a paso y es <b>determinista</b>: con los mismos datos, siempre el mismo resultado (también los mismos errores).</p>
+  <img class="fig" style="max-height:235px" src="img/programar-vs-entrenar.svg" alt="Programar frente a entrenar">
+  <div class="rejilla c2 fragment">
+    <div class="caja info"><p><b>Programar:</b> damos las reglas y los datos → resultado.</p></div>
+    <div class="caja ok"><p><b>Entrenar (IA):</b> damos datos y ejemplos → la máquina descubre las reglas.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>¿Por qué ceros y unos?</h2>
+  <p>El ordenador funciona con electricidad. Lo más sencillo y fiable: <b>hay corriente (1)</b> o <b>no hay corriente (0)</b>. Cada 0 o 1 es un <b>bit</b>.</p>
+  <img class="fig" style="max-height:400px" src="img/puertas-logicas.svg" alt="Puertas lógicas AND, OR y NOT">
+  <p class="pie">Puertas lógicas: reciben bits y devuelven un bit. Con millones de ellas se construye un procesador</p>
+</section>
+
+<section>
+  <h2>Leer un número binario</h2>
+  <p>Cada posición vale <b>el doble</b> que la de su derecha. Suma las que tienen un 1:</p>
+  <div class="bits mono">
+    <div class="bit">0<span class="v">128</span></div><div class="bit">0<span class="v">64</span></div>
+    <div class="bit">0<span class="v">32</span></div><div class="bit">0<span class="v">16</span></div>
+    <div class="bit on">1<span class="v">8</span></div><div class="bit">0<span class="v">4</span></div>
+    <div class="bit">0<span class="v">2</span></div><div class="bit on">1<span class="v">1</span></div>
+  </div>
+  <p class="centro mono fragment"><b>00001001</b> = 8 + 1 = <b>9</b></p>
+  <div class="caja fragment"><p><b>Tu turno:</b> ¿cuánto vale <span class="mono">00010110</span>? ¿Y el número más grande con 8 bits?</p></div>
+  <p class="centro fragment"><span class="respuesta">16 + 4 + 2 = 22 · 11111111 = 255</span></p>
+</section>
+
+<section>
+  <h2>Texto, imágenes y sonido: todo son números</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta"><div class="icono">🔤</div><h3>Texto</h3>
+      Cada carácter tiene un número. En <b>ASCII</b>, la «A» es 65 = <span class="mono">01000001</span>.
+      <b>Unicode</b> incluye todos los alfabetos… ¡y los emojis! 😀</div>
+    <div class="tarjeta"><div class="icono">🎨</div><h3>Imagen</h3>
+      Una imagen es una cuadrícula de <b>píxeles</b>. Cada píxel guarda cuánto <b>rojo, verde y azul</b> (RGB) tiene: de 0 a 255.</div>
+    <div class="tarjeta"><div class="icono">🎵</div><h3>Sonido</h3>
+      La onda se mide miles de veces por segundo (<b>muestreo</b>). Un CD: 44 100 muestras por segundo de 16 bits.</div>
+  </div>
+  <div class="caja fragment"><p><b>¿De qué color es?</b>
+    (255, 255, 0) <span class="fragment"><span class="muestra" style="background:#FFFF00"></span> amarillo</span> ·
+    (128, 128, 128) <span class="fragment"><span class="muestra" style="background:#808080"></span> gris</span> ·
+    (255, 0, 255) <span class="fragment"><span class="muestra" style="background:#FF00FF"></span> magenta</span></p></div>
+</section>
+
+<section>
+  <h2>El sonido: muestrear una onda</h2>
+  <img class="fig" style="max-height:440px" src="img/muestreo-sonido.svg" alt="Muestreo de una señal">
+  <p class="pie">Cuantas más muestras por segundo y más bits por muestra, más fiel es el sonido (y más ocupa)</p>
+</section>
+
+<section data-background-iframe="interactivos/laboratorio-digital.html" data-background-interactive data-interactivo>
+  <aside class="notes">Laboratorio digital: enciende bits, mezcla colores RGB, muestrea un sonido y convierte unidades. Haz clic fuera del interactivo (o usa los controles de abajo) para seguir con la presentación.</aside>
+</section>
+
+<section>
+  <h2>Unidades de medida</h2>
+  <img class="fig" style="max-height:340px" src="img/unidades.svg" alt="Escalera de unidades">
+  <div class="rejilla c4" style="margin-top:.6em">
+    <div class="tarjeta centro"><b>1 byte</b> = 8 bits<br>una letra</div>
+    <div class="tarjeta centro"><b>MB</b><br>una foto del móvil</div>
+    <div class="tarjeta centro"><b>GB</b><br>una película HD</div>
+    <div class="tarjeta centro"><b>TB</b><br>un disco grande</div>
+  </div>
+</section>
+
+<section>
+  <h2>Las dos trampas de las unidades</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><h3>📱 «Mi móvil de 128 GB tiene 119»</h3>
+      El fabricante cuenta en base 10 (kilo = 1000). El ordenador, en base 2 (kilo = <b>1024</b>, se escribe KiB, MiB, GiB).
+      <p class="fragment"><span class="respuesta">No falta nada: es lo mismo contado de otra forma</span></p></div>
+    <div class="tarjeta"><h3>🌐 «Fibra de 300 megas»</h3>
+      Son <b>megabits</b> por segundo (Mb/s), no megabytes (MB). Un byte = 8 bits.
+      <p class="fragment"><span class="respuesta">300 ÷ 8 = 37,5 MB/s de descarga real</span></p></div>
+  </div>
+  <div class="caja fragment"><p><b>Tu turno:</b> con fibra de 600 Mb/s, ¿cuánto tarda como mínimo un juego de 30 GB?</p></div>
+  <p class="centro fragment"><span class="respuesta">600 ÷ 8 = 75 MB/s · 30 000 ÷ 75 = 400 s ≈ 6 min 40 s</span></p>
+</section>
+
+<section>
+  <h2>Los ordenadores están en todas partes</h2>
+  <div class="rejilla c4">
+    <div class="tarjeta centro"><img src="img/Sobremesa.webp" alt="Sobremesa"><b>Sobremesa</b><br>potente y reparable</div>
+    <div class="tarjeta centro"><img src="img/lenovo-portatil.avif" alt="Portátil"><b>Portátil</b><br>todo integrado, movilidad</div>
+    <div class="tarjeta centro"><img src="img/Samsung-s25.jpg" alt="Móvil"><b>Móvil</b><br>superordenador de bolsillo</div>
+    <div class="tarjeta centro"><img src="img/apple-watch-series12.avif" alt="Reloj inteligente"><b>Wearables</b><br>reloj, pulsera</div>
+    <div class="tarjeta centro"><img src="img/Roborock-qrevo-S.webp" alt="Robot aspirador"><b>Electrodomésticos</b><br>robot aspirador</div>
+    <div class="tarjeta centro"><img src="img/Smart-TV.jpg" alt="Televisión inteligente"><b>Smart TV</b><br>apps e Internet</div>
+    <div class="tarjeta centro"><img src="img/Cybercab.avif" alt="Coche autónomo"><b>Coches</b><br>decenas de procesadores</div>
+    <div class="tarjeta centro" style="display:flex;flex-direction:column;justify-content:center"><div class="icono">🌐</div><b>Internet de las cosas</b><br>(IoT)</div>
+  </div>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Página 1</h2>
+  <div class="caja clave"><p>Vivimos rodeados de ordenadores. Todos guardan cualquier información (<b>números, textos, colores, sonidos</b>) como <b>ceros y unos</b>, y la miden en <b>bits y bytes</b>.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 2. ARQUITECTURA -->
+<section data-columna="2 · Arquitectura">
+
+<section class="divisor" data-bloque="2 · Arquitectura de ordenadores" data-background-color="#FFC107">
+  <div class="numero">2</div>
+  <h1>Arquitectura de ordenadores</h1>
+  <p>Von Neumann · CPU · memorias · placa base · arranque</p>
+</section>
+
+<section>
+  <h2>Un ordenador es como una cocina</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">👩‍🍳</div><h3>CPU</h3>la jefa de cocina: organiza y calcula</div>
+    <div class="tarjeta centro"><div class="icono">🍽️</div><h3>RAM</h3>la encimera: lo que se usa ahora</div>
+    <div class="tarjeta centro"><div class="icono">🗄️</div><h3>Almacenamiento</h3>los armarios: se conserva al apagar</div>
+  </div>
+  <div class="caja info" style="margin-top:1em"><p>La <b>arquitectura de ordenadores</b> estudia qué piezas forman el equipo, qué hace cada una y cómo se pasan la información.</p></div>
+</section>
+
+<section>
+  <h2>El modelo de Von Neumann (1945)</h2>
+  <img class="fig" style="max-height:420px" src="img/von-neumann.svg" alt="Arquitectura de Von Neumann">
+  <p class="pie">La gran idea: en la memoria se guardan a la vez los <b>datos</b> y las <b>instrucciones</b>. Los bloques se comunican por <b>buses</b> (datos, direcciones y control)</p>
+</section>
+
+<section>
+  <h2>El ciclo de instrucción</h2>
+  <img class="fig" style="max-height:380px" src="img/ciclo-instruccion.svg" alt="Ciclo de instrucción">
+  <p class="centro" style="font-size:.85em"><b>Buscar</b> → <b>decodificar</b> → <b>ejecutar</b> → <b>guardar</b>… miles de millones de veces por segundo</p>
+  <p class="pie">El <b>contador de programa</b> (PC) es el marcapáginas: indica la siguiente instrucción</p>
+</section>
+
+<section data-background-iframe="interactivos/ciclo-instruccion.html" data-background-interactive data-interactivo>
+  <aside class="notes">Ejecuta el programa paso a paso. Pregunta antes de cada paso: ¿qué hará ahora la CPU? ¿Qué valor habrá en el acumulador? Se pueden cambiar los números de la RAM antes de empezar.</aside>
+</section>
+
+<section>
+  <h2>La CPU por dentro</h2>
+  <div class="rejilla c2">
+    <div>
+      <ul style="font-size:.85em">
+        <li><b>Unidad de control:</b> dirige el ciclo y da órdenes.</li>
+        <li><b>ALU:</b> suma, resta y compara.</li>
+        <li><b>Registros:</b> memorias minúsculas y rapidísimas.</li>
+        <li><b>Caché:</b> copia de lo que más se usa, para no esperar a la RAM.</li>
+      </ul>
+    </div>
+    <img class="fig" style="max-height:300px" src="img/IntelCPU.avif" alt="Procesador Intel">
+  </div>
+  <div class="rejilla c3 fragment" style="margin-top:.6em">
+    <div class="tarjeta"><h3>GHz</h3>Ciclos por segundo. 3 GHz = 3000 millones. <b>No basta</b> para comparar.</div>
+    <div class="tarjeta"><h3>Núcleos</h3>Varias tareas a la vez, si el programa sabe repartirlas.</div>
+    <div class="tarjeta"><h3>x86 y ARM</h3>Intel/AMD en PC · ARM en móviles y Mac con chip M.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Memorias: la pirámide</h2>
+  <img class="fig" style="max-height:330px" src="img/jerarquia-memoria.svg" alt="Pirámide de memorias">
+  <div class="rejilla c3" style="margin-top:.4em">
+    <div class="tarjeta"><h3>RAM</h3>La mesa de trabajo. <b>Volátil</b>: se borra al apagar.</div>
+    <div class="tarjeta"><h3>Firmware (UEFI)</h3>Programa de arranque. No se borra.</div>
+    <div class="tarjeta"><h3>SSD / HDD</h3>El archivador. <b>No volátil</b>: guarda tus archivos.</div>
+  </div>
+</section>
+
+<section>
+  <h2>¿Verdadero o falso?</h2>
+  <p>«Tengo 8 GB de RAM, así que puedo guardar 8 GB de fotos.»</p>
+  <div class="caja fragment"><p><b>Falso.</b> La RAM solo se usa mientras el equipo está encendido. Las fotos se guardan en el <b>almacenamiento</b> (SSD o HDD).</p></div>
+  <div class="rejilla c2 fragment" style="margin-top:.6em">
+    <div class="tarjeta"><h3>HDD</h3>Disco con piezas mecánicas. Mucha capacidad y barato, pero lento y frágil.</div>
+    <div class="tarjeta"><h3>SSD</h3>Sin partes móviles. Mucho más rápido y resistente.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Entrada y salida</h2>
+  <table>
+    <tr><th>Tipo</th><th>Función</th><th>Ejemplos</th></tr>
+    <tr><td><b>Entrada</b></td><td>Introducir datos o instrucciones</td><td>Teclado, ratón, micrófono, cámara, escáner</td></tr>
+    <tr><td><b>Salida</b></td><td>Mostrar resultados</td><td>Pantalla, impresora, altavoces, proyector</td></tr>
+    <tr><td><b>Entrada y salida</b></td><td>Enviar y recibir</td><td>Pantalla táctil, memoria USB, tarjeta de red</td></tr>
+  </table>
+  <div class="caja fragment" style="margin-top:1em"><p><b>Clasifica:</b> auriculares con micrófono · lector de huellas · impresora multifunción que escanea</p></div>
+  <p class="centro fragment"><span class="respuesta">E/S · entrada · E/S</span></p>
+</section>
+
+<section>
+  <h2>La placa base: donde se conecta todo</h2>
+  <img class="fig alta" src="img/placa-base-anotada.svg" alt="Placa base con sus partes señaladas">
+  <aside class="notes">Estas son las diez piezas que aparecerán en el cuestionario de arrastrar, sobre otra placa distinta. Pistas: zócalo cuadrado con palanca, RAM larga y en paralelo, pila como una moneda, conectores de corriente gruesos.</aside>
+</section>
+
+<section>
+  <h2>¿Qué pasa al encender el ordenador?</h2>
+  <img class="fig" style="max-height:260px" src="img/arranque.svg" alt="Arranque del ordenador">
+  <ol style="font-size:.78em; margin-top:.6em">
+    <li class="fragment">El <b>firmware</b> comprueba el hardware básico.</li>
+    <li class="fragment">Busca el sistema operativo en el almacenamiento.</li>
+    <li class="fragment">Lo carga en la <b>RAM</b>.</li>
+    <li class="fragment">La <b>CPU</b> empieza a ejecutarlo.</li>
+    <li class="fragment">Aparece la pantalla de inicio.</li>
+  </ol>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Página 2</h2>
+  <div class="caja clave"><p>El rendimiento no depende de una sola pieza. <b>CPU, RAM, almacenamiento y periféricos</b> trabajan coordinados: si uno es mucho más lento, <b>frena al resto</b>.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 3. ELEGIR -->
+<section data-columna="3 · Elegir">
+
+<section class="divisor" data-bloque="3 · Elegir un ordenador" data-background-color="#FFC107">
+  <div class="numero">3</div>
+  <h1>Elegir un ordenador y sus componentes</h1>
+  <p>No hay «el mejor ordenador»: hay el mejor <b style="color:inherit">para una necesidad</b></p>
+</section>
+
+<section>
+  <h2>Antes de mirar ofertas: 5 preguntas</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta"><div class="icono">🎯</div><h3>¿Qué tareas?</h3>Escribir no es lo mismo que jugar o editar vídeo.</div>
+    <div class="tarjeta"><div class="icono">📍</div><h3>¿Dónde?</h3>Casa, clase, viajes, con monitor externo…</div>
+    <div class="tarjeta"><div class="icono">🔋</div><h3>¿Batería y peso?</h3>Decisivos en un portátil.</div>
+    <div class="tarjeta"><div class="icono">🔩</div><h3>¿Ampliable?</h3>¿Se podrá cambiar la RAM o el disco?</div>
+    <div class="tarjeta"><div class="icono">💶</div><h3>¿Presupuesto?</h3>Invierte en lo que de verdad vas a usar.</div>
+    <div class="tarjeta" style="background:var(--aviso-fondo);border-color:var(--acento)"><div class="icono">⚖️</div><h3>Regla práctica</h3>Compara equipos del mismo uso y precio parecido.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Qué mirar en cada componente</h2>
+  <div class="rejilla c4">
+    <div class="tarjeta"><img src="img/IntelCPU.avif" alt="CPU"><h3>CPU</h3>Modelo completo y <b>generación</b>, núcleos, consumo. No solo «i7».</div>
+    <div class="tarjeta"><img src="img/RAM-DDR4.jpg" alt="RAM"><h3>RAM</h3><b>16 GB</b> recomendable para estudiar. ¿Soldada o ampliable?</div>
+    <div class="tarjeta"><img src="img/SSD-Samsung-1TB.jpg" alt="SSD"><h3>Almacenamiento</h3>Siempre <b>SSD</b> como disco principal. 512 GB da tranquilidad.</div>
+    <div class="tarjeta"><img src="img/GPU-NVIDIA-5080.jpg" alt="GPU"><h3>GPU</h3><b>Integrada</b> basta para clase. Dedicada para juegos, 3D, vídeo.</div>
+  </div>
+  <p class="pie">Y además: pantalla Full HD, batería, peso, puertos, cámara, teclado y reparabilidad</p>
+</section>
+
+<section>
+  <h2>Perfiles de uso</h2>
+  <table>
+    <tr><th>Perfil</th><th>RAM</th><th>Almacenamiento</th><th>GPU</th><th>Prioridad</th></tr>
+    <tr><td>Estudio y ofimática</td><td>8–16 GB</td><td>SSD 256–512 GB</td><td>Integrada</td><td>Peso, batería, webcam</td></tr>
+    <tr><td>Programación</td><td>16 GB</td><td>SSD 512 GB</td><td>Integrada</td><td>Pantalla, puertos</td></tr>
+    <tr><td>Foto y vídeo</td><td>16–32 GB</td><td>SSD 1 TB</td><td>Dedicada si vídeo/3D</td><td>Buena pantalla</td></tr>
+    <tr><td>Videojuegos</td><td>16–32 GB</td><td>SSD 1 TB</td><td>Dedicada</td><td>Refresco, ventilación</td></tr>
+    <tr><td>Diseño 3D</td><td>32 GB o más</td><td>SSD 1 TB o más</td><td>Dedicada (VRAM)</td><td>Monitor, software</td></tr>
+  </table>
+  <div class="caja fragment" style="margin-top:.8em"><p><b>Ojo:</b> un portátil <i>gaming</i> sirve para clase, pero pesa más, dura menos la batería y cuesta más de lo necesario.</p></div>
+</section>
+
+<section>
+  <h2>Montar por piezas: ¿encaja todo?</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta"><h3>1 · CPU ↔ placa</h3>Mismo <b>zócalo</b> (p. ej. AM5, LGA1700).</div>
+    <div class="tarjeta"><h3>2 · RAM ↔ placa</h3>Misma generación: <b>DDR4 o DDR5</b>.</div>
+    <div class="tarjeta"><h3>3 · Caja ↔ placa</h3>Tamaño: <b>ATX</b> o micro-ATX.</div>
+    <div class="tarjeta"><h3>4 · Fuente</h3><b>Potencia</b> suficiente y conectores.</div>
+    <div class="tarjeta"><h3>5 · Gráfica ↔ caja</h3>Espacio físico y ventilación.</div>
+    <div class="tarjeta"><h3>6 · Discos</h3>Ranuras <b>M.2</b> o puertos <b>SATA</b>.</div>
+  </div>
+</section>
+
+<section data-background-iframe="interactivos/configurador-pc.html" data-background-interactive data-interactivo>
+  <aside class="notes">Retos: 1) Perfil Estudiante, CPU I6F sin tocar nada más: ¿qué falla? (zócalo y sin imagen). 2) Perfil Videojuegos, compatible y por menos de 1000 €. 3) Perfil Edición con la gráfica de gama alta: ¿qué fuente hace falta? (850 W).</aside>
+</section>
+
+<section>
+  <h2>¿Dónde está el cuello de botella?</h2>
+  <p>Un equipo tiene una CPU de <b>16 núcleos</b>, <b>8 GB</b> de RAM y un <b>HDD</b> como disco principal. Tarda mucho en arrancar y en abrir programas.</p>
+  <div class="caja"><p><b>¿Qué cambiarías primero?</b></p></div>
+  <div class="caja ok fragment"><p>1.º el <b>HDD por un SSD</b> · 2.º ampliar a <b>16 GB</b> de RAM. La CPU no es el problema: el equipo está <b>desequilibrado</b>.</p></div>
+</section>
+
+<section>
+  <h2>Comprar con criterio</h2>
+  <div class="rejilla c2">
+    <ul style="font-size:.8em">
+      <li>Lee la <b>ficha técnica completa</b>, no el titular.</li>
+      <li>Busca el <b>modelo exacto</b> de CPU.</li>
+      <li>¿Qué incluye? Sistema, cargador, pantalla…</li>
+    </ul>
+    <ul style="font-size:.8em">
+      <li>Mejor <b>reparable y ampliable</b>: dura más.</li>
+      <li><b>Reacondicionados</b> con garantía: menos residuos.</li>
+      <li>No sobredimensiones: gastar potencia que no usas tampoco es sostenible.</li>
+    </ul>
+  </div>
+  <div class="caja clave" style="margin-top:.6em"><p><b>Idea clave:</b> elegir bien es relacionar una <b>tarea concreta</b> con los componentes que de verdad la limitan.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 4. MONTAJE -->
+<section data-columna="4 · Montaje">
+
+<section class="divisor" data-bloque="4 · Montaje y desmontaje" data-background-color="#FFC107">
+  <div class="numero">4</div>
+  <h1>Montaje y desmontaje</h1>
+  <p>Componentes · conectores · seguridad · orden · diagnóstico</p>
+</section>
+
+<section>
+  <h2>La torre por dentro</h2>
+  <img class="fig alta" src="img/torre-interior.svg" alt="Esquema del interior de una torre">
+  <aside class="notes">Pista: el panel trasero (USB, red, audio) pertenece a la placa base. Si sabes dónde está el panel, sabes cómo está colocada la placa.</aside>
+</section>
+
+<section data-background-iframe="interactivos/placa-base.html" data-background-interactive data-interactivo>
+  <aside class="notes">Tres modos: Explorar la placa, Encuentra el componente y ¿Qué conector es? Buen momento para jugar por parejas o con toda la clase.</aside>
+</section>
+
+<section>
+  <h2>Conectores: solo entran en una posición</h2>
+  <div class="rejilla c4">
+    <div class="tarjeta centro"><img src="img/conectores/atx-24pines.jpg" alt="ATX 24 pines"><b>ATX 24 pines</b><br>alimenta la placa</div>
+    <div class="tarjeta centro"><img src="img/conectores/cpu-8pines.jpg" alt="CPU 8 pines"><b>CPU 8 pines</b><br>el que más se olvida</div>
+    <div class="tarjeta centro"><img src="img/conectores/pcie-6-2.jpg" alt="PCIe 6+2"><b>PCIe 6+2</b><br>tarjeta gráfica</div>
+    <div class="tarjeta centro"><img src="img/conectores/sata-disco.jpg" alt="SATA en el disco"><b>SATA</b><br>datos (corto) y corriente (largo)</div>
+  </div>
+  <div class="caja" style="margin-top:.5em"><p><b>Si no entra, no se fuerza:</b> gira el conector y busca la muesca. Tira siempre <b>del conector</b>, nunca del cable.</p></div>
+  <p class="creditos">Wikimedia Commons: ATX 24 pines, Dsimic (CC BY-SA 3.0) · CPU, smial (Licencia Arte Libre) · PCIe 6+2, Cybercobra (CC BY-SA 4.0) · SATA en el disco, Bubba73 (CC BY-SA 4.0). Imágenes recortadas y reducidas.</p>
+</section>
+
+<section>
+  <h2>Seguridad: las tres reglas de oro</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">🔌</div><h3>Desenchufa</h3>Y pulsa el botón de encendido unos segundos para descargar.</div>
+    <div class="tarjeta centro"><div class="icono">⚡</div><h3>Descarga la estática</h3>Toca metal sin pintar de la caja antes de coger una pieza.</div>
+    <div class="tarjeta centro"><div class="icono">📸</div><h3>Haz fotos</h3>Antes de soltar cualquier cable.</div>
+  </div>
+  <div class="caja" style="margin-top:.8em"><p><b>La fuente de alimentación no se abre nunca:</b> sus condensadores guardan electricidad aunque esté desenchufada.</p></div>
+  <p class="fragment" style="font-size:.7em">Coge las tarjetas por los bordes · no toques contactos dorados ni chips · nada de moqueta ni forros polares</p>
+</section>
+
+<section>
+  <h2>Orden: de fuera hacia dentro</h2>
+  <img class="fig" style="max-height:330px" src="img/fases-desmontaje.svg" alt="Fases del desmontaje">
+  <div class="rejilla c3 fragment" style="margin-top:.4em">
+    <div class="tarjeta"><h3>RAM</h3>Muesca descentrada. Presiona por los dos extremos hasta el <b>clic</b>.</div>
+    <div class="tarjeta"><h3>CPU</h3>El <b>triángulo dorado</b> coincide con el del zócalo.</div>
+    <div class="tarjeta"><h3>Disipador</h3><b>Gíralo</b> antes de tirar: la pasta térmica pega.</div>
+  </div>
+  <p class="pie">Para montar, las mismas fases al revés: 4 → 3 → 2 → 1</p>
+</section>
+
+<section>
+  <h2>¿No arranca? Diagnóstico</h2>
+  <img class="fig" style="max-height:400px" src="img/diagnostico-arranque.svg" alt="Diagnóstico del arranque">
+  <p class="pie">El <b>POST</b> revisa el hardware al encender y avisa con <b>pitidos</b> o luces. Cada fabricante tiene sus códigos: busca el modelo de la placa + «beep codes»</p>
+</section>
+
+<section>
+  <h2>Caso: enciende, pero no da imagen</h2>
+  <p>Los ventiladores giran y no hay nada en la pantalla. ¿Qué revisas primero?</p>
+  <ol style="font-size:.85em">
+    <li class="fragment">La <b>RAM</b>: un módulo mal encajado es el fallo más habitual.</li>
+    <li class="fragment">El conector de <b>4/8 pines de la CPU</b>.</li>
+    <li class="fragment">La <b>gráfica</b> bien encajada y con corriente, y el monitor conectado <b>a la gráfica</b>, no a la placa.</li>
+  </ol>
+</section>
+
+<section data-background-iframe="simulador/montaje-pc.html" data-background-interactive data-interactivo>
+  <aside class="notes">Modos Montaje, Desmontaje y Averías. Recuerda: el simulador no deja tocar nada sin desenchufar y descargar la estática, igual que en la realidad.</aside>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Página 4</h2>
+  <div class="caja clave"><p>Desmontar y montar no es difícil si se sigue un orden: <b>de fuera hacia dentro</b> para desmontar y al revés para montar. Siempre: <b>desenchufar, descargar la estática y hacer fotos</b>.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ CIERRE -->
+<section data-columna="Cierre">
+
+<section class="portada" data-bloque="UD1 · Resumen" data-background-gradient="linear-gradient(160deg, #FFFDF7 55%, #FFE082)">
+  <h2 style="border:0; text-align:center">Lo que te llevas de esta unidad</h2>
+  <div class="rejilla c4">
+    <div class="tarjeta centro"><div class="icono">💡</div>Todo son <b>bits</b>; cuidado con <b>MB</b> y <b>Mb</b></div>
+    <div class="tarjeta centro"><div class="icono">🧠</div>CPU, RAM y almacenamiento <b>trabajan en equipo</b></div>
+    <div class="tarjeta centro"><div class="icono">🔧</div>Se elige según la <b>tarea</b>, no la etiqueta</div>
+    <div class="tarjeta centro"><div class="icono">🛠️</div><b>Orden</b> y <b>seguridad</b> al montar</div>
+  </div>
+  <p style="margin-top:1.2em; font-size:.8em">Tareas: <a href="Tareas/1.Estudio.comparativo.moviles.html">comparar móviles</a> · <a href="Tareas/2.Actividad.seleccion.componentes.html">recomendar un equipo</a> · <a href="Tareas/3.Taller.desmontaje.html">taller de desmontaje</a></p>
+  <p><a href="index.html">← Volver a los apuntes</a></p>
+</section>
+
+</section>
+
+</div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 720,
+  margin: 0.05,
+  hash: true,
+  controls: true,
+  progress: true,
+  // Número «bloque.diapositiva»; la portada y el cierre van sin número de bloque
+  slideNumber: diapo => {
+    const { h, v } = Reveal.getIndices(diapo);
+    if (h === 0) return ['Inicio'];
+    if (h === Reveal.getHorizontalSlides().length - 1) return ['Resumen'];
+    return [h + '.' + (v + 1)];
+  },
+  navigationMode: 'default',
+  controlsTutorial: false,
+  controlsBackArrows: 'visible',
+  // ← → pasan a la diapositiva anterior o siguiente (también entre bloques).
+  // En la vista general (Esc), ← → se mueven por columnas.
+  keyboard: {
+    37: () => Reveal.isOverview() ? Reveal.left() : Reveal.prev(),
+    39: () => Reveal.isOverview() ? Reveal.right() : Reveal.next()
+  },
+  transition: 'slide',
+  plugins: [RevealNotes, RevealZoom]
+});
+
+// Cabecera: muestra el bloque actual y se oculta en la portada, los separadores y los interactivos
+const cabecera = document.getElementById('cabecera');
+const textoBloque = document.getElementById('bloque');
+function bloqueDe(diapo) {
+  const todas = Reveal.getSlides();
+  for (let i = todas.indexOf(diapo); i >= 0; i--) {
+    if (todas[i].dataset.bloque) return todas[i].dataset.bloque;
+  }
+  return 'UD1 · El ordenador y los dispositivos digitales';
+}
+function actualizar(e) {
+  const d = e.currentSlide;
+  textoBloque.textContent = bloqueDe(d);
+  const ocultar = d.classList.contains('portada') || d.classList.contains('divisor') || d.hasAttribute('data-interactivo');
+  cabecera.classList.toggle('oculta', ocultar);
+}
+Reveal.on('ready', actualizar);
+Reveal.on('slidechanged', actualizar);
+Reveal.on('overviewshown', () => cabecera.classList.add('oculta'));
+
+// Botones ‹ › de la pantalla: igual que las flechas del teclado (anterior y siguiente, en orden).
+// En la vista general se dejan como en reveal.js: cambian de columna.
+function pulsarBoton(e) {
+  const boton = e.target.closest('.reveal .controls .navigate-left, .reveal .controls .navigate-right');
+  if (!boton || Reveal.isOverview()) return;
+  e.preventDefault();          // en pantallas táctiles evita el clic que llega después del toque
+  e.stopImmediatePropagation();
+  boton.classList.contains('navigate-left') ? Reveal.prev() : Reveal.next();
+}
+['touchstart', 'click'].forEach(ev => document.addEventListener(ev, pulsarBoton, { capture: true, passive: false }));
+function actualizarBotones() {
+  if (Reveal.isOverview()) return;
+  const frag = Reveal.availableFragments();
+  const hayAnterior = !Reveal.isFirstSlide() || frag.prev;
+  const haySiguiente = !Reveal.isLastSlide() || frag.next;
+  document.querySelectorAll('.reveal .controls .navigate-left').forEach(b => { b.classList.toggle('enabled', hayAnterior); b.disabled = !hayAnterior; });
+  document.querySelectorAll('.reveal .controls .navigate-right').forEach(b => { b.classList.toggle('enabled', haySiguiente); b.disabled = !haySiguiente; });
+}
+['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden', 'overviewhidden'].forEach(ev => Reveal.on(ev, actualizarBotones));
+Reveal.on('overviewhidden', () => actualizar({ currentSlide: Reveal.getCurrentSlide() }));
+</script>
+</body>
+</html>

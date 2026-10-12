@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de montaje de PC</title>
+<style>
+  :root {
+    --fondo: #FFFDF7;
+    --tarjeta: #FFF8E1;
+    --borde: #FFB300;
+    --texto: #263238;
+    --suave: #546E7A;
+    --ok: #2E7D32;
+    --ok-fondo: #E8F5E9;
+    --mal: #C62828;
+    --mal-fondo: #FFEBEE;
+    --acento: #E65100;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  .app { max-width: 1100px; margin: 0 auto; padding: 12px 16px 20px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 20px; margin: 4px 0; }
+  button { font: inherit; cursor: pointer; }
+  .modos { display: flex; gap: 6px; flex-wrap: wrap; }
+  .modos button {
+    border: 2px solid var(--borde); background: #fff; color: var(--texto);
+    border-radius: 999px; padding: 6px 14px; font-weight: 700;
+  }
+  .modos button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr); gap: 16px; margin-top: 12px; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  #caja { width: 100%; height: auto; display: block; background: #fff; border-radius: 12px; border: 2px solid #ECEFF1; }
+  .panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .bloque { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 10px 12px; }
+  .bloque h2 { font-size: 15px; margin: 0 0 8px; }
+  #mensaje { min-height: 70px; font-size: 15px; line-height: 1.45; }
+  #mensaje.ok { border-color: var(--ok); background: var(--ok-fondo); }
+  #mensaje.mal { border-color: var(--mal); background: var(--mal-fondo); }
+  .fila { display: flex; gap: 8px; flex-wrap: wrap; }
+  .accion {
+    border: 2px solid #90A4AE; background: #fff; border-radius: 10px; padding: 8px 12px; font-weight: 700; color: var(--texto);
+  }
+  .accion.hecho { border-color: var(--ok); background: var(--ok-fondo); color: var(--ok); }
+  .accion.principal { border-color: var(--acento); background: var(--acento); color: #fff; }
+  .bandeja { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .pieza {
+    display: flex; align-items: center; gap: 8px; padding: 8px; border: 2px solid #CFD8DC; border-radius: 10px;
+    background: #fff; cursor: grab; font-size: 14px; text-align: left; touch-action: none; user-select: none; color: var(--texto);
+  }
+  .pieza .muestra { width: 18px; height: 18px; border-radius: 4px; flex: none; border: 1px solid rgba(0,0,0,.25); }
+  .pieza.cable .muestra { height: 6px; border-radius: 3px; }
+  .pieza.sel { border-color: var(--acento); box-shadow: 0 0 0 3px #FFE0B2; }
+  .vacio { color: var(--suave); font-size: 14px; margin: 0; }
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--suave); }
+  .stats b { color: var(--texto); }
+  .fantasma {
+    position: fixed; pointer-events: none; z-index: 10; transform: translate(-50%, -50%);
+    background: #fff; border: 2px solid var(--acento); border-radius: 10px; padding: 6px 10px; font-size: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.2);
+  }
+  .zona { fill: rgba(255, 179, 0, .10); stroke: #FFB300; stroke-width: 2; stroke-dasharray: 6 4; }
+  .zona.activa { fill: rgba(230, 81, 0, .22); stroke: #E65100; stroke-width: 3; }
+  .colocada { cursor: pointer; }
+  .colocada:hover { filter: brightness(1.08); }
+  .monitor {
+    height: 92px; border-radius: 8px; border: 6px solid #37474F; background: #263238; color: #fff;
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font-size: 14px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  .monitor.negro { background: #000; color: #9E9E9E; }
+  .monitor.bios { background: #0D47A1; }
+  .monitor.calor { background: #000; color: #FF8A65; }
+  .monitor.ok { background: linear-gradient(135deg, #1565C0, #00897B); font-family: inherit; font-weight: 700; }
+  .gira { animation: girar .8s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  .sacude { animation: sacudir .35s; }
+  @keyframes sacudir { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Simulador de montaje de PC</h1>
+    <div class="modos" role="group" aria-label="Modo">
+      <button data-modo="montaje" aria-pressed="true">Montaje</button>
+      <button data-modo="desmontaje" aria-pressed="false">Desmontaje</button>
+      <button data-modo="averia" aria-pressed="false">Averías</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <svg id="caja" viewBox="0 0 540 560" aria-label="Interior de la torre">
+      <rect x="20" y="20" width="500" height="510" rx="10" fill="#ECEFF1" stroke="#455A64" stroke-width="4"/>
+      <rect x="60" y="45" width="190" height="95" rx="6" fill="none" stroke="#B0BEC5" stroke-width="2"/>
+      <rect x="410" y="170" width="100" height="130" rx="6" fill="none" stroke="#B0BEC5" stroke-width="2"/>
+      <rect x="22" y="170" width="22" height="110" fill="#90A4AE"/>
+      <text x="270" y="550" font-size="13" fill="#455A64" text-anchor="middle">Parte trasera ← → Parte frontal</text>
+      <g id="capa-base"></g>
+      <g id="capa-comp"></g>
+      <g id="capa-cables"></g>
+      <g id="capa-zonas"></g>
+    </svg>
+
+    <div class="panel">
+      <div id="mensaje" class="bloque" role="status" aria-live="polite"></div>
+
+      <div id="bloque-seguridad" class="bloque">
+        <h2>Seguridad</h2>
+        <div class="fila">
+          <button id="btn-desenchufar" class="accion">🔌 Desenchufar</button>
+          <button id="btn-descargar" class="accion">✋ Tocar la caja metálica</button>
+        </div>
+      </div>
+
+      <div id="bloque-bandeja" class="bloque">
+        <h2 id="titulo-bandeja">Piezas</h2>
+        <div id="bandeja" class="bandeja"></div>
+      </div>
+
+      <div class="bloque">
+        <h2>Prueba de arranque</h2>
+        <div id="monitor" class="monitor">Pantalla apagada</div>
+        <div class="fila" style="margin-top:8px">
+          <button id="btn-encender" class="accion principal">⏻ Enchufar y encender</button>
+          <button id="btn-reiniciar" class="accion">↺ Empezar de nuevo</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <span>Errores: <b id="errores">0</b></span>
+        <span id="progreso"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // Huecos y conectores. "host" es la pieza que debe estar colocada para que exista el hueco.
+  const ZONAS = {
+    'z-fuente': { x: 60, y: 45, w: 190, h: 95, host: null },
+    'z-placa': { x: 75, y: 160, w: 320, h: 345, host: null },
+    'z-disco': { x: 415, y: 175, w: 90, h: 55, host: null },
+    'z-cpu': { x: 165, y: 185, w: 105, h: 105, host: 'placa' },
+    'z-ram1': { x: 294, y: 180, w: 22, h: 130, host: 'placa' },
+    'z-ram2': { x: 322, y: 180, w: 22, h: 130, host: 'placa' },
+    'z-gpu': { x: 85, y: 385, w: 280, h: 38, host: 'placa' },
+    'k-24': { x: 366, y: 290, w: 24, h: 70, host: 'placa' },
+    'k-8': { x: 92, y: 166, w: 46, h: 22, host: 'placa' },
+    'k-satad': { x: 345, y: 436, w: 36, h: 24, host: 'placa' },
+    'k-panel': { x: 290, y: 476, w: 70, h: 24, host: 'placa' },
+    'k-satap': { x: 478, y: 182, w: 24, h: 40, host: 'disco' },
+    'k-pcie': { x: 322, y: 386, w: 38, h: 34, host: 'gpu' }
+  };
+
+  const PIEZAS = [
+    { id: 'placa', nombre: 'Placa base', color: '#C8E6C9', zonas: ['z-placa'], req: [],
+      pista: 'La placa base es la pieza grande del centro. Su panel de conexiones queda en la parte trasera.',
+      consejo: 'La placa se apoya sobre unos separadores metálicos para que no toque la chapa de la caja.' },
+    { id: 'fuente', nombre: 'Fuente de alimentación', color: '#B0BEC5', zonas: ['z-fuente'], req: [],
+      pista: 'La fuente va en su hueco de la parte trasera, arriba.',
+      consejo: 'La fuente nunca se abre: dentro hay condensadores que guardan electricidad.' },
+    { id: 'disco', nombre: 'Disco duro', color: '#FFCCBC', zonas: ['z-disco'], req: [],
+      pista: 'El disco va en la bahía de la parte frontal.',
+      consejo: 'Los discos se atornillan a la bahía para que no vibren.' },
+    { id: 'cpu', nombre: 'Procesador (CPU)', color: '#FFE082', zonas: ['z-cpu'], req: ['placa'],
+      pista: 'La CPU va en el zócalo: el cuadrado de la placa, arriba a la izquierda.',
+      consejo: 'El triángulo dorado de una esquina de la CPU debe coincidir con la marca del zócalo.' },
+    { id: 'disipador', nombre: 'Disipador', color: '#FFF3E0', zonas: ['z-cpu'], req: ['cpu'],
+      pista: 'El disipador se coloca justo encima de la CPU.',
+      consejo: 'Entre la CPU y el disipador va una capa fina de pasta térmica.' },
+    { id: 'ram1', nombre: 'Módulo de RAM', color: '#64B5F6', zonas: ['z-ram1', 'z-ram2'], req: ['placa'],
+      pista: 'La RAM va en las ranuras largas y verticales, junto a la CPU.',
+      consejo: 'Se presiona por los dos extremos hasta que las pestañas hacen clic.' },
+    { id: 'ram2', nombre: 'Módulo de RAM', color: '#64B5F6', zonas: ['z-ram1', 'z-ram2'], req: ['placa'],
+      pista: 'La RAM va en las ranuras largas y verticales, junto a la CPU.',
+      consejo: 'La muesca del módulo no está en el centro: solo entra en una posición.' },
+    { id: 'gpu', nombre: 'Tarjeta gráfica', color: '#CE93D8', zonas: ['z-gpu'], req: ['placa'],
+      pista: 'La gráfica va en la ranura larga y horizontal de la parte baja de la placa.',
+      consejo: 'La pestaña del final de la ranura PCIe se cierra sola al encajar la tarjeta.' },
+    { id: 'c24', nombre: 'Cable 24 pines', color: '#37474F', cable: true, zonas: ['k-24'], req: ['placa', 'fuente'],
+      pista: 'El conector de 24 pines está en el borde derecho de la placa.',
+      consejo: 'Es el conector más grande. Tiene una pestaña que hace clic al encajar.' },
+    { id: 'c8', nombre: 'Cable CPU 8 pines', color: '#FF8F00', cable: true, zonas: ['k-8'], req: ['placa', 'fuente'],
+      pista: 'El conector de la CPU está arriba a la izquierda de la placa, cerca del zócalo.',
+      consejo: 'Es el cable que más se olvida al montar un equipo.' },
+    { id: 'cpcie', nombre: 'Cable PCIe', color: '#6A1B9A', cable: true, zonas: ['k-pcie'], req: ['gpu', 'fuente'],
+      pista: 'La tarjeta gráfica tiene su propio conector de corriente en el extremo.',
+      consejo: 'Las gráficas potentes necesitan más corriente de la que da la ranura.' },
+    { id: 'csatap', nombre: 'SATA alimentación', color: '#212121', cable: true, zonas: ['k-satap'], req: ['disco', 'fuente'],
+      pista: 'Lleva corriente al disco: se conecta en la parte trasera del disco.',
+      consejo: 'Es ancho y plano, con forma de L.' },
+    { id: 'csatad', nombre: 'SATA datos', color: '#C62828', cable: true, zonas: ['k-satad'], req: ['disco', 'placa'],
+      pista: 'Une el disco con la placa: el puerto está en la parte baja derecha de la placa.',
+      consejo: 'Es estrecho y también tiene forma de L.' },
+    { id: 'cpanel', nombre: 'Panel frontal', color: '#1565C0', cable: true, zonas: ['k-panel'], req: ['placa'],
+      pista: 'Los cables de los botones van a los pines pequeños del borde inferior de la placa.',
+      consejo: 'Sin este cable, el botón de encendido de la caja no hace nada.' }
+  ];
+  const P = Object.fromEntries(PIEZAS.map(p => [p.id, p]));
+  const POSICION_INICIAL = {
+    placa: 'z-placa', fuente: 'z-fuente', disco: 'z-disco', cpu: 'z-cpu', disipador: 'z-cpu',
+    ram1: 'z-ram1', ram2: 'z-ram2', gpu: 'z-gpu', c24: 'k-24', c8: 'k-8', cpcie: 'k-pcie',
+    csatap: 'k-satap', csatad: 'k-satad', cpanel: 'k-panel'
+  };
+  const AVERIAS = ['c24', 'cpanel', 'c8', 'ram1', 'disipador', 'gpu', 'cpcie', 'csatad', 'csatap'];
+
+  const $ = id => document.getElementById(id);
+  const svg = $('caja');
+  const capas = { base: $('capa-base'), comp: $('capa-comp'), cables: $('capa-cables'), zonas: $('capa-zonas') };
+
+  const estado = {
+    modo: 'montaje', colocadas: {}, desenchufado: false, descargado: false,
+    errores: 0, seleccion: null, suelta: null, terminado: false
+  };
+
+  // ---------- Utilidades SVG ----------
+  function el(tag, attrs, padre) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (padre) padre.appendChild(n);
+    return n;
+  }
+  function ventilador(g, cx, cy, r, color) {
+    el('circle', { cx, cy, r, fill: '#FAFAFA', stroke: color, 'stroke-width': 2 }, g);
+    const aspas = el('g', { class: 'aspas' }, g);
+    const k = r * 0.75;
+    el('path', {
+      d: `M${cx} ${cy} q${-k * 0.15} ${-k} ${k * 0.6} ${-k} M${cx} ${cy} q${k} ${-k * 0.15} ${k} ${k * 0.6} ` +
+         `M${cx} ${cy} q${k * 0.15} ${k} ${-k * 0.6} ${k} M${cx} ${cy} q${-k} ${k * 0.15} ${-k} ${-k * 0.6}`,
+      fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linecap': 'round'
+    }, aspas);
+    el('circle', { cx, cy, r: 3, fill: color }, g);
+  }
+  function centro(z) { const Z = ZONAS[z]; return [Z.x + Z.w / 2, Z.y + Z.h / 2]; }
+  function curva(sx, sy, tx, ty) { return `M${sx} ${sy} C ${sx} ${(sy + ty) / 2}, ${tx} ${(sy + ty) / 2}, ${tx} ${ty}`; }
+
+  // ---------- Dibujo de cada pieza ----------
+  function dibujar(id, zona) {
+    const p = P[id];
+    const capa = p.cable ? capas.cables : (['placa', 'fuente', 'disco'].includes(id) ? capas.base : capas.comp);
+    const g = el('g', { class: 'colocada', 'data-pieza': id }, capa);
+    const Z = ZONAS[zona];
+    switch (id) {
+      case 'placa':
+        el('rect', { x: Z.x, y: Z.y, width: Z.w, height: Z.h, rx: 6, fill: '#C8E6C9', stroke: '#2E7D32', 'stroke-width': 2 }, g);
+        el('rect', { x: 22, y: 172, width: 22, height: 106, fill: '#607D8B' }, g);
+        el('rect', { x: 185, y: 205, width: 65, height: 65, fill: 'none', stroke: '#2E7D32', 'stroke-width': 2, 'stroke-dasharray': '3 3' }, g);
+        for (const x of [298, 326]) el('rect', { x, y: 182, width: 14, height: 126, rx: 2, fill: '#A5D6A7', stroke: '#2E7D32' }, g);
+        el('rect', { x: 100, y: 400, width: 250, height: 8, rx: 2, fill: '#81C784', stroke: '#2E7D32' }, g);
+        el('rect', { x: 100, y: 455, width: 230, height: 8, rx: 2, fill: '#A5D6A7', stroke: '#2E7D32' }, g);
+        el('rect', { x: 372, y: 295, width: 12, height: 60, rx: 2, fill: '#FAFAFA', stroke: '#424242' }, g);
+        el('rect', { x: 100, y: 170, width: 30, height: 14, rx: 2, fill: '#FAFAFA', stroke: '#424242' }, g);
+        el('rect', { x: 355, y: 441, width: 18, height: 12, rx: 2, fill: '#EF9A9A', stroke: '#C62828' }, g);
+        el('rect', { x: 300, y: 482, width: 50, height: 10, rx: 2, fill: '#FAFAFA', stroke: '#424242' }, g);
+        break;
+      case 'fuente':
+        el('rect', { x: Z.x, y: Z.y, width: Z.w, height: Z.h, rx: 6, fill: '#B0BEC5', stroke: '#455A64', 'stroke-width': 2 }, g);
+        ventilador(g, 155, 92, 32, '#455A64');
+        break;
+      case 'disco':
+        el('rect', { x: Z.x, y: Z.y, width: Z.w, height: Z.h, rx: 4, fill: '#FFCCBC', stroke: '#D84315', 'stroke-width': 2 }, g);
+        el('text', { x: Z.x + Z.w / 2, y: Z.y + 33, 'font-size': 13, fill: '#BF360C', 'text-anchor': 'middle', 'font-weight': 700 }, g).textContent = 'HDD';
+        break;
+      case 'cpu':
+        el('rect', { x: 185, y: 205, width: 65, height: 65, rx: 4, fill: '#FFE082', stroke: '#FF8F00', 'stroke-width': 2 }, g);
+        el('path', { d: 'M189 209 h10 l-10 10 z', fill: '#FF8F00' }, g);
+        el('text', { x: 217, y: 242, 'font-size': 13, fill: '#E65100', 'text-anchor': 'middle', 'font-weight': 700 }, g).textContent = 'CPU';
+        break;
+      case 'disipador':
+        el('rect', { x: Z.x, y: Z.y, width: Z.w, height: Z.h, rx: 6, fill: '#ECEFF1', stroke: '#78909C', 'stroke-width': 2 }, g);
+        ventilador(g, 217, 237, 42, '#546E7A');
+        break;
+      case 'ram1': case 'ram2':
+        el('rect', { x: Z.x + 4, y: Z.y + 2, width: 14, height: Z.h - 4, rx: 2, fill: '#64B5F6', stroke: '#1565C0', 'stroke-width': 2 }, g);
+        break;
+      case 'gpu':
+        el('rect', { x: Z.x, y: Z.y, width: Z.w, height: Z.h, rx: 4, fill: '#CE93D8', stroke: '#6A1B9A', 'stroke-width': 2 }, g);
+        ventilador(g, 150, 404, 15, '#6A1B9A');
+        ventilador(g, 230, 404, 15, '#6A1B9A');
+        break;
+      default: {
+        const origen = { c24: [250, 110], c8: [110, 140], cpcie: [235, 140], csatap: [250, 70], csatad: [415, 215], cpanel: [515, 505] }[id];
+        const [tx, ty] = centro(zona);
+        const d = curva(origen[0], origen[1], tx, ty);
+        el('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 16 }, g);
+        el('path', { d, fill: 'none', stroke: p.color, 'stroke-width': id === 'cpanel' ? 3 : 5, 'stroke-linecap': 'round' }, g);
+        el('rect', { x: tx - 9, y: ty - 7, width: 18, height: 14, rx: 3, fill: p.color, stroke: '#fff', 'stroke-width': 1.5 }, g);
+      }
+    }
+  }
+
+  function redibujar() {
+    for (const c of Object.values(capas)) c.innerHTML = '';
+    // La placa primero y después el resto, para respetar el orden de capas.
+    const orden = PIEZAS.map(p => p.id).filter(id => estado.colocadas[id]);
+    for (const id of orden) dibujar(id, estado.colocadas[id]);
+    if (estado.modo === 'montaje') {
+      for (const z of zonasVisibles()) {
+        const Z = ZONAS[z];
+        el('rect', { x: Z.x, y: Z.y, width: Z.w, height: Z.h, rx: 6, class: 'zona', 'data-zona': z }, capas.zonas);
+      }
+    }
+    pintarBandeja();
+    pintarEstado();
+  }
+
+  // ---------- Reglas ----------
+  const colocada = id => !!estado.colocadas[id];
+  const ocupantes = z => Object.keys(estado.colocadas).filter(id => estado.colocadas[id] === z);
+  function libre(z, id) { return ocupantes(z).every(o => P[id].req.includes(o)) && !ocupantes(z).includes(id); }
+  function zonasVisibles() {
+    return Object.keys(ZONAS).filter(z => {
+      const host = ZONAS[z].host;
+      if (host && !colocada(host)) return false;
+      return PIEZAS.some(p => !colocada(p.id) && p.zonas.includes(z) && libre(z, p.id));
+    });
+  }
+  const nombres = ids => [...new Set(ids.map(i => P[i].nombre))].join(', ');
+  const seguro = () => estado.desenchufado && estado.descargado;
+
+  function mensaje(html, tipo) {
+    const m = $('mensaje');
+    m.innerHTML = html;
+    m.className = 'bloque' + (tipo ? ' ' + tipo : '');
+    if (tipo === 'mal') { m.classList.remove('sacude'); void m.offsetWidth; m.classList.add('sacude'); }
+  }
+  function error(html) { estado.errores++; mensaje(html, 'mal'); pintarEstado(); }
+
+  function avisoSeguridad() {
+    error('<b>¡Alto!</b> Antes de tocar nada: <b>desenchufa</b> el equipo y <b>toca la caja metálica</b> para descargar la electricidad estática.');
+  }
+
+  function intentarColocar(id, zona) {
+    const p = P[id];
+    if (!seguro()) return avisoSeguridad();
+    const faltan = p.req.filter(r => !colocada(r));
+    if (zona && p.zonas.includes(zona)) {
+      if (faltan.length) return error(`Todavía no puedes colocar <b>${p.nombre}</b>. Antes necesitas: <b>${nombres(faltan)}</b>.`);
+      if (!libre(zona, id)) return error('Ese hueco ya está ocupado.');
+      estado.colocadas[id] = zona;
+      estado.seleccion = null;
+      redibujar();
+      const quedan = PIEZAS.filter(q => !colocada(q.id)).length;
+      if (quedan === 0) {
+        mensaje(`✔ <b>${p.nombre}</b> en su sitio.<br>¡Todo colocado! Pulsa <b>«Enchufar y encender»</b> para comprobarlo.`, 'ok');
+      } else {
+        mensaje(`✔ <b>${p.nombre}</b> en su sitio. ${p.consejo}`, 'ok');
+      }
+      return;
+    }
+    if (faltan.length) return error(`Todavía no puedes colocar <b>${p.nombre}</b>. Antes necesitas: <b>${nombres(faltan)}</b>.`);
+    error(`<b>${p.nombre}</b> no va ahí. <i>Pista:</i> ${p.pista}`);
+  }
+
+  function intentarQuitar(id) {
+    if (!seguro()) return avisoSeguridad();
+    const dependen = PIEZAS.filter(q => colocada(q.id) && q.req.includes(id)).map(q => q.id);
+    if (dependen.length) return error(`No puedes quitar <b>${P[id].nombre}</b> todavía. Antes hay que quitar: <b>${nombres(dependen)}</b>.`);
+    delete estado.colocadas[id];
+    redibujar();
+    const quedan = Object.keys(estado.colocadas).length;
+    if (estado.modo === 'desmontaje' && quedan === 0) {
+      estado.terminado = true;
+      mensaje(`🎉 <b>¡Desmontaje completo!</b> Errores: <b>${estado.errores}</b>. Prueba ahora el modo Montaje.`, 'ok');
+    } else {
+      mensaje(`✔ Has quitado <b>${P[id].nombre}</b>.`, 'ok');
+    }
+  }
+
+  function revisar(id) {
+    if (!seguro()) return avisoSeguridad();
+    if (estado.suelta === null) return mensaje('El equipo ya está bien. Pulsa <b>«Enchufar y encender»</b> o pide una nueva avería con <b>«Empezar de nuevo»</b>.');
+    if (id === estado.suelta) {
+      estado.suelta = null;
+      mensaje(`🔧 <b>¡Bien visto!</b> <b>${P[id].nombre}</b> estaba mal conectado. Ya está arreglado. Pulsa <b>«Enchufar y encender»</b> para comprobarlo.`, 'ok');
+    } else {
+      error(`<b>${P[id].nombre}</b> está bien conectado. Vuelve a leer el síntoma y sigue buscando.`);
+    }
+    pintarEstado();
+  }
+
+  function sintoma() {
+    const e = id => colocada(id) && estado.suelta !== id;
+    if (!e('placa')) return { txt: 'Sin placa base no hay nada que encender.', mon: '', fans: false };
+    if (!e('fuente') || !e('c24') || !e('cpanel')) return { txt: 'Pulsas el botón de encendido y no ocurre nada: ni luces ni ventiladores.', mon: '', fans: false };
+    if (!e('cpu') || !e('c8')) return { txt: 'Los ventiladores giran, pero la pantalla se queda negra y no se oye ningún pitido.', mon: 'negro', fans: true };
+    if (!e('disipador')) return { txt: 'Arranca, pero a los pocos segundos se apaga solo. Algo se está calentando demasiado.', mon: 'calor', fans: true };
+    if (!e('ram1') && !e('ram2')) return { txt: 'Los ventiladores giran, la pantalla sigue negra y se oyen pitidos largos y repetidos.', mon: 'negro', fans: true };
+    if (!e('gpu') || !e('cpcie')) return { txt: 'Los ventiladores giran y se oye un pitido largo y varios cortos. No hay imagen.', mon: 'negro', fans: true };
+    if (!e('disco') || !e('csatad') || !e('csatap')) return { txt: 'Aparece el logotipo de la placa y un mensaje de error en la pantalla.', mon: 'bios', fans: true };
+    if (!e('ram1') || !e('ram2')) return { txt: 'El sistema arranca, pero indica que hay <b>8 GB</b> de RAM en lugar de <b>16 GB</b>.', mon: 'ok', fans: true, aviso: true };
+    return { txt: '¡Funciona! Se oye un pitido corto y se carga el sistema operativo.', mon: 'ok', fans: true, exito: true };
+  }
+
+  const TEXTO_MONITOR = {
+    '': 'Pantalla apagada',
+    negro: 'Sin señal',
+    calor: 'CPU OVER TEMPERATURE<br>Apagando…',
+    bios: 'No se encuentra ningún dispositivo de arranque.<br>Inserte un disco y pulse una tecla.',
+    ok: 'Sistema operativo iniciado ✔'
+  };
+
+  function encender() {
+    const s = sintoma();
+    estado.desenchufado = false;
+    estado.descargado = false;
+    const mon = $('monitor');
+    mon.className = 'monitor' + (s.mon ? ' ' + s.mon : '');
+    mon.innerHTML = s.aviso ? 'Memoria: 8 GB (esperado: 16 GB)' : TEXTO_MONITOR[s.mon];
+    svg.querySelectorAll('.aspas').forEach(a => a.classList.toggle('gira', s.fans));
+    let extra = '';
+    if (s.exito && estado.modo === 'montaje') extra = `<br>🎉 <b>Montaje correcto</b> con <b>${estado.errores}</b> errores.`;
+    if (s.exito && estado.modo === 'averia') extra = '<br>🎉 <b>Avería resuelta.</b> Pulsa «Empezar de nuevo» para otra.';
+    if (!s.exito && estado.modo !== 'desmontaje') extra = '<br><i>Para revisar o cambiar algo, primero desenchufa y descarga la electricidad estática.</i>';
+    mensaje(`<b>Síntoma:</b> ${s.txt}${extra}`, s.exito ? 'ok' : (s.aviso ? '' : 'mal'));
+    pintarEstado();
+  }
+
+  function apagarMonitor() {
+    $('monitor').className = 'monitor';
+    $('monitor').innerHTML = TEXTO_MONITOR[''];
+    svg.querySelectorAll('.aspas').forEach(a => a.classList.remove('gira'));
+  }
+
+  // ---------- Interfaz ----------
+  function pintarEstado() {
+    $('btn-desenchufar').classList.toggle('hecho', estado.desenchufado);
+    $('btn-descargar').classList.toggle('hecho', estado.descargado);
+    $('btn-desenchufar').textContent = estado.desenchufado ? '✔ Desenchufado' : '🔌 Desenchufar';
+    $('btn-descargar').textContent = estado.descargado ? '✔ Electricidad estática descargada' : '✋ Tocar la caja metálica';
+    $('errores').textContent = estado.errores;
+    const n = Object.keys(estado.colocadas).length;
+    $('progreso').innerHTML = estado.modo === 'averia' ? '' : `Piezas en la torre: <b>${n}</b> de ${PIEZAS.length}`;
+  }
+
+  function pintarBandeja() {
+    const b = $('bandeja');
+    b.innerHTML = '';
+    if (estado.modo !== 'montaje') { $('bloque-bandeja').classList.add('oculto'); return; }
+    $('bloque-bandeja').classList.remove('oculto');
+    const libres = PIEZAS.filter(p => !colocada(p.id));
+    if (!libres.length) { b.innerHTML = '<p class="vacio">No quedan piezas. Pulsa «Enchufar y encender».</p>'; return; }
+    for (const p of libres) {
+      const btn = document.createElement('button');
+      btn.className = 'pieza' + (p.cable ? ' cable' : '') + (estado.seleccion === p.id ? ' sel' : '');
+      btn.dataset.pieza = p.id;
+      btn.innerHTML = `<span class="muestra" style="background:${p.color}"></span>${p.nombre}`;
+      b.appendChild(btn);
+    }
+  }
+
+  function puntoSVG(cx, cy) {
+    const pt = svg.createSVGPoint();
+    pt.x = cx; pt.y = cy;
+    const m = svg.getScreenCTM();
+    return m ? pt.matrixTransform(m.inverse()) : null;
+  }
+  function zonaEn(cx, cy) {
+    const p = puntoSVG(cx, cy);
+    if (!p) return null;
+    const margen = 10;
+    const candidatas = zonasVisibles().filter(z => {
+      const Z = ZONAS[z];
+      return p.x >= Z.x - margen && p.x <= Z.x + Z.w + margen && p.y >= Z.y - margen && p.y <= Z.y + Z.h + margen;
+    });
+    candidatas.sort((a, b) => ZONAS[a].w * ZONAS[a].h - ZONAS[b].w * ZONAS[b].h);
+    return candidatas[0] || null;
+  }
+  function resaltar(z) {
+    capas.zonas.querySelectorAll('.zona').forEach(r => r.classList.toggle('activa', r.dataset.zona === z));
+  }
+
+  // Arrastrar desde la bandeja (ratón y pantalla táctil). Un toque sin mover selecciona la pieza.
+  let arrastre = null;
+  $('bandeja').addEventListener('pointerdown', ev => {
+    const btn = ev.target.closest('.pieza');
+    if (!btn) return;
+    ev.preventDefault();
+    btn.setPointerCapture(ev.pointerId);
+    arrastre = { id: btn.dataset.pieza, x: ev.clientX, y: ev.clientY, fantasma: null, btn };
+  });
+  $('bandeja').addEventListener('pointermove', ev => {
+    if (!arrastre) return;
+    if (!arrastre.fantasma && Math.hypot(ev.clientX - arrastre.x, ev.clientY - arrastre.y) > 6) {
+      const f = document.createElement('div');
+      f.className = 'fantasma';
+      f.innerHTML = arrastre.btn.innerHTML;
+      document.body.appendChild(f);
+      arrastre.fantasma = f;
+    }
+    if (arrastre.fantasma) {
+      arrastre.fantasma.style.left = ev.clientX + 'px';
+      arrastre.fantasma.style.top = ev.clientY + 'px';
+      resaltar(zonaEn(ev.clientX, ev.clientY));
+    }
+  });
+  function finArrastre(ev, cancelado) {
+    if (!arrastre) return;
+    const a = arrastre;
+    arrastre = null;
+    resaltar(null);
+    if (a.fantasma) {
+      a.fantasma.remove();
+      if (cancelado) return;
+      const r = svg.getBoundingClientRect();
+      const dentro = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+      if (dentro) intentarColocar(a.id, zonaEn(ev.clientX, ev.clientY));
+    } else if (!cancelado) {
+      estado.seleccion = estado.seleccion === a.id ? null : a.id;
+      pintarBandeja();
+      if (estado.seleccion) mensaje(`Has elegido <b>${P[a.id].nombre}</b>. Ahora toca el hueco de la torre donde va.`);
+    }
+  }
+  $('bandeja').addEventListener('pointerup', ev => finArrastre(ev, false));
+  $('bandeja').addEventListener('pointercancel', ev => finArrastre(ev, true));
+
+  svg.addEventListener('click', ev => {
+    const g = ev.target.closest('[data-pieza]');
+    if (estado.modo === 'montaje' && estado.seleccion) {
+      return intentarColocar(estado.seleccion, zonaEn(ev.clientX, ev.clientY));
+    }
+    if (!g) return;
+    apagarMonitor();
+    if (estado.modo === 'averia') revisar(g.dataset.pieza);
+    else intentarQuitar(g.dataset.pieza);
+  });
+
+  $('btn-desenchufar').addEventListener('click', () => {
+    estado.desenchufado = true;
+    apagarMonitor();
+    pintarEstado();
+    mensaje(estado.descargado ? 'Listo para trabajar.' : 'Bien. Ahora toca la caja metálica para descargar la electricidad estática.');
+  });
+  $('btn-descargar').addEventListener('click', () => {
+    estado.descargado = true;
+    pintarEstado();
+    mensaje(estado.desenchufado ? 'Listo para trabajar.' : 'Bien. No olvides desenchufar el equipo.');
+  });
+  $('btn-encender').addEventListener('click', encender);
+  $('btn-reiniciar').addEventListener('click', () => iniciar(estado.modo));
+  document.querySelectorAll('.modos button').forEach(b => b.addEventListener('click', () => iniciar(b.dataset.modo)));
+
+  const INTRO = {
+    montaje: 'Monta el ordenador pieza a pieza. Primero, <b>seguridad</b>: desenchufa y toca la caja metálica. ' +
+      'Después arrastra cada pieza a su sitio, o tócala y luego toca su hueco. Si tocas una pieza ya colocada, la quitas.',
+    desmontaje: 'Desmonta el ordenador. Primero, <b>seguridad</b>. Después toca cada pieza para quitarla. ' +
+      'Recuerda: de fuera hacia dentro.',
+    averia: 'Este ordenador tiene <b>una avería</b>. Pulsa <b>«Enchufar y encender»</b> y lee el síntoma. ' +
+      'Después desenchufa, descarga la electricidad estática y toca la pieza que creas que está mal conectada.'
+  };
+
+  function iniciar(modo) {
+    estado.modo = modo;
+    estado.errores = 0;
+    estado.seleccion = null;
+    estado.terminado = false;
+    estado.suelta = null;
+    estado.desenchufado = false;
+    estado.descargado = false;
+    estado.colocadas = modo === 'montaje' ? {} : { ...POSICION_INICIAL };
+    if (modo === 'averia') estado.suelta = AVERIAS[Math.floor(Math.random() * AVERIAS.length)];
+    document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
+    apagarMonitor();
+    redibujar();
+    mensaje(INTRO[modo]);
+  }
+
+  iniciar('montaje');
+})();
+</script>
+</body>
+</html>

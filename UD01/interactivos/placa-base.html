@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identifica la placa base</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A;
+    --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE; --acento: #E65100;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 1100px; margin: 0 auto; padding: 12px 16px 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 4px 0; }
+  .modos { display: flex; gap: 6px; flex-wrap: wrap; }
+  .modos button, .accion { font: inherit; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; color: var(--texto); }
+  .modos button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, 1fr); gap: 16px; margin-top: 12px; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  .foto { position: relative; border-radius: 12px; overflow: hidden; user-select: none; }
+  .foto img { width: 100%; display: block; }
+  .zona { position: absolute; border: 2px solid transparent; border-radius: 6px; cursor: pointer; transition: background .15s, border-color .15s; }
+  .ver .zona { border-color: rgba(255, 179, 0, .9); background: rgba(255, 179, 0, .18); }
+  .zona:hover, .zona.activa { border-color: #FFEB3B !important; background: rgba(255, 235, 59, .35) !important; }
+  .zona .num { position: absolute; left: -2px; top: -2px; background: var(--acento); color: #fff; font-size: 11px; font-weight: 700; border-radius: 6px 0 6px 0; padding: 0 5px; display: none; }
+  .ver .zona .num { display: block; }
+  .reto .zona { border-color: transparent; background: transparent; cursor: crosshair; }
+  .zona.bien { border-color: #66BB6A !important; background: rgba(102, 187, 106, .45) !important; }
+  .zona.mostrar { border-color: #FF5252 !important; background: rgba(255, 82, 82, .35) !important; animation: latido .6s 3; }
+  @keyframes latido { 50% { transform: scale(1.04); } }
+  .marca { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 3px solid #fff; pointer-events: none; z-index: 1001; }
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .bloque { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.45; }
+  .bloque h2 { font-size: 17px; margin: 0 0 6px; }
+  .bloque.ok { background: var(--ok-fondo); border-color: var(--ok); }
+  .bloque.mal { background: var(--mal-fondo); border-color: var(--mal); }
+  .objetivo { font-size: 20px; font-weight: 700; color: var(--acento); }
+  .stats { font-size: 14px; color: var(--suave); }
+  .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 14px; }
+  .lista button { font: inherit; text-align: left; border: 0; background: none; cursor: pointer; padding: 2px 0; color: var(--texto); }
+  .lista button:hover { color: var(--acento); }
+  .lista b { color: var(--acento); }
+  .quiz img { width: 100%; max-height: 330px; object-fit: contain; background: #fff; border-radius: 12px; border: 2px solid #ECEFF1; }
+  .opciones { display: grid; gap: 8px; }
+  .opciones button { font: inherit; cursor: pointer; border: 3px solid #CFD8DC; background: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; text-align: left; color: var(--texto); }
+  .opciones button:hover:not(:disabled) { border-color: var(--acento); }
+  .opciones button.correcta { border-color: var(--ok); background: var(--ok-fondo); }
+  .opciones button.fallo { border-color: var(--mal); background: var(--mal-fondo); }
+  .creditos { font-size: 12px; color: var(--suave); margin-top: 10px; }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Identifica la placa base</h1>
+    <div class="modos" role="group" aria-label="Modo">
+      <button data-modo="explorar" aria-pressed="true">🔍 Explorar</button>
+      <button data-modo="reto" aria-pressed="false">🎯 Encuentra el componente</button>
+      <button data-modo="conectores" aria-pressed="false">🔌 ¿Qué conector es?</button>
+    </div>
+  </header>
+
+  <div class="layout" id="vistaPlaca">
+    <div>
+      <div class="foto ver" id="foto">
+        <img src="../img/placa-base-real.jpg" alt="Placa base ASUS ROG Strix Z390-F vista desde arriba" id="img">
+      </div>
+    </div>
+    <div class="panel">
+      <div class="bloque" id="info"></div>
+      <div class="bloque" id="extra"></div>
+    </div>
+  </div>
+
+  <div class="layout oculto" id="vistaConectores">
+    <div class="quiz"><img id="fotoConector" alt="Conector"></div>
+    <div class="panel">
+      <div class="bloque">
+        <div class="stats" id="statsCon"></div>
+        <h2>¿Qué conector es?</h2>
+        <div class="opciones" id="opciones"></div>
+      </div>
+      <div class="bloque oculto" id="resCon" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <p class="creditos">Foto de la placa: «Asus ROG Strix Z390-F Gaming», PantheraLeo1359531, CC BY 4.0, Wikimedia Commons (girada y reducida).
+  Fotos de conectores de Wikimedia Commons: Dsimic (CC BY-SA 3.0), smial (Licencia Arte Libre), Cybercobra (CC BY-SA 4.0), Afrank99 (CC BY-SA 3.0), hystiff (CC0), Bubba73 (CC BY-SA 4.0).</p>
+</div>
+<script>
+(function () {
+  // Zonas en % de la imagen: [izquierda, arriba, ancho, alto]
+  const C = [
+    { id: 'cpu', n: 'Zócalo de la CPU', z: [[46, 24.9, 18, 20.8]],
+      d: 'Aquí se coloca el procesador. Este es un zócalo <b>LGA 1151</b> de Intel: las patillas están en la placa y la CPU tiene contactos planos. La palanca metálica sujeta la CPU.' },
+    { id: 'ram', n: 'Ranuras de memoria RAM', z: [[70, 15.0, 15, 39.9]],
+      d: 'Cuatro ranuras <b>DIMM</b> para módulos DDR4. Junto a cada extremo hay una pestaña que se cierra al encajar el módulo. Si solo pones dos módulos, el manual indica en qué ranuras van.' },
+    { id: 'atx24', n: 'Conector de alimentación de 24 pines', z: [[87, 32.4, 4.5, 15.8]],
+      d: 'El conector más grande: aquí llega el cable <b>ATX de 24 pines</b> de la fuente, que alimenta toda la placa.' },
+    { id: 'cpu8', n: 'Conector de 8 pines de la CPU', z: [[26.5, 12.1, 7.5, 4.2]],
+      d: 'Corriente extra para el procesador (<b>ATX12V / EPS</b>). Está cerca del zócalo y de los reguladores de voltaje. Si se olvida, el equipo no arranca.' },
+    { id: 'pcie16', n: 'Ranuras PCIe x16', z: [[26, 59.4, 31, 3.7], [26, 75.2, 31, 3.7], [26, 86.9, 31, 3.7]],
+      d: 'Las ranuras largas, para la <b>tarjeta gráfica</b>. La de arriba, más cerca de la CPU, es la más rápida: ahí va la gráfica principal.' },
+    { id: 'pcie1', n: 'Ranuras PCIe x1', z: [[26, 54.0, 10, 3.7], [26, 70.2, 10, 3.7], [26, 81.9, 10, 3.3]],
+      d: 'Ranuras cortas para tarjetas de expansión pequeñas: Wi-Fi, sonido, capturadoras, más puertos USB...' },
+    { id: 'm2', n: 'Ranura M.2', z: [[37, 49.0, 28, 9.1]],
+      d: 'Para <b>SSD M.2</b>: tarjetas pequeñas que se atornillan directamente a la placa, sin cables. Los números 2242, 2260 y 2280 marcan dónde va el tornillo según la longitud del SSD.' },
+    { id: 'sata', n: 'Puertos SATA', z: [[86, 59.0, 6, 13.3]],
+      d: 'Seis puertos (en tres bloques de dos) para conectar los <b>cables de datos SATA</b> de los discos duros, SSD de 2,5" y unidades ópticas.' },
+    { id: 'chipset', n: 'Disipador del chipset (y de un M.2)', z: [[61, 59.0, 24, 23.3]],
+      d: 'Debajo está el <b>chipset</b>, el chip que coordina la comunicación entre la CPU y los puertos (USB, SATA...). Esta placa esconde además una segunda ranura M.2 bajo el disipador.' },
+    { id: 'pila', n: 'Pila de la BIOS (CMOS)', z: [[38, 64.4, 7.5, 6.2]],
+      d: 'Una pila de botón <b>CR2032</b> que mantiene la hora y la configuración de la BIOS con el equipo desenchufado. Si la fecha se desajusta cada vez que enciendes, hay que cambiarla.' },
+    { id: 'io', n: 'Panel trasero de conexiones', z: [[10, 8.3, 20, 45.7]],
+      d: 'Debajo de esta carcasa están los <b>puertos traseros</b>: USB, red, audio, salidas de vídeo... Es la parte que asoma por detrás de la torre.' },
+    { id: 'vrm', n: 'Disipadores de los VRM', z: [[30, 10.8, 36, 11.6], [30, 22.4, 10, 24.1]],
+      d: 'Los <b>VRM</b> (reguladores de voltaje) convierten los 12 V de la fuente en el voltaje bajo que necesita la CPU. Se calientan mucho, por eso llevan disipadores.' },
+    { id: 'panel', n: 'Conector del panel frontal', z: [[80, 89.4, 11, 4.2]],
+      d: 'Pines pequeños para los cables de la caja: <b>botón de encendido</b>, reinicio, luz de encendido y luz de disco. El manual indica el orden exacto.' },
+    { id: 'audio', n: 'Sonido integrado', z: [[14, 74.8, 12, 19.1]],
+      d: 'El chip de sonido y sus <b>condensadores</b> dorados, separados del resto de la placa para reducir interferencias.' }
+  ];
+  const CONECTORES = [
+    { f: 'atx-24pines', n: 'ATX de 24 pines', d: 'Alimenta la placa base. Es el conector más grande de la fuente.' },
+    { f: 'cpu-8pines', n: 'CPU de 8 pines (o 4+4)', d: 'Alimenta el procesador. Puede ser un bloque de 8 o dos de 4 que se unen.' },
+    { f: 'pcie-6-2', n: 'PCIe 6+2 pines', d: 'Alimenta la tarjeta gráfica. La parte de 2 pines se separa para usarlo como 6 pines.' },
+    { f: 'sata-alimentacion', n: 'SATA de alimentación', d: 'Lleva corriente a los discos. Ancho, plano y con forma de L, con 15 contactos.' },
+    { f: 'sata-datos-cable', n: 'Cable SATA de datos', d: 'Une el disco con la placa. Estrecho, con forma de L y 7 contactos. Este tiene el extremo en ángulo.' },
+    { f: 'sata-disco', n: 'Conectores SATA de un disco', d: 'En el disco: a la izquierda, el de datos (corto); a la derecha, el de alimentación (largo). Los dos tienen forma de L para que solo entren en una posición.' },
+    { f: 'sata-placa', n: 'Puertos SATA de la placa', d: 'En la placa base, para enchufar los cables de datos de los discos. Suelen estar en un borde, en grupos.' },
+    { f: 'molex', n: 'Molex de 4 pines', d: 'Conector antiguo de alimentación para discos IDE, unidades ópticas y ventiladores. Lo encontrarás en equipos viejos.' },
+    { f: 'panel-frontal-placa', n: 'Conector del panel frontal (en la placa)', d: 'Pines pequeños en la esquina de la placa para el botón de encendido, el reinicio y las luces de la caja.' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const foto = $('foto');
+  let modo = 'explorar', reto = null;
+
+  // Crear las zonas
+  C.forEach((c, i) => c.z.forEach(r => {
+    const z = document.createElement('div');
+    z.className = 'zona';
+    z.dataset.id = c.id;
+    z.style.left = r[0] + '%'; z.style.top = r[1] + '%'; z.style.width = r[2] + '%'; z.style.height = r[3] + '%';
+    // Las zonas pequeñas quedan encima de las grandes que las rodean (p. ej., el conector de 8 pines sobre los VRM)
+    z.style.zIndex = 1000 - Math.round(r[2] * r[3]);
+    z.innerHTML = `<span class="num">${i + 1}</span>`;
+    z.title = modo === 'explorar' ? c.n : '';
+    foto.appendChild(z);
+  }));
+  const zonas = () => [...foto.querySelectorAll('.zona')];
+  const comp = id => C.find(c => c.id === id);
+
+  // La zona más pequeña que contiene el punto (algunas se solapan)
+  function zonaEn(px, py) {
+    let mejor = null, area = Infinity;
+    for (const c of C) for (const r of c.z) {
+      if (px >= r[0] && px <= r[0] + r[2] && py >= r[1] && py <= r[1] + r[3] && r[2] * r[3] < area) { mejor = c; area = r[2] * r[3]; }
+    }
+    return mejor;
+  }
+
+  function explorar(id) {
+    zonas().forEach(z => z.classList.toggle('activa', z.dataset.id === id));
+    const c = comp(id);
+    $('info').className = 'bloque';
+    $('info').innerHTML = `<h2>${C.indexOf(c) + 1}. ${c.n}</h2>${c.d}`;
+  }
+
+  function pintarLista() {
+    $('extra').className = 'bloque';
+    $('extra').innerHTML = '<h2>Componentes</h2><div class="lista">' +
+      C.map((c, i) => `<button data-id="${c.id}"><b>${i + 1}</b> ${c.n}</button>`).join('') +
+      '</div><p class="stats" style="margin:10px 0 0"><label><input type="checkbox" id="verZonas" checked> Mostrar las zonas</label></p>';
+    $('extra').querySelectorAll('[data-id]').forEach(b => b.addEventListener('click', () => explorar(b.dataset.id)));
+    $('verZonas').addEventListener('change', e => foto.classList.toggle('ver', e.target.checked));
+  }
+
+  function nuevaPregunta() {
+    zonas().forEach(z => z.classList.remove('bien', 'mostrar'));
+    foto.querySelectorAll('.marca').forEach(m => m.remove());
+    if (reto.pendientes.length === 0) {
+      $('info').className = 'bloque ok';
+      $('info').innerHTML = `<h2>🎉 ¡Reto terminado!</h2>Has acertado <b>${reto.aciertos}</b> de ${reto.total} a la primera.<br><button class="accion" id="otra" style="margin-top:10px">Jugar otra vez</button>`;
+      $('otra').addEventListener('click', empezarReto);
+      $('extra').classList.add('oculto');
+      return;
+    }
+    reto.actual = reto.pendientes.shift();
+    reto.intentos = 0;
+    $('info').className = 'bloque';
+    $('info').innerHTML = `<div class="stats">Pregunta ${reto.total - reto.pendientes.length} de ${reto.total} · Aciertos: ${reto.aciertos}</div>Toca en la foto:<div class="objetivo">${reto.actual.n}</div>`;
+    $('extra').classList.add('oculto');
+  }
+  function empezarReto() {
+    const orden = C.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+    reto = { pendientes: orden, total: orden.length, aciertos: 0, actual: null, intentos: 0, bloqueado: false };
+    nuevaPregunta();
+  }
+  function responderReto(px, py) {
+    if (!reto || !reto.actual || reto.bloqueado) return;
+    const marca = document.createElement('div');
+    marca.className = 'marca';
+    marca.style.left = px + '%'; marca.style.top = py + '%';
+    const tocada = zonaEn(px, py);
+    const bien = tocada && tocada.id === reto.actual.id;
+    marca.style.background = bien ? '#43A047' : '#E53935';
+    foto.appendChild(marca);
+    reto.intentos++;
+    if (bien) {
+      if (reto.intentos === 1) reto.aciertos++;
+      zonas().filter(z => z.dataset.id === reto.actual.id).forEach(z => z.classList.add('bien'));
+      $('extra').className = 'bloque ok';
+      $('extra').innerHTML = `<b>✔ ¡Correcto!</b> ${reto.actual.d}<br><button class="accion" id="sig" style="margin-top:10px">Siguiente →</button>`;
+      $('sig').addEventListener('click', () => { reto.bloqueado = false; nuevaPregunta(); });
+      reto.bloqueado = true;
+    } else if (reto.intentos >= 2) {
+      zonas().filter(z => z.dataset.id === reto.actual.id).forEach(z => z.classList.add('mostrar'));
+      $('extra').className = 'bloque mal';
+      $('extra').innerHTML = `<b>✘ Está aquí</b> (en rojo). ${tocada ? 'Has tocado: <i>' + tocada.n + '</i>. ' : ''}${reto.actual.d}<br><button class="accion" id="sig" style="margin-top:10px">Siguiente →</button>`;
+      $('sig').addEventListener('click', () => { reto.bloqueado = false; nuevaPregunta(); });
+      reto.bloqueado = true;
+    } else {
+      $('extra').className = 'bloque mal';
+      $('extra').innerHTML = `<b>✘ No.</b> ${tocada ? 'Eso es: <i>' + tocada.n + '</i>.' : 'Ahí no hay ningún componente de la lista.'} Prueba otra vez.`;
+    }
+  }
+
+  // Cuestionario de fotos de conectores
+  let qc = null;
+  function empezarConectores() {
+    qc = { orden: CONECTORES.slice().sort(() => Math.random() - 0.5), i: 0, aciertos: 0 };
+    preguntaConector();
+  }
+  function preguntaConector() {
+    $('resCon').classList.add('oculto');
+    if (qc.i >= qc.orden.length) {
+      $('fotoConector').src = '../img/placa-base-real.jpg';
+      $('statsCon').textContent = '';
+      $('opciones').innerHTML = `<div>🎉 Has acertado <b>${qc.aciertos}</b> de ${qc.orden.length}.</div><button class="accion" id="otraCon">Jugar otra vez</button>`;
+      $('otraCon').addEventListener('click', empezarConectores);
+      return;
+    }
+    const c = qc.orden[qc.i];
+    $('fotoConector').src = `../img/conectores/${c.f}.jpg`;
+    $('statsCon').textContent = `Foto ${qc.i + 1} de ${qc.orden.length} · Aciertos: ${qc.aciertos}`;
+    const otros = CONECTORES.filter(o => o !== c).sort(() => Math.random() - 0.5).slice(0, 3);
+    const ops = [c, ...otros].sort(() => Math.random() - 0.5);
+    $('opciones').innerHTML = '';
+    ops.forEach(o => {
+      const b = document.createElement('button');
+      b.textContent = o.n;
+      b.addEventListener('click', () => {
+        const bien = o === c;
+        if (bien) qc.aciertos++;
+        $('opciones').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === c.n) x.classList.add('correcta'); });
+        if (!bien) b.classList.add('fallo');
+        $('resCon').className = 'bloque ' + (bien ? 'ok' : 'mal');
+        $('resCon').innerHTML = `${bien ? '✔ <b>¡Correcto!</b>' : '✘ <b>Es: ' + c.n + '.</b>'} ${c.d}<br><button class="accion" id="sigCon" style="margin-top:10px">Siguiente →</button>`;
+        $('sigCon').addEventListener('click', () => { qc.i++; preguntaConector(); });
+      });
+      $('opciones').appendChild(b);
+    });
+  }
+
+  foto.addEventListener('click', e => {
+    const r = foto.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width * 100, py = (e.clientY - r.top) / r.height * 100;
+    if (modo === 'explorar') { const c = zonaEn(px, py); if (c) explorar(c.id); }
+    else if (modo === 'reto') responderReto(px, py);
+  });
+
+  function cambiarModo(m) {
+    modo = m;
+    document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === m)));
+    $('vistaPlaca').classList.toggle('oculto', m === 'conectores');
+    $('vistaConectores').classList.toggle('oculto', m !== 'conectores');
+    zonas().forEach(z => z.classList.remove('activa', 'bien', 'mostrar'));
+    foto.querySelectorAll('.marca').forEach(x => x.remove());
+    $('extra').classList.remove('oculto');
+    if (m === 'explorar') {
+      foto.classList.remove('reto'); foto.classList.add('ver');
+      $('info').className = 'bloque';
+      $('info').innerHTML = '<h2>Explora la placa</h2>Toca cualquier zona de la foto, o un nombre de la lista, para saber qué es y para qué sirve.';
+      pintarLista();
+    } else if (m === 'reto') {
+      foto.classList.remove('ver'); foto.classList.add('reto');
+      empezarReto();
+    } else {
+      empezarConectores();
+    }
+  }
+  document.querySelectorAll('.modos button').forEach(b => b.addEventListener('click', () => cambiarModo(b.dataset.modo)));
+  cambiarModo('explorar');
+})();
+</script>
+</body>
+</html>

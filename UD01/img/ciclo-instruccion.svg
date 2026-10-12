@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>El ciclo de instrucción</title>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#455A64"/>
+    </marker>
+  </defs>
+  <rect width="900" height="420" rx="16" fill="#FFFDF7"/>
+
+  <!-- Centro -->
+  <circle cx="300" cy="210" r="62" fill="#FFF8E1" stroke="#FFB300" stroke-width="3"/>
+  <text x="300" y="205" font-size="30" text-anchor="middle">🧠</text>
+  <text x="300" y="232" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">CPU</text>
+
+  <!-- Flechas del ciclo -->
+  <g fill="none" stroke="#455A64" stroke-width="3" marker-end="url(#f)">
+    <path d="M370 95 C 430 120, 460 150, 462 175"/>
+    <path d="M440 300 C 410 335, 380 345, 360 350"/>
+    <path d="M230 330 C 170 310, 145 285, 140 255"/>
+    <path d="M160 120 C 190 85, 220 75, 240 72"/>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="215" y="30" width="180" height="72" rx="14" fill="#FFF3E0" stroke="#FB8C00" stroke-width="2"/>
+    <text x="305" y="58" font-size="16" font-weight="700" fill="#E65100">1. Buscar</text>
+    <text x="305" y="78" font-size="12" fill="#455A64">trae de la RAM la</text>
+    <text x="305" y="93" font-size="12" fill="#455A64">instrucción que indica el PC</text>
+
+    <rect x="390" y="180" width="180" height="72" rx="14" fill="#F3E5F5" stroke="#8E24AA" stroke-width="2"/>
+    <text x="480" y="208" font-size="16" font-weight="700" fill="#6A1B9A">2. Decodificar</text>
+    <text x="480" y="228" font-size="12" fill="#455A64">la unidad de control</text>
+    <text x="480" y="243" font-size="12" fill="#455A64">entiende qué hay que hacer</text>
+
+    <rect x="210" y="320" width="180" height="72" rx="14" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text x="300" y="348" font-size="16" font-weight="700" fill="#1565C0">3. Ejecutar</text>
+    <text x="300" y="368" font-size="12" fill="#455A64">la ALU calcula, se copia</text>
+    <text x="300" y="383" font-size="12" fill="#455A64">un dato o se muestra algo</text>
+
+    <rect x="30" y="180" width="180" height="72" rx="14" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+    <text x="120" y="208" font-size="16" font-weight="700" fill="#2E7D32">4. Guardar</text>
+    <text x="120" y="228" font-size="12" fill="#455A64">guarda el resultado y</text>
+    <text x="120" y="243" font-size="12" fill="#455A64">el PC pasa a la siguiente</text>
+  </g>
+
+  <!-- PC como marcapáginas -->
+  <rect x="600" y="60" width="270" height="300" rx="14" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="2"/>
+  <text x="735" y="90" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">📑 El PC, un marcapáginas</text>
+  <g font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#263238">
+    <rect x="625" y="110" width="220" height="30" rx="6" fill="#ECEFF1"/><text x="640" y="130">0 · CARGAR 7</text>
+    <rect x="625" y="146" width="220" height="30" rx="6" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/><text x="640" y="166">1 · SUMAR 8</text>
+    <rect x="625" y="182" width="220" height="30" rx="6" fill="#ECEFF1"/><text x="640" y="202">2 · GUARDAR 9</text>
+    <rect x="625" y="218" width="220" height="30" rx="6" fill="#ECEFF1"/><text x="640" y="238">3 · MOSTRAR 9</text>
+  </g>
+  <path d="M845 161 h18" stroke="#E65100" stroke-width="3" marker-end="url(#f)" transform="rotate(180 854 161)"/>
+  <text x="735" y="280" font-size="13" fill="#455A64" text-anchor="middle">PC = 1: la próxima instrucción</text>
+  <text x="735" y="298" font-size="13" fill="#455A64" text-anchor="middle">que se buscará es la de la celda 1</text>
+  <text x="735" y="335" font-size="13" font-weight="700" fill="#E65100" text-anchor="middle">Miles de millones de vueltas por segundo</text>
+</svg>

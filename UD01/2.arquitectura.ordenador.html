@@ -274,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -438,6 +440,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#26-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠2.6. Practica
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -476,8 +487,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="4.montaje.desmontaje.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Montaje y desmontaje de un ordenador
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
+      
+        
       
         
       
@@ -491,10 +527,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
         
           
-          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
             
   
   
@@ -507,8 +543,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
             <span class="md-nav__icon md-icon"></span>
             Tareas
           </label>
@@ -564,6 +600,31 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/3.Taller.desmontaje.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Taller: desmontamos y montamos una torre
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -598,10 +659,20 @@
 <h1 id="2-arquitectura-de-ordenadores">⁠2. Arquitectura de ordenadores<a class="headerlink" href="#2-arquitectura-de-ordenadores" title="Permanent link">&para;</a></h1>
 <p>Un ordenador puede parecer una sola máquina, pero en realidad es un equipo de componentes que colaboran continuamente. La <strong>arquitectura de ordenadores</strong> estudia qué componentes forman ese equipo, qué función tiene cada uno y cómo intercambian información.</p>
 <p>Piensa en una cocina: hay una persona que organiza, otras que preparan los alimentos, una encimera donde se trabaja y armarios donde se guardan las cosas. En un ordenador ocurre algo parecido: la CPU coordina y calcula, la RAM mantiene a mano lo que se está usando y el almacenamiento conserva los datos cuando apagamos el equipo.</p>
+<div class="admonition note">
+<p class="admonition-title">Qué vas a aprender</p>
+<ul>
+<li>El modelo de Von Neumann: CPU, memoria, entrada/salida y buses.</li>
+<li>Cómo ejecuta la CPU un programa, instrucción a instrucción.</li>
+<li>Qué significan la frecuencia, los núcleos y las arquitecturas x86 y ARM.</li>
+<li>Las diferencias entre RAM, firmware y almacenamiento.</li>
+<li>Qué ocurre al encender el ordenador.</li>
+</ul>
+</div>
 <h2 id="21-arquitectura-de-von-neumann">⁠2.1. Arquitectura de Von Neumann<a class="headerlink" href="#21-arquitectura-de-von-neumann" title="Permanent link">&para;</a></h2>
 <p>En 1945, el matemático <strong>John von Neumann</strong> describió un modelo que sigue siendo la base de la mayoría de ordenadores actuales. Su idea esencial fue guardar en la memoria principal tanto los <strong>datos</strong> como las <strong>instrucciones</strong> de los programas.</p>
 <figure>
-<p><img alt="" src="img/Von-Neumann.avif" width="60%" /></p>
+<p><img alt="John von Neumann junto al ordenador del IAS" src="img/Von-Neumann.avif" width="60%" /></p>
 <figcaption>
 <p>John von Neumann, en 1952, junto al ordenador del Instituto de Estudios Avanzados de Princeton (Nueva Jersey, EE UU)</p>
 </figcaption>
@@ -613,22 +684,12 @@
 <li><strong>Entrada/Salida (E/S o I/O):</strong> permite comunicarse con personas, redes y otros dispositivos.</li>
 </ol>
 <p>Los bloques se conectan mediante <strong>buses</strong>, que son vías por las que circula información. <strong>Hay buses de datos, de direcciones y de control</strong>: unos transportan la información, otros indican dónde debe ir y otros coordinan cuándo se realiza cada operación.</p>
-<p>A continuación se muestra un modelo simplificado de la arquitectura de Von Neumann.</p>
-<pre class="mermaid"><code>flowchart LR
-    subgraph CPU ["CPU: procesa y coordina"]
-        UC["Unidad de control"]
-        ALU["ALU: cálculos y decisiones lógicas"]
-        REG["Registros: datos inmediatos"]
-        UC &lt;--&gt; ALU
-        UC &lt;--&gt; REG
-        ALU &lt;--&gt; REG
-    end
-
-    RAM["RAM\nprogramas y datos en uso"]
-    ES["Entrada / Salida\nteclado, pantalla, red, almacenamiento"]
-
-    CPU &lt;--&gt;|"buses"| RAM
-    CPU &lt;--&gt;|"buses"| ES</code></pre>
+<figure>
+<p><img alt="Arquitectura de Von Neumann" src="img/von-neumann.svg" width="100%" /></p>
+<figcaption>
+<p>Modelo de Von Neumann: la CPU, la memoria y la entrada/salida se comunican a través de tres buses</p>
+</figcaption>
+</figure>
 <h3 id="211-el-ciclo-de-instruccion">⁠2.1.1. El ciclo de instrucción<a class="headerlink" href="#211-el-ciclo-de-instruccion" title="Permanent link">&para;</a></h3>
 <p>Un programa no se ejecuta «de golpe». La CPU repite millones o miles de millones de veces un ciclo muy rápido:</p>
 <ol>
@@ -637,7 +698,18 @@
 <li><strong>Ejecuta</strong> la operación: sumar, comparar, copiar un dato, mostrar algo en pantalla...</li>
 <li><strong>Guarda</strong> el resultado o prepara la siguiente instrucción.</li>
 </ol>
+<figure>
+<p><img alt="Ciclo de instrucción" src="img/ciclo-instruccion.svg" width="100%" /></p>
+<figcaption>
+<p>El ciclo de instrucción se repite una y otra vez; el contador de programa (PC) marca por dónde va</p>
+</figcaption>
+</figure>
 <p>El <strong>contador de programa</strong> es un pequeño registro que indica cuál es la siguiente instrucción que debe buscar la CPU. Funciona como un marcapáginas.</p>
+<h3 id="212-simulador-mira-la-cpu-por-dentro">⁠2.1.2. Simulador: mira la CPU por dentro<a class="headerlink" href="#212-simulador-mira-la-cpu-por-dentro" title="Permanent link">&para;</a></h3>
+<p>Ejecuta un programa paso a paso y observa cómo viajan los datos entre la RAM y la CPU. Puedes cambiar los números de la memoria antes de empezar.</p>
+<iframe src="interactivos/ciclo-instruccion.html" title="Simulador del ciclo de instrucción" style="width:100%; height:760px; border-radius:12px;"></iframe>
+
+<p><a class="md-button" href="interactivos/ciclo-instruccion.html" target="_blank"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zm3 9h2v5h-5v-2h3zm-7 3v2H5v-5h2v3z"/></svg></span> Abrir el simulador en pantalla completa</a></p>
 <div class="admonition tip">
 <p class="admonition-title">Ejemplo: abrir una aplicación</p>
 <p>Al abrir un juego, el sistema copia parte del programa desde el SSD a la RAM. Después, la CPU va buscando y ejecutando sus instrucciones una tras otra. La pantalla, el teclado, el ratón y los altavoces intervienen mediante los sistemas de entrada/salida.</p>
@@ -645,7 +717,7 @@
 <h2 id="22-la-cpu-el-procesador">⁠2.2. La CPU: el procesador<a class="headerlink" href="#22-la-cpu-el-procesador" title="Permanent link">&para;</a></h2>
 <p>La <strong>CPU</strong> (<em>Central Processing Unit</em>) es el componente que interpreta las instrucciones de los programas. No «piensa» como una persona: ejecuta operaciones muy simples con enorme rapidez y precisión.</p>
 <figure>
-<p><img alt="" src="img/IntelCPU.avif" width="50%" /></p>
+<p><img alt="Procesador Intel" src="img/IntelCPU.avif" width="50%" /></p>
 <figcaption>
 <p>Procesador Intel</p>
 </figcaption>
@@ -677,11 +749,17 @@
 </div>
 <h2 id="23-memorias-la-zona-de-trabajo-y-el-archivo">⁠2.3. Memorias: la zona de trabajo y el archivo<a class="headerlink" href="#23-memorias-la-zona-de-trabajo-y-el-archivo" title="Permanent link">&para;</a></h2>
 <p>No toda la memoria de un ordenador sirve para lo mismo. La diferencia más importante es si la información se conserva al apagar el dispositivo.</p>
+<figure>
+<p><img alt="Pirámide de memorias" src="img/jerarquia-memoria.svg" width="100%" /></p>
+<figcaption>
+<p>Las memorias más rápidas están dentro de la CPU y son muy pequeñas; las de más capacidad son más lentas</p>
+</figcaption>
+</figure>
 <h3 id="231-ram-la-mesa-de-trabajo">⁠2.3.1. RAM: la mesa de trabajo<a class="headerlink" href="#231-ram-la-mesa-de-trabajo" title="Permanent link">&para;</a></h3>
 <p>La <strong>RAM</strong> (<em>Random Access Memory</em>) es la memoria principal. Es <strong>volátil</strong>: al apagar el ordenador, su contenido desaparece. El sistema operativo carga en ella los programas abiertos y los datos con los que están trabajando.</p>
 <p>Imagina que estudias en tu habitación: la RAM es el escritorio. Una mesa grande permite tener más libros y apuntes abiertos a la vez. Si la mesa es pequeña, tendrás que guardar y volver a sacar cosas continuamente; de modo parecido, si falta RAM el equipo puede ralentizarse al usar el almacenamiento como apoyo.</p>
 <figure>
-<p><img alt="" src="img/RAM-DDR4.jpg" width="50%" /></p>
+<p><img alt="Módulo de RAM DDR4" src="img/RAM-DDR4.jpg" width="50%" /></p>
 <figcaption>
 <p>Módulo RAM DDR4</p>
 </figcaption>
@@ -731,13 +809,23 @@
 <p>La <strong>placa base</strong> es la pieza que conecta físicamente los componentes principales: CPU, RAM, almacenamiento, puertos y tarjetas de expansión. Incluye circuitos y conectores que permiten que todos se comuniquen correctamente.</p>
 <p>En un portátil o móvil muchos componentes están integrados en una única placa y no es fácil sustituirlos. En un ordenador de sobremesa suele haber más posibilidades de ampliación o reparación.</p>
 <figure>
-<p><img alt="" src="img/placa-base-asus.webp" /></p>
+<p><img alt="Placa base Asus con sus partes señaladas" src="img/placa-base-anotada.svg" width="100%" /></p>
 <figcaption>
-<p>Placa Base Asus</p>
+<p>Placa base Asus Prime B760-Plus con sus partes principales. En la <a href="4.montaje.desmontaje.html">página 4</a> podrás explorar otra placa real componente a componente</p>
 </figcaption>
 </figure>
+<div class="admonition tip">
+<p class="admonition-title">Aprende a reconocerlas</p>
+<p>Todas las placas base de sobremesa tienen estas mismas piezas, aunque cambien de sitio, de color o de forma. Fíjate en pistas que no cambian: el zócalo es un cuadrado con palanca, las ranuras de RAM son largas y van en paralelo junto a la CPU, la pila CMOS es una moneda plateada y los conectores de corriente son los más gruesos. En el cuestionario tendrás que encontrarlas en una placa distinta a esta.</p>
+</div>
 <h2 id="25-que-ocurre-al-encender-el-ordenador">⁠2.5. ¿Qué ocurre al encender el ordenador?<a class="headerlink" href="#25-que-ocurre-al-encender-el-ordenador" title="Permanent link">&para;</a></h2>
 <p>El proceso de arranque, o <strong>boot</strong>, resume la colaboración entre los componentes:</p>
+<figure>
+<p><img alt="Arranque del ordenador" src="img/arranque.svg" width="100%" /></p>
+<figcaption>
+<p>Las cinco etapas del arranque</p>
+</figcaption>
+</figure>
 <ol>
 <li>El firmware comprueba que el hardware básico funciona.</li>
 <li>Busca en el almacenamiento el sistema operativo.</li>
@@ -745,15 +833,56 @@
 <li>La CPU comienza a ejecutar el sistema operativo.</li>
 <li>El sistema operativo muestra la pantalla de inicio y gestiona los programas y periféricos.</li>
 </ol>
+<h2 id="26-practica">⁠2.6. Practica<a class="headerlink" href="#26-practica" title="Permanent link">&para;</a></h2>
 <div class="admonition question">
-<p class="admonition-title">Comprueba lo aprendido</p>
-<ol>
-<li>Explica con tus palabras por qué se pierde el contenido de la RAM al apagar un ordenador, pero no las fotos guardadas en el SSD.</li>
-<li>Clasifica una webcam, unos auriculares con micrófono y una pantalla táctil como periféricos de entrada, salida o ambos. Justifica cada respuesta.</li>
-<li>Un alumno tiene muchas aplicaciones abiertas y el equipo se vuelve lento. ¿Qué componente puede estar resultando insuficiente? ¿Por qué?</li>
-<li>Ordena estos elementos según el momento en que intervienen al abrir un programa: SSD, RAM, CPU y pantalla.</li>
-</ol>
+<p class="admonition-title">Ejercicio 1: RAM y SSD</p>
+<p>Explica con tus palabras por qué se pierde el contenido de la RAM al apagar un ordenador, pero no las fotos guardadas en el SSD.</p>
 </div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<p>La RAM es <strong>volátil</strong>: necesita corriente para mantener los datos, y al apagar el equipo se borra. Es la «mesa de trabajo» de lo que se está usando. El SSD es <strong>no volátil</strong>: guarda los datos de forma permanente aunque no tenga corriente. Es el «archivador».</p>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: ¿Entrada o salida?</p>
+<p>Clasifica una webcam, unos auriculares con micrófono y una pantalla táctil como periféricos de entrada, salida o ambos. Justifica cada respuesta.</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
+<ul>
+<li><strong>Webcam:</strong> entrada. Envía imágenes al ordenador.</li>
+<li><strong>Auriculares con micrófono:</strong> entrada y salida. El micrófono envía tu voz (entrada) y los auriculares reproducen sonido (salida).</li>
+<li><strong>Pantalla táctil:</strong> entrada y salida. Muestra la imagen (salida) y detecta dónde tocas (entrada).</li>
+</ul>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: El equipo va lento</p>
+<p>Un alumno tiene muchas aplicaciones abiertas y el equipo se vuelve lento. ¿Qué componente puede estar resultando insuficiente? ¿Por qué?</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 3</summary>
+<p>Probablemente la <strong>RAM</strong>. Cada programa abierto ocupa una parte; si se llena, el sistema tiene que usar el almacenamiento como apoyo, que es mucho más lento. Cerrar programas o ampliar la RAM lo soluciona.</p>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: ¿En qué orden intervienen?</p>
+<p>Ordena estos elementos según el momento en que intervienen al abrir un programa: SSD, RAM, CPU y pantalla.</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 4</summary>
+<ol>
+<li><strong>SSD:</strong> el programa está guardado ahí.</li>
+<li><strong>RAM:</strong> se copia en la memoria para poder ejecutarlo.</li>
+<li><strong>CPU:</strong> busca y ejecuta sus instrucciones una a una.</li>
+<li><strong>Pantalla:</strong> muestra el resultado (salida).</li>
+</ol>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: El simulador</p>
+<p>En el programa 1 del simulador, cambia el 5 de la celda 7 por 12 y ejecútalo. ¿Qué aparece en la pantalla? ¿Cuántos ciclos de instrucción hacen falta? ¿Qué registro indica en cada momento cuál es la siguiente instrucción?</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 5</summary>
+<p>Aparece <strong>15</strong> (12 + 3). Hacen falta <strong>5 ciclos</strong>, uno por cada instrucción: CARGAR, SUMAR, GUARDAR, MOSTRAR y PARAR. El registro que indica la siguiente instrucción es el <strong>PC</strong> (contador de programa), que aumenta en 1 al final de cada ciclo.</p>
+</details>
 <div class="admonition info">
 <p class="admonition-title">Idea clave</p>
 <p>El rendimiento de un ordenador no depende de una sola pieza. CPU, RAM, almacenamiento y periféricos deben trabajar coordinadamente; si uno es mucho más lento o insuficiente, puede limitar al resto.</p>

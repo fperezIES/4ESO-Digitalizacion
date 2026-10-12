@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio digital</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A;
+    --ok: #2E7D32; --ok-fondo: #E8F5E9; --acento: #E65100;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 900px; margin: 0 auto; padding: 12px 16px 20px; }
+  h1 { font-size: 20px; margin: 4px 0 10px; }
+  .pestanas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .pestanas button, .accion { font: inherit; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; color: var(--texto); }
+  .pestanas button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .accion { border-radius: 10px; }
+  .bloque { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  .oculto { display: none !important; }
+  /* Bits */
+  .bits { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  .bit { border: 3px solid #90A4AE; border-radius: 12px; background: #ECEFF1; padding: 8px 0; text-align: center; cursor: pointer; user-select: none; transition: background .15s; }
+  .bit .peso { font-size: 12px; color: var(--suave); }
+  .bit .valor { font: 700 28px ui-monospace, Menlo, monospace; }
+  .bit .luz { width: 18px; height: 18px; border-radius: 50%; margin: 4px auto 0; background: #B0BEC5; }
+  .bit.on { background: #FFF3E0; border-color: var(--acento); }
+  .bit.on .luz { background: #FFEB3B; box-shadow: 0 0 10px #FFC107; }
+  .resultado { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+  .caja { background: #fff; border: 2px solid #ECEFF1; border-radius: 12px; padding: 8px 10px; text-align: center; }
+  .caja .t { font-size: 12px; color: var(--suave); }
+  .caja .v { font: 700 24px ui-monospace, Menlo, monospace; }
+  /* Color */
+  .color { display: grid; grid-template-columns: 180px 1fr; gap: 14px; align-items: center; }
+  @media (max-width: 560px) { .color { grid-template-columns: 1fr; } }
+  .muestra { height: 180px; border-radius: 16px; border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+  .canal { display: grid; grid-template-columns: 60px 1fr 120px; gap: 8px; align-items: center; margin: 6px 0; font-weight: 700; }
+  .canal input { width: 100%; }
+  .canal code { font: 13px ui-monospace, Menlo, monospace; }
+  /* Sonido */
+  canvas { width: 100%; height: auto; background: #fff; border-radius: 12px; border: 2px solid #ECEFF1; display: block; }
+  .control { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 14px; font-weight: 700; }
+  .control input { width: 200px; }
+  .leyenda span { margin-right: 14px; font-size: 13px; }
+  /* Unidades */
+  .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input[type=number] { font: inherit; font-size: 18px; width: 140px; padding: 6px 8px; border: 2px solid #CFD8DC; border-radius: 8px; }
+  select { font: inherit; font-size: 16px; padding: 6px; border: 2px solid #CFD8DC; border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin-top: 8px; font-size: 15px; }
+  td, th { border: 1px solid #ECEFF1; padding: 6px 8px; text-align: right; }
+  th { background: #ECEFF1; text-align: left; }
+  td:first-child { text-align: left; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Laboratorio digital: todo son ceros y unos</h1>
+  <div class="pestanas" role="group" aria-label="Laboratorio">
+    <button data-p="bits" aria-pressed="true">💡 Bits y números</button>
+    <button data-p="color" aria-pressed="false">🎨 Colores RGB</button>
+    <button data-p="sonido" aria-pressed="false">🔊 Sonido</button>
+    <button data-p="unidades" aria-pressed="false">📏 Unidades</button>
+  </div>
+
+  <!-- BITS -->
+  <section id="p-bits">
+    <p style="margin:0 0 8px">Cada bit es un interruptor. Toca los interruptores para encenderlos (1) o apagarlos (0).</p>
+    <div class="bits" id="bits"></div>
+    <div class="resultado">
+      <div class="caja"><div class="t">Binario</div><div class="v" id="bBin">00000000</div></div>
+      <div class="caja"><div class="t">Decimal</div><div class="v" id="bDec">0</div></div>
+      <div class="caja"><div class="t">Hexadecimal</div><div class="v" id="bHex">00</div></div>
+      <div class="caja"><div class="t">Carácter ASCII</div><div class="v" id="bAsc">—</div></div>
+    </div>
+    <div class="bloque">
+      <b>🎯 Reto:</b> consigue el número <b id="objetivo" style="font-size:20px;color:#E65100"></b> encendiendo los interruptores.
+      <span id="retoMsg"></span>
+      <div style="margin-top:8px"><button class="accion" id="nuevoReto">Otro número</button> <button class="accion" id="apagar">Apagar todo</button></div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section id="p-color" class="oculto">
+    <p style="margin:0 0 8px">Cada píxel mezcla luz <b style="color:#E53935">roja</b>, <b style="color:#43A047">verde</b> y <b style="color:#1E88E5">azul</b>. Cada canal es un número de 0 a 255: <b>8 bits</b>.</p>
+    <div class="color">
+      <div class="muestra" id="muestra"></div>
+      <div>
+        <div class="canal"><span style="color:#E53935">Rojo</span><input type="range" min="0" max="255" value="255" id="cR"><code id="vR"></code></div>
+        <div class="canal"><span style="color:#43A047">Verde</span><input type="range" min="0" max="255" value="165" id="cG"><code id="vG"></code></div>
+        <div class="canal"><span style="color:#1E88E5">Azul</span><input type="range" min="0" max="255" value="0" id="cB"><code id="vB"></code></div>
+        <div class="resultado">
+          <div class="caja"><div class="t">Código hexadecimal</div><div class="v" id="hex"></div></div>
+          <div class="caja"><div class="t">Bits por píxel</div><div class="v">24</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bloque">
+      <b>🎯 Retos:</b> consigue el <b>amarillo</b>, el <b>blanco</b>, el <b>negro</b> y un <b>gris</b>. ¿Qué tienen en común los tres números de un gris?
+      <span id="colorMsg"></span>
+    </div>
+  </section>
+
+  <!-- SONIDO -->
+  <section id="p-sonido" class="oculto">
+    <p style="margin:0 0 8px">La onda gris es el sonido real. El ordenador solo guarda unos cuantos <b>puntos</b> (muestras) y los redondea a los valores que permiten sus bits.</p>
+    <canvas id="onda" width="860" height="300"></canvas>
+    <div class="control">
+      <label>Muestras: <span id="vMuestras"></span></label><input type="range" id="muestras" min="4" max="80" value="16">
+      <label>Bits por muestra: <span id="vBitsS"></span></label><input type="range" id="bitsS" min="1" max="8" value="3">
+    </div>
+    <div class="leyenda" style="margin-top:6px"><span>⚪ Sonido real</span><span style="color:#E65100">● Muestras</span><span style="color:#1E88E5">▬ Sonido reconstruido</span></div>
+    <div class="bloque" id="sonidoMsg"></div>
+  </section>
+
+  <!-- UNIDADES -->
+  <section id="p-unidades" class="oculto">
+    <div class="fila">
+      <input type="number" id="cant" value="128" min="0" step="any" aria-label="Cantidad">
+      <select id="uni"><option value="0">bytes</option><option value="1">KB</option><option value="2">MB</option><option value="3" selected>GB</option><option value="4">TB</option></select>
+      <span>(como lo anuncia el fabricante, base 10)</span>
+    </div>
+    <table>
+      <tr><th>Unidad</th><th>Base 10 (fabricante)</th><th>Base 2 (lo que muestra el ordenador)</th></tr>
+      <tbody id="tabla"></tbody>
+    </table>
+    <div class="bloque" id="uniMsg"></div>
+    <div class="bloque">
+      <b>🌐 ¿Cuánto tarda una descarga?</b>
+      <div class="fila" style="margin-top:6px">
+        Conexión de <input type="number" id="vel" value="300" min="1"> Mb/s y archivo de <input type="number" id="tam" value="60" min="0" step="any"> GB
+      </div>
+      <div id="descarga" style="margin-top:6px"></div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+
+  // ---------- Pestañas
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-p]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    ['bits', 'color', 'sonido', 'unidades'].forEach(p => $('p-' + p).classList.toggle('oculto', p !== b.dataset.p));
+    if (b.dataset.p === 'sonido') dibujarOnda();
+  }));
+
+  // ---------- Bits
+  const bits = [0, 0, 0, 0, 0, 0, 0, 0];
+  let objetivo = 0;
+  const contenedor = $('bits');
+  bits.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'bit';
+    d.innerHTML = `<div class="peso">${2 ** (7 - i)}</div><div class="valor">0</div><div class="luz"></div>`;
+    d.addEventListener('click', () => { bits[i] ^= 1; pintarBits(); });
+    contenedor.appendChild(d);
+  });
+  function pintarBits() {
+    const n = bits.reduce((a, b, i) => a + b * 2 ** (7 - i), 0);
+    [...contenedor.children].forEach((d, i) => { d.classList.toggle('on', !!bits[i]); d.querySelector('.valor').textContent = bits[i]; });
+    $('bBin').textContent = bits.join('');
+    $('bDec').textContent = n;
+    $('bHex').textContent = n.toString(16).toUpperCase().padStart(2, '0');
+    $('bAsc').textContent = n >= 33 && n <= 126 ? String.fromCharCode(n) : (n === 32 ? '(espacio)' : '—');
+    $('retoMsg').innerHTML = n === objetivo ? ' ✅ <b>¡Conseguido!</b>' : '';
+  }
+  function nuevoReto() { objetivo = 1 + Math.floor(Math.random() * 254); $('objetivo').textContent = objetivo; pintarBits(); }
+  $('nuevoReto').addEventListener('click', nuevoReto);
+  $('apagar').addEventListener('click', () => { bits.fill(0); pintarBits(); });
+  nuevoReto();
+
+  // ---------- Color
+  const bin8 = v => (+v).toString(2).padStart(8, '0');
+  function pintarColor() {
+    const r = +$('cR').value, g = +$('cG').value, b = +$('cB').value;
+    $('muestra').style.background = `rgb(${r},${g},${b})`;
+    $('vR').textContent = `${r} = ${bin8(r)}`; $('vG').textContent = `${g} = ${bin8(g)}`; $('vB').textContent = `${b} = ${bin8(b)}`;
+    const hex = '#' + [r, g, b].map(v => v.toString(16).toUpperCase().padStart(2, '0')).join('');
+    $('hex').textContent = hex;
+    let msg = '';
+    if (r > 230 && g > 230 && b < 40) msg = '✅ ¡Amarillo! Rojo + verde, sin azul.';
+    else if (r > 245 && g > 245 && b > 245) msg = '✅ ¡Blanco! Los tres canales al máximo.';
+    else if (r < 10 && g < 10 && b < 10) msg = '✅ ¡Negro! Ninguna luz encendida.';
+    else if (Math.abs(r - g) < 6 && Math.abs(g - b) < 6) msg = '✅ ¡Un gris! Los tres canales tienen casi el mismo valor.';
+    $('colorMsg').innerHTML = msg ? '<br>' + msg : '';
+  }
+  ['cR', 'cG', 'cB'].forEach(id => $(id).addEventListener('input', pintarColor));
+  pintarColor();
+
+  // ---------- Sonido
+  const cv = $('onda'), ctx = cv.getContext('2d');
+  const onda = t => 0.6 * Math.sin(2 * Math.PI * 2 * t) + 0.3 * Math.sin(2 * Math.PI * 5 * t + 1);
+  function dibujarOnda() {
+    const W = cv.width, H = cv.height, m = +$('muestras').value, nb = +$('bitsS').value;
+    const niveles = 2 ** nb;
+    $('vMuestras').textContent = m; $('vBitsS').textContent = `${nb} (${niveles} niveles)`;
+    ctx.clearRect(0, 0, W, H);
+    const y = v => H / 2 - v * (H / 2 - 20);
+    // Niveles de cuantificación
+    ctx.strokeStyle = '#ECEFF1'; ctx.lineWidth = 1;
+    for (let k = 0; k < niveles; k++) { const v = -1 + 2 * k / (niveles - 1); ctx.beginPath(); ctx.moveTo(0, y(v)); ctx.lineTo(W, y(v)); ctx.stroke(); }
+    // Onda real
+    ctx.strokeStyle = '#B0BEC5'; ctx.lineWidth = 4; ctx.beginPath();
+    for (let x = 0; x <= W; x++) { const v = onda(x / W); x ? ctx.lineTo(x, y(v)) : ctx.moveTo(x, y(v)); }
+    ctx.stroke();
+    // Muestras cuantificadas y reconstrucción en escalera
+    const q = v => { const k = Math.round((v + 1) / 2 * (niveles - 1)); return -1 + 2 * k / (niveles - 1); };
+    const pts = [];
+    for (let i = 0; i < m; i++) { const t = (i + 0.5) / m; pts.push([t * W, q(onda(t))]); }
+    ctx.strokeStyle = '#1E88E5'; ctx.lineWidth = 3; ctx.beginPath();
+    pts.forEach(([x, v], i) => { const x0 = x - W / m / 2, x1 = x + W / m / 2; if (!i) ctx.moveTo(x0, y(v)); else ctx.lineTo(x0, y(v)); ctx.lineTo(x1, y(v)); });
+    ctx.stroke();
+    ctx.fillStyle = '#E65100';
+    pts.forEach(([x, v]) => { ctx.beginPath(); ctx.arc(x, y(v), 5, 0, 7); ctx.fill(); });
+    // Error medio
+    let err = 0; for (let x = 0; x < W; x++) { const i = Math.min(m - 1, Math.floor(x / W * m)); err += Math.abs(onda(x / W) - pts[i][1]); }
+    err /= W;
+    const calidad = err < 0.05 ? '🟢 Muy fiel: casi no se distingue del original' : err < 0.12 ? '🟡 Aceptable: se reconoce, pero con algo de distorsión' : '🔴 Muy distorsionado: sonaría «robótico»';
+    $('sonidoMsg').innerHTML = `${calidad}.<br>Datos guardados: ${m} muestras × ${nb} bits = <b>${m * nb} bits</b>. ` +
+      'Más muestras y más bits: más calidad, pero archivos más grandes. Un CD usa 44 100 muestras por segundo de 16 bits.';
+  }
+  ['muestras', 'bitsS'].forEach(id => $(id).addEventListener('input', dibujarOnda));
+
+  // ---------- Unidades
+  const NOM10 = ['bytes', 'KB', 'MB', 'GB', 'TB'], NOM2 = ['bytes', 'KiB', 'MiB', 'GiB', 'TiB'];
+  const fmt = v => v >= 1e6 && v % 1 === 0 ? v.toLocaleString('es-ES') : v.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+  function pintarUnidades() {
+    const bytes = (+$('cant').value || 0) * 1000 ** +$('uni').value;
+    $('tabla').innerHTML = NOM10.map((n, i) => `<tr><td>${n} / ${NOM2[i]}</td><td>${fmt(bytes / 1000 ** i)} ${n}</td><td>${fmt(bytes / 1024 ** i)} ${NOM2[i]}</td></tr>`).join('');
+    const u = +$('uni').value;
+    if (u > 0) {
+      const visto = bytes / 1024 ** u, falta = 100 - visto / (+$('cant').value) * 100;
+      $('uniMsg').innerHTML = `Un dispositivo anunciado de <b>${$('cant').value} ${NOM10[u]}</b> aparecerá en el ordenador como unos <b>${fmt(visto)} ${NOM10[u]}</b> (en realidad, ${NOM2[u]}). Parece que «faltan» un ${fmt(falta)} %, pero son los mismos bytes contados de otra forma.`;
+    } else $('uniMsg').textContent = 'Elige KB, MB, GB o TB para ver la diferencia entre base 10 y base 2.';
+    const vel = +$('vel').value || 1, tam = +$('tam').value || 0;
+    const mbs = vel / 8, seg = tam * 1000 / mbs;
+    const t = seg < 60 ? `${fmt(seg)} segundos` : seg < 3600 ? `${fmt(seg / 60)} minutos` : `${fmt(seg / 3600)} horas`;
+    $('descarga').innerHTML = `${vel} Mb/s ÷ 8 = <b>${fmt(mbs)} MB/s</b>. Un archivo de ${fmt(tam)} GB tardará, como mínimo, <b>${t}</b>.`;
+  }
+  ['cant', 'uni', 'vel', 'tam'].forEach(id => $(id).addEventListener('input', pintarUnidades));
+  pintarUnidades();
+})();
+</script>
+</body>
+</html>
