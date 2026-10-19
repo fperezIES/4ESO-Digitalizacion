@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Caduca mi móvil?</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --texto: #263238; --suave: #546E7A; --borde: #CFD8DC;
+    --acento: #E65100; --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE;
+    --ambar: #FFB300; --ambar-fondo: #FFF8E1; --azul: #1E88E5; --azul-fondo: #E3F2FD;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 760px; margin: 0 auto; padding: 14px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: var(--suave); margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
+  .pestanas { display: flex; gap: 8px; margin-bottom: 12px; }
+  .pestanas button { flex: 1; min-width: 0; font: inherit; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 12px; padding: 10px; font-weight: 700; font-size: 15px; color: var(--texto); }
+  .pestanas button.activa { border-color: var(--acento); background: #FFF3E0; }
+  .tarjeta { background: #fff; border: 3px solid var(--ambar); border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; margin-bottom: 14px; }
+  label { min-width: 0; font-size: 14px; color: var(--suave); display: flex; flex-direction: column; gap: 4px; }
+  input, select { width: 100%; min-width: 0; font: inherit; font-size: 17px; padding: 8px 10px; border: 2px solid var(--borde); border-radius: 10px; background: #fff; color: var(--texto); }
+  .linea { position: relative; height: 54px; margin: 30px 6px 34px; }
+  .eje { position: absolute; left: 0; right: 0; top: 22px; height: 10px; background: #ECEFF1; border-radius: 5px; }
+  .soporte { position: absolute; top: 18px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, #66BB6A, #43A047); }
+  .soporte.pasado { background: #B0BEC5; }
+  .hoy { position: absolute; top: 4px; width: 3px; height: 46px; background: var(--acento); }
+  .hoy span { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 700; color: var(--acento); white-space: nowrap; }
+  .marca { position: absolute; top: 40px; font-size: 12px; color: var(--suave); transform: translateX(-50%); white-space: nowrap; }
+  .resultado { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+  .dato { border-radius: 12px; padding: 12px; text-align: center; background: var(--azul-fondo); border: 2px solid var(--azul); }
+  .dato .n { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dato .t { font-size: 13px; color: var(--suave); }
+  .dato.verde { background: var(--ok-fondo); border-color: var(--ok); }
+  .dato.ambar { background: var(--ambar-fondo); border-color: var(--ambar); }
+  .dato.rojo { background: var(--mal-fondo); border-color: var(--mal); }
+  .veredicto { margin-top: 12px; font-size: 15px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; background: #F5F5F5; }
+  .formula { font-size: 13px; color: var(--suave); text-align: center; margin-top: 8px; }
+  /* reto */
+  .cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 15px; }
+  .pts { font-size: 22px; font-weight: 700; color: var(--acento); }
+  .barra { height: 10px; background: #ECEFF1; border-radius: 5px; overflow: hidden; margin-bottom: 12px; }
+  .barra div { height: 100%; background: var(--acento); width: 0; transition: width .3s; }
+  .pregunta { font-size: 17px; font-weight: 700; text-align: center; margin-bottom: 12px; }
+  .duelo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .movil { min-width: 0; font: inherit; cursor: pointer; text-align: left; border: 3px solid var(--borde); border-radius: 14px; padding: 12px; background: #fff; color: var(--texto); }
+  .movil:hover:not(:disabled) { border-color: var(--acento); }
+  .movil:disabled { cursor: default; }
+  .movil .nombre { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .movil .nombre::before { content: "📱 "; }
+  .movil .fila { font-size: 14.5px; margin: 3px 0; }
+  .movil .calc { margin-top: 8px; font-size: 14px; font-weight: 700; display: none; }
+  .movil.bien { border-color: var(--ok); background: var(--ok-fondo); }
+  .movil.malo { border-color: var(--mal); background: var(--mal-fondo); }
+  .movil.revelar .calc { display: block; }
+  .respuesta { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
+  .respuesta.ok { background: var(--ok-fondo); border: 2px solid var(--ok); }
+  .respuesta.mal { background: var(--mal-fondo); border: 2px solid var(--mal); }
+  button.accion { font: inherit; cursor: pointer; border: none; border-radius: 12px; padding: 11px 20px; font-weight: 700; font-size: 16px; background: var(--acento); color: #fff; margin-top: 12px; }
+  .final { text-align: center; font-size: 17px; line-height: 1.5; }
+  .final .grande { font-size: 48px; font-weight: 700; color: var(--acento); }
+  .oculto { display: none !important; }
+  @media (max-width: 480px) { .duelo { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>⏳ ¿Caduca mi móvil?</h1>
+  <p class="sub">Un móvil sin actualizaciones sigue encendiendo, pero deja de ser seguro. Calcula cuántos años seguros le quedan y cuánto te cuesta cada uno.</p>
+
+  <div class="pestanas">
+    <button class="activa" data-p="calc">🧮 Calculadora</button>
+    <button data-p="reto">🏆 Reto: ¿chollo o trampa?</button>
+  </div>
+
+  <!-- Calculadora -->
+  <div id="calc" class="tarjeta">
+    <div class="campos">
+      <label>Precio (€)<input type="number" id="precio" min="0" step="10" value="300"></label>
+      <label>Salió a la venta en<select id="mes"></select></label>
+      <label>Año<select id="anio"></select></label>
+      <label>Años de actualizaciones que promete<select id="anos"></select></label>
+    </div>
+    <div class="linea" id="linea">
+      <div class="eje"></div>
+      <div class="soporte" id="barraSoporte"></div>
+      <div class="hoy" id="hoy"><span>Hoy</span></div>
+    </div>
+    <div class="resultado">
+      <div class="dato" id="cajaFin"><div class="n" id="fin">—</div><div class="t">Último mes con actualizaciones</div></div>
+      <div class="dato" id="cajaQuedan"><div class="n" id="quedan">—</div><div class="t">Años seguros que le quedan</div></div>
+      <div class="dato" id="cajaCoste"><div class="n" id="coste">—</div><div class="t">Precio por año seguro</div></div>
+    </div>
+    <div class="formula">Precio por año seguro = precio ÷ años seguros que le quedan</div>
+    <div class="veredicto" id="veredicto"></div>
+  </div>
+
+  <!-- Reto -->
+  <div id="reto" class="tarjeta oculto">
+    <div id="juego">
+      <div class="cab"><span id="ronda"></span><span class="pts"><span id="puntos">0</span> pts</span></div>
+      <div class="barra"><div id="progreso"></div></div>
+      <div class="pregunta">¿Cuál te sale más barato <u>por cada año seguro</u> si lo compras hoy?</div>
+      <div class="duelo" id="duelo"></div>
+      <div id="respuesta" class="respuesta oculto" role="status" aria-live="polite"></div>
+      <div style="text-align:center"><button class="accion oculto" id="siguiente">Siguiente →</button></div>
+    </div>
+    <div id="final" class="final oculto">
+      <div>Has conseguido</div>
+      <div class="grande"><span id="total"></span> pts</div>
+      <div id="comentario"></div>
+      <button class="accion" id="otra">Jugar otra vez</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const hoy = new Date();
+  const ahora = hoy.getFullYear() + hoy.getMonth() / 12;
+  const euros = v => v.toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' €';
+  const anos1 = v => v.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+
+  // ---------- pestañas
+  document.querySelectorAll('.pestanas button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.pestanas button').forEach(x => x.classList.toggle('activa', x === b));
+    $('calc').classList.toggle('oculto', b.dataset.p !== 'calc');
+    $('reto').classList.toggle('oculto', b.dataset.p !== 'reto');
+  });
+
+  // ---------- calculadora
+  $('mes').innerHTML = MESES.map((m, i) => '<option value="' + i + '">' + m + '</option>').join('');
+  let anios = '';
+  for (let a = hoy.getFullYear(); a >= hoy.getFullYear() - 8; a--) anios += '<option>' + a + '</option>';
+  $('anio').innerHTML = anios;
+  let anos = '';
+  for (let n = 1; n <= 8; n++) anos += '<option value="' + n + '">' + n + (n === 1 ? ' año' : ' años') + '</option>';
+  $('anos').innerHTML = anos;
+  $('mes').value = 8; $('anio').value = hoy.getFullYear() - 1; $('anos').value = 4;
+
+  function calcular() {
+    const precio = Math.max(0, +$('precio').value || 0);
+    const inicio = +$('anio').value + +$('mes').value / 12;
+    const n = +$('anos').value;
+    const fin = inicio + n;
+    const quedan = Math.max(0, fin - ahora);
+
+    // línea de tiempo: desde el lanzamiento hasta el máximo entre el fin y hoy
+    const desde = Math.min(inicio, ahora), hasta = Math.max(fin, ahora) + 0.3;
+    const pos = v => ((v - desde) / (hasta - desde) * 100) + '%';
+    const b = $('barraSoporte');
+    b.style.left = pos(inicio); b.style.width = ((fin - inicio) / (hasta - desde) * 100) + '%';
+    b.classList.toggle('pasado', quedan === 0);
+    $('hoy').style.left = pos(ahora);
+    document.querySelectorAll('.marca').forEach(m => m.remove());
+    for (let a = Math.ceil(desde); a <= hasta; a++) {
+      const m = document.createElement('div'); m.className = 'marca'; m.style.left = pos(a); m.textContent = a;
+      $('linea').appendChild(m);
+    }
+
+    const finMes = Math.round((fin % 1) * 12) % 12, finAnio = Math.floor(fin + 1e-9);
+    $('fin').textContent = MESES[finMes].slice(0, 3) + ' ' + finAnio;
+    $('quedan').textContent = anos1(quedan);
+    const cf = $('cajaCoste'), cq = $('cajaQuedan');
+    cf.className = cq.className = 'dato';
+    if (quedan <= 0.05) {
+      $('coste').textContent = '∞';
+      cf.classList.add('rojo'); cq.classList.add('rojo');
+      $('veredicto').innerHTML = '🚫 <b>Este móvil ya no recibe actualizaciones.</b> Cada mes que pasa aparecen fallos nuevos que nadie va a corregir. No guardes en él contraseñas ni datos del banco, o dale otro uso sin datos personales.';
+      return;
+    }
+    const coste = precio / quedan;
+    $('coste').textContent = euros(coste);
+    const color = coste < 60 ? 'verde' : coste < 120 ? 'ambar' : 'rojo';
+    cf.classList.add(color); cq.classList.add(quedan >= 4 ? 'verde' : quedan >= 2 ? 'ambar' : 'rojo');
+    $('veredicto').innerHTML = {
+      verde: '✅ <b>Buena compra a largo plazo.</b> Cada año seguro te sale por menos de 60 €.',
+      ambar: '🤔 <b>Regular.</b> Cada año seguro te sale entre 60 y 120 €. Compara con otros modelos.',
+      rojo: '⚠️ <b>Cara para lo que dura.</b> Cada año seguro te cuesta más de 120 €. ¿Es un móvil caro, o un «chollo» al que le quedan pocos años?'
+    }[color] + (quedan < 2 ? ' Le quedan menos de 2 años de actualizaciones.' : '');
+  }
+  ['precio', 'mes', 'anio', 'anos'].forEach(id => $(id).addEventListener('input', calcular));
+  calcular();
+
+  // ---------- reto
+  // m = meses desde el lanzamiento; a = años de actualizaciones desde el lanzamiento
+  const RONDAS = [
+    [{ n: 'Nebula 5', p: 199, m: 0, a: 3 }, { n: 'Orion S', p: 349, m: 0, a: 7 }, 'Más barato no siempre es mejor: el Orion cuesta más, pero se reparte entre 7 años.'],
+    [{ n: 'Kappa Pro (¡rebajado!)', p: 299, m: 36, a: 5 }, { n: 'Lumo 8', p: 399, m: 0, a: 6 }, '¡Trampa! El Kappa salió hace 3 años: aunque esté rebajado, solo le quedan 2 años seguros.'],
+    [{ n: 'Brisa A3', p: 149, m: 0, a: 2 }, { n: 'Brisa A5', p: 229, m: 0, a: 4 }, 'Por 80 € más tienes el doble de años seguros.'],
+    [{ n: 'Orion S (modelo del año pasado)', p: 279, m: 12, a: 7 }, { n: 'Orion S2 (novedad)', p: 449, m: 0, a: 7 }, 'El modelo del año pasado aún tiene 6 años por delante y es mucho más barato. A veces el «viejo» sí es un chollo.'],
+    [{ n: 'Zeta Max', p: 999, m: 0, a: 7 }, { n: 'Lumo 8', p: 399, m: 0, a: 6 }, 'Muchos años de soporte no compensan un precio altísimo.'],
+    [{ n: 'Kappa Pro reacondicionado', p: 189, m: 24, a: 6 }, { n: 'Nebula 5', p: 199, m: 0, a: 3 }, 'Un reacondicionado al que le quedan 4 años puede ser mejor compra que uno nuevo con pocos años.']
+  ];
+  const quedanDe = x => Math.max(0, x.a - x.m / 12);
+  const costeDe = x => x.p / quedanDe(x);
+  function fechaLanz(m) {
+    const d = new Date(hoy.getFullYear(), hoy.getMonth() - m, 1);
+    return m === 0 ? 'este mes' : MESES[d.getMonth()] + ' de ' + d.getFullYear();
+  }
+
+  let orden = [], i = 0, puntos = 0;
+  function empezar() {
+    orden = RONDAS.map(r => Math.random() < 0.5 ? [r[0], r[1], r[2]] : [r[1], r[0], r[2]]);
+    i = 0; puntos = 0;
+    $('juego').classList.remove('oculto'); $('final').classList.add('oculto');
+    mostrar();
+  }
+  function mostrar() {
+    const [A, B] = orden[i];
+    $('ronda').textContent = 'Ronda ' + (i + 1) + ' de ' + orden.length;
+    $('puntos').textContent = puntos;
+    $('progreso').style.width = (i / orden.length * 100) + '%';
+    $('duelo').innerHTML = [A, B].map((x, k) =>
+      '<button class="movil" data-k="' + k + '"><div class="nombre">' + x.n + '</div>' +
+      '<div class="fila">💶 ' + euros(x.p) + '</div>' +
+      '<div class="fila">📅 Salió: ' + fechaLanz(x.m) + '</div>' +
+      '<div class="fila">🔄 Promete ' + x.a + ' años de actualizaciones</div>' +
+      '<div class="calc">Le quedan ' + anos1(quedanDe(x)) + ' años → ' + euros(costeDe(x)) + ' por año</div></button>').join('');
+    $('respuesta').classList.add('oculto'); $('siguiente').classList.add('oculto');
+    $('duelo').querySelectorAll('.movil').forEach(b => b.onclick = () => responder(+b.dataset.k));
+  }
+  function responder(k) {
+    const r = orden[i];
+    const mejor = costeDe(r[0]) <= costeDe(r[1]) ? 0 : 1;
+    const botones = $('duelo').querySelectorAll('.movil');
+    botones.forEach((b, j) => { b.disabled = true; b.classList.add('revelar'); if (j === mejor) b.classList.add('bien'); else if (j === k) b.classList.add('malo'); });
+    const acierto = k === mejor;
+    if (acierto) puntos += 10;
+    $('puntos').textContent = puntos;
+    const res = $('respuesta');
+    res.className = 'respuesta ' + (acierto ? 'ok' : 'mal');
+    res.innerHTML = (acierto ? '✅ <b>¡Bien visto! +10</b> ' : '❌ <b>No.</b> ') + r[2];
+    $('siguiente').classList.remove('oculto');
+  }
+  $('siguiente').onclick = () => {
+    i++;
+    if (i < orden.length) { mostrar(); return; }
+    $('juego').classList.add('oculto'); $('final').classList.remove('oculto');
+    $('total').textContent = puntos;
+    $('comentario').innerHTML = puntos === 60 ? '🏅 ¡Perfecto! No hay chollo trampa que te engañe.'
+      : puntos >= 40 ? 'Muy bien. Repasa las rondas que has fallado: ¿cuándo salió el móvil?'
+      : 'Recuerda: lo que importa son los años que le <b>quedan</b>, no los que prometió al salir.';
+  };
+  $('otra').onclick = empezar;
+  empezar();
+})();
+</script>
+</body>
+</html>

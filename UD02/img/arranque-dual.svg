@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Menú de arranque dual y disco dividido en dos particiones</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#455A64"/></marker></defs>
+  <rect width="860" height="330" rx="16" fill="#FFFDF7"/>
+  <text x="430.0" y="34" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Arranque dual: un ordenador, dos sistemas operativos</text>
+  <rect x="30" y="60" width="400" height="220" rx="10" fill="#37474F"/>
+  <rect x="42" y="72" width="376" height="196" rx="4" fill="#000000"/>
+  <text x="62" y="104" font-size="15" fill="#ECEFF1" font-family="Roboto Mono, Consolas, monospace">Elige el sistema operativo:</text>
+  <rect x="58" y="120" width="344" height="28" rx="2" fill="#ECEFF1"/>
+  <text x="66" y="139" font-size="15" font-weight="700" fill="#000000" font-family="Roboto Mono, Consolas, monospace">▶ LliureX</text>
+  <text x="66" y="174" font-size="15" fill="#ECEFF1" font-family="Roboto Mono, Consolas, monospace">  Windows Boot Manager</text>
+  <text x="62" y="240" font-size="12.5" fill="#90A4AE" font-family="Roboto Mono, Consolas, monospace">↑ ↓ para elegir · Intro para arrancar</text>
+  <text x="230" y="304" font-size="13" fill="#546E7A" text-anchor="middle">Lo que ves al encender el ordenador del aula</text>
+  <text x="645" y="92" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">Dentro del disco</text>
+  <rect x="470" y="110" width="350" height="80" rx="12" fill="#FFFFFF" stroke="#90A4AE" stroke-width="2"/>
+  <rect x="476" y="116" width="170" height="68" rx="8" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+  <text x="561" y="146" font-size="16" font-weight="700" fill="#0D47A1" text-anchor="middle">🪟 Windows</text>
+  <text x="561" y="168" font-size="12.5" fill="#546E7A" text-anchor="middle">una parte del disco</text>
+  <rect x="652" y="116" width="162" height="68" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="733" y="146" font-size="16" font-weight="700" fill="#1B5E20" text-anchor="middle">🐧 LliureX</text>
+  <text x="733" y="168" font-size="12.5" fill="#546E7A" text-anchor="middle">otra parte</text>
+  <text x="645" y="230" font-size="14" fill="#263238" text-anchor="middle">Cada sistema vive en su propia parte del disco</text>
+  <text x="645" y="252" font-size="14" fill="#263238" text-anchor="middle">(una partición). Solo funciona uno a la vez.</text>
+  <line x1="435" y1="150" x2="466" y2="150" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+</svg>

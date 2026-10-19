@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UD2 · Sistemas operativos</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../reveal/dist/reset.css">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<style>
+/* Misma plantilla que docs/UD01/presentacion.html. Colores del sitio (Material amber/orange) y de los SVG e interactivos de la unidad */
+:root {
+  --ambar: #FFC107;
+  --ambar-osc: #FFB300;
+  --acento: #E65100;
+  --fondo: #FFFDF7;
+  --tarjeta: #FFF8E1;
+  --texto: #263238;
+  --suave: #546E7A;
+  --ok: #2E7D32;
+  --ok-fondo: #E8F5E9;
+  --aviso-fondo: #FFF3E0;
+  --info-fondo: #E3F2FD;
+  --r-background-color: var(--fondo);
+  --r-main-font: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-main-font-size: 30px;
+  --r-main-color: var(--texto);
+  --r-heading-font: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-heading-color: var(--texto);
+  --r-heading-font-weight: 700;
+  --r-heading-text-transform: none;
+  --r-heading1-size: 2.1em;
+  --r-heading2-size: 1.45em;
+  --r-heading3-size: 1.1em;
+  --r-link-color: var(--acento);
+  --r-link-color-hover: #BF360C;
+  --r-selection-background-color: var(--ambar);
+}
+.reveal { background: var(--fondo); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { padding-top: 46px; }
+.reveal h2 {
+  border-bottom: 5px solid var(--ambar);
+  padding-bottom: .15em;
+  margin-bottom: .55em;
+}
+.reveal strong, .reveal b { color: var(--acento); }
+.reveal ul, .reveal ol { display: block; margin-left: 1.1em; }
+.reveal li { margin: .25em 0; line-height: 1.3; }
+.reveal p { line-height: 1.35; }
+.reveal small, .reveal .creditos { font-size: .45em; color: var(--suave); }
+.reveal img, .reveal .fig { margin: 0 auto; display: block; }
+.reveal .fig { max-height: 500px; max-width: 100%; width: auto; }
+.reveal .fig.alta { max-height: 560px; }
+.reveal .pie { text-align: center; font-size: .6em; color: var(--suave); margin-top: .3em; }
+.centro { text-align: center; }
+
+/* Barra superior con el bloque actual, como la cabecera del sitio */
+#cabecera {
+  position: fixed; top: 0; left: 0; right: 0; height: 40px; z-index: 30;
+  background: var(--ambar); color: var(--texto);
+  font: 600 17px/40px Roboto, Helvetica, Arial, sans-serif;
+  padding: 0 20px; display: flex; justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15); transition: opacity .3s;
+}
+#cabecera span:last-child { font-weight: 400; }
+#cabecera.oculta { opacity: 0; pointer-events: none; }
+
+/* Portada y separadores de bloque */
+.reveal section.portada, .reveal section.divisor { text-align: center; }
+.reveal section.portada h1 { font-size: 2.2em; margin-top: .4em; }
+.reveal .subtitulo { font-size: 1.05em; color: var(--suave); }
+.reveal .numero {
+  display: inline-block; font-size: 3.6em; font-weight: 900; line-height: 1;
+  color: var(--texto); background: #FFFFFF; border-radius: 50%;
+  width: 1.6em; height: 1.6em; line-height: 1.6em; margin-bottom: .2em;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.reveal section.divisor h1 { font-size: 1.9em; }
+.reveal section.divisor p { font-size: .85em; }
+
+/* Tarjetas y rejillas */
+.rejilla { display: grid; gap: 18px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.tarjeta {
+  background: var(--tarjeta); border: 2px solid var(--ambar-osc); border-radius: 14px;
+  padding: 14px 18px; font-size: .72em; line-height: 1.3;
+}
+.tarjeta h3 { margin: 0 0 .3em; font-size: 1.2em; color: var(--acento); }
+.tarjeta img { max-height: 170px; width: auto; max-width: 100%; border-radius: 8px; background: #fff; margin-bottom: .4em; }
+.tarjeta .icono { font-size: 2em; line-height: 1.1; }
+a.tarjeta { display: block; color: var(--texto); text-decoration: none; }
+
+/* Cajas tipo admonition */
+.caja {
+  border-left: 8px solid var(--acento); background: var(--aviso-fondo);
+  border-radius: 8px; padding: 12px 20px; font-size: .78em; margin: .6em 0;
+}
+.caja.clave { border-color: var(--ambar-osc); background: var(--tarjeta); font-size: .95em; }
+.caja.ok { border-color: var(--ok); background: var(--ok-fondo); }
+.caja.info { border-color: #1565C0; background: var(--info-fondo); }
+.caja p { margin: .2em 0; }
+.etiqueta {
+  display: inline-block; font-size: .6em; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: #fff; background: var(--acento); border-radius: 6px; padding: 2px 10px;
+}
+
+/* Tablas */
+.reveal table { font-size: .62em; margin: 0 auto; border-collapse: collapse; }
+.reveal table th { background: var(--ambar); color: var(--texto); padding: 8px 14px; border: 0; }
+.reveal table td { padding: 7px 14px; border-bottom: 1px solid #FFE082; }
+.reveal table tr:nth-child(even) td { background: var(--tarjeta); }
+
+
+.mono { font-family: "Roboto Mono", Menlo, Consolas, monospace; }
+
+/* Respuestas que aparecen con un fragmento */
+.respuesta { background: var(--ok-fondo); border-radius: 8px; padding: 4px 14px; color: var(--ok); font-weight: 600; }
+
+/* Número de diapositiva abajo a la izquierda, para no tapar las flechas */
+.reveal .slide-number { left: 12px; right: auto; bottom: 12px; background: #FFFFFF; color: var(--texto); border: 2px solid var(--ambar-osc); border-radius: 6px; font-weight: 700; }
+
+/* Controles en pantalla: solo anterior y siguiente (los cambios de columna se hacen en la vista general) */
+.reveal .controls .navigate-up, .reveal .controls .navigate-down { display: none; }
+
+/* Pista en los separadores: el bloque continúa hacia abajo */
+.reveal section.divisor::after {
+  content: "↓"; display: block; font-size: 1.4em; font-weight: 700; margin-top: .3em;
+  animation: baja 1.6s ease-in-out infinite;
+}
+@keyframes baja { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+.teclas { font-size: .55em; color: var(--suave); text-align: center; margin-top: .8em; }
+kbd { background: #fff; border: 1px solid #B0BEC5; border-bottom-width: 3px; border-radius: 6px; padding: 1px 8px; font-family: inherit; color: var(--texto); }
+
+/* Diapositivas «Idea clave» */
+.reveal section.idea { text-align: center; }
+.reveal section.idea h2 { border: 0; }
+.reveal section.idea .icono { font-size: 2.6em; }
+.reveal section.idea .caja.clave { font-size: 1.1em; border-left: 0; border-top: 8px solid var(--ambar-osc); padding: 24px 36px; }
+</style>
+</head>
+<body>
+<div id="cabecera"><span id="bloque">UD2 · Sistemas operativos</span><span>Digitalización 4.º ESO</span></div>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ================================================================ PORTADA -->
+<section data-columna="Inicio">
+
+<section class="portada" data-background-gradient="linear-gradient(160deg, #FFFDF7 55%, #FFE082)">
+  <p><span class="etiqueta">Digitalización · 4.º ESO</span></p>
+  <h1>Sistemas operativos</h1>
+  <p class="subtitulo">Unidad 2 · Ordena, protege y cuida tu ordenador y tu móvil</p>
+  <div class="rejilla c4" style="margin-top:1.2em">
+    <div class="tarjeta centro"><div class="icono">🖥️</div>Windows y Linux</div>
+    <div class="tarjeta centro"><div class="icono">📁</div>Archivos en orden</div>
+    <div class="tarjeta centro"><div class="icono">🛡️</div>Al día y a salvo</div>
+    <div class="tarjeta centro"><div class="icono">📱</div>Tu móvil, bajo la lupa</div>
+  </div>
+  <aside class="notes">Pulsa S para abrir la vista del profesor con estas notas. F pone pantalla completa. Esc muestra todas las diapositivas.</aside>
+</section>
+
+<section>
+  <h2>El reto de la unidad: tu equipo en orden</h2>
+  <table>
+    <tr><th>Sesión</th><th>Qué harás</th><th>Interactivo</th><th>🏅 Logro</th></tr>
+    <tr><td><a href="#/1">1. El sistema operativo</a></td><td>Windows y Linux, libre y propietario</td><td>—</td><td>Bilingüe digital</td></tr>
+    <tr><td><a href="#/2">2. Archivos y rutas</a></td><td>Dónde se guarda cada cosa</td><td>🧭 ¿Dónde está?</td><td>GPS de archivos</td></tr>
+    <tr><td><a href="#/3">3. Copiar, mover y borrar</a></td><td>Atajos, papelera y una mudanza</td><td>🎯 Misiones</td><td>Mudanza exprés</td></tr>
+    <tr><td><a href="#/4">4. Ordena, comprime y entrega</a></td><td>Carpeta del curso, nombres y ZIP</td><td>🗜️ Laboratorio ZIP</td><td>Carpeta impecable</td></tr>
+    <tr><td><a href="#/5">5. Instalar y actualizar</a></td><td>Instaladores trampa, parches y antivirus</td><td>🚫 Instalador trampa</td><td>Ojo de halcón</td></tr>
+    <tr><td><a href="#/6">6. Copias de seguridad</a></td><td>OneDrive y la regla 3-2-1</td><td>🛟 Simulador de desastres</td><td>A prueba de desastres</td></tr>
+    <tr><td><a href="#/7">7. Tu móvil por dentro</a></td><td>SoC, sensores y permisos</td><td>📱 Caza de sensores</td><td>Cazador/a de sensores</td></tr>
+    <tr><td><a href="#/8">8. Tu móvil, al día</a></td><td>Caducidad, chequeo y reparación</td><td>⏳ ¿Caduca mi móvil?</td><td>Mecánico/a del móvil</td></tr>
+  </table>
+  <p class="teclas"><kbd>←</kbd> <kbd>→</kbd> anterior y siguiente · <kbd>↑</kbd> <kbd>↓</kbd> solo dentro del bloque · <kbd>Esc</kbd> vista general (ahí <kbd>←</kbd> <kbd>→</kbd> cambian de bloque)</p>
+</section>
+
+</section>
+
+<!-- ================================================================ 1. EL SISTEMA OPERATIVO -->
+<section data-columna="1 · Sistema operativo">
+
+<section class="divisor" data-bloque="1 · El sistema operativo" data-background-color="#FFC107">
+  <div class="numero">1</div>
+  <h1>El sistema operativo</h1>
+  <p>Qué hace · libre y propietario · arranque dual · escritorio · cuentas</p>
+</section>
+
+<section>
+  <h2>Al encender: ¿Windows o Linux?</h2>
+  <img class="fig" style="max-height:330px" src="img/arranque-dual.svg" alt="Menú de arranque dual">
+  <p>Los ordenadores del aula tienen <b>dos sistemas operativos</b>. Según el aula, el Linux es <b>LliureX</b> o <b>Debian</b>.</p>
+  <div class="caja fragment"><p><b>¿Qué es eso que eliges?</b> ¿Qué cambia y qué sigue igual al elegir uno u otro?</p></div>
+  <aside class="notes">Pregunta abierta para empezar: el hardware es el mismo, solo cambia el programa que lo maneja.</aside>
+</section>
+
+<section>
+  <h2>El programa que manda en el ordenador</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <img class="fig" style="max-height:440px" src="img/so-capas.svg" alt="Capas: usuario, programas, sistema operativo y hardware">
+    <div>
+      <p>El <b>sistema operativo</b> se pone en marcha al encender y controla los programas, los archivos y el hardware.</p>
+      <div class="caja info"><p>🏫 Es como la <b>conserjería del instituto</b>: tiene las llaves de todas las aulas, sabe qué está libre y decide quién entra en cada sitio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Sus cuatro tareas</h2>
+  <div class="rejilla c4">
+    <div class="tarjeta centro"><div class="icono">🧠</div><h3>Repartir CPU y RAM</h3>Navegador, Writer y música funcionan a la vez</div>
+    <div class="tarjeta centro"><div class="icono">📁</div><h3>Guardar archivos</h3>Pulsas «Guardar» y queda en una carpeta</div>
+    <div class="tarjeta centro"><div class="icono">🖨️</div><h3>Controlar periféricos</h3>Conectas un USB y funciona</div>
+    <div class="tarjeta centro"><div class="icono">🔑</div><h3>Usuarios y permisos</h3>Cada persona con su cuenta</div>
+  </div>
+  <div class="caja fragment"><p><b>Tu turno:</b> conectas una impresora nueva y el ordenador la reconoce. ¿Qué tarea es?</p></div>
+  <p class="centro fragment"><span class="respuesta">Controlar los periféricos</span></p>
+</section>
+
+<section>
+  <h2>Los sistemas operativos más usados</h2>
+  <img class="fig" style="max-height:470px" src="img/familias-so.svg" alt="Windows, macOS, Linux, ChromeOS, Android e iOS">
+  <p class="creditos centro">Logos de Wikimedia Commons: Windows, Apple, Chrome y Android, de dominio público; Tux, de Larry Ewing, Simon Budig y Garrett LeSage. Marcas registradas de sus dueños.</p>
+</section>
+
+<section>
+  <h2>¿Libre o propietario?</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">🔓</div><h3>Software libre</h3>Cualquiera puede <b>usarlo, estudiarlo, mejorarlo y compartirlo</b>. Casi siempre gratis.<br><small>LliureX, Debian, LibreOffice, Firefox, VLC, App Inventor</small></div>
+    <div class="tarjeta"><div class="icono">🔒</div><h3>Software propietario</h3>Una empresa es su dueña. Lo usas según su <b>licencia</b> (el contrato de uso).<br><small>Windows, macOS, Microsoft Word, WhatsApp</small></div>
+  </div>
+  <div class="caja fragment"><p><b>Instagram es gratis. ¿Es libre?</b></p></div>
+  <p class="centro fragment"><span class="respuesta">No: es gratis, pero propietario. Libre quiere decir libertad, no precio</span></p>
+</section>
+
+<section>
+  <h2>LliureX y Debian: dos Linux en el instituto</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">🐧</div><h3>LliureX</h3>Lo crea la <b>Conselleria d'Educació</b> para los centros valencianos. Escritorio parecido a Windows; el explorador se llama <b>Dolphin</b>.</div>
+    <div class="tarjeta"><div class="icono">🌀</div><h3>Debian</h3>Lo hace una <b>comunidad de voluntarios</b> de todo el mundo. Escritorio <b>GNOME</b>: menú <i>Actividades</i> arriba a la izquierda; el explorador se llama <b>Archivos</b>.</div>
+  </div>
+  <div class="caja ok"><p>Por dentro son lo mismo, Linux: <b>las rutas y las carpetas son iguales</b>. Cambian el aspecto y el nombre de algunos programas.</p></div>
+</section>
+
+<section>
+  <h2>El escritorio: las mismas partes</h2>
+  <img class="fig" style="max-height:360px" src="img/escritorio-windows-lliurex.svg" alt="Escritorio de Windows y de LliureX">
+  <table style="margin-top:.4em">
+    <tr><th>Quiero...</th><th>🪟 Windows</th><th>🐧 LliureX</th><th>🐧 Debian</th></tr>
+    <tr><td>Abrir un programa</td><td>Inicio y escribe</td><td>Lanzador y escribe</td><td><i>Actividades</i> y escribe</td></tr>
+    <tr><td>Explorador de archivos</td><td><kbd>Windows</kbd> + <kbd>E</kbd></td><td>Dolphin</td><td>Archivos</td></tr>
+    <tr><td>Bloquear al levantarte</td><td><kbd>Windows</kbd> + <kbd>L</kbd></td><td><kbd>Windows</kbd> + <kbd>L</kbd></td><td><kbd>Windows</kbd> + <kbd>L</kbd></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Usuario estándar y administrador</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">👤</div><h3>Usuario estándar</h3>Usa los programas y guarda sus archivos.<br><b>Tú, en el aula.</b></div>
+    <div class="tarjeta"><div class="icono">🔑</div><h3>Administrador</h3>Además instala, desinstala, actualiza y cambia la configuración de todo el equipo.</div>
+  </div>
+  <div class="caja info fragment"><p>¿Por qué no puedes instalar en el aula? No es desconfianza: así un error o un virus no estropea un ordenador que usan cientos de personas. <b>En casa, haz lo mismo.</b></p></div>
+</section>
+
+<section>
+  <h2>Practica: bilingüe digital</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">🔍</div><h3>Busca las diferencias</h3>Localiza en Windows y en Linux: menú de inicio, barra de tareas, programas abiertos, zona de notificación y papelera.</div>
+    <div class="tarjeta"><div class="icono">🪪</div><h3>Ficha de tu ordenador</h3>Versión, procesador y RAM en los dos sistemas. ¿Coinciden? ¿Por qué?</div>
+  </div>
+  <div class="caja"><p>💡 Haz los dos ejercicios en un sistema y <b>reinicia una sola vez</b> para pasar al otro.</p></div>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 1</h2>
+  <div class="caja clave"><p>El sistema operativo <b>manda en el ordenador</b>: reparte los recursos, guarda los archivos, maneja el hardware y decide quién puede hacer qué. Windows, LliureX y Debian tienen <b>las mismas partes</b> con distinto aspecto.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 2. ARCHIVOS Y RUTAS -->
+<section data-columna="2 · Archivos y rutas">
+
+<section class="divisor" data-bloque="2 · Archivos, carpetas y rutas" data-background-color="#FFC107">
+  <div class="numero">2</div>
+  <h1>Archivos, carpetas y rutas</h1>
+  <p>Extensiones · carpetas · unidades · la dirección de cada archivo</p>
+</section>
+
+<section>
+  <h2>«¿Dónde guardaste el trabajo?»</h2>
+  <p class="centro" style="font-size:1.3em">«Pues... en el ordenador» 🤷</p>
+  <div class="caja fragment"><p>Hoy aprenderás cómo guarda las cosas el sistema operativo para que <b>siempre sepas dónde está todo</b>.</p></div>
+</section>
+
+<section>
+  <h2>El archivo y su extensión</h2>
+  <img class="fig" style="max-height:360px" src="img/nombre-archivo.svg" alt="Nombre y extensión de un archivo">
+  <p>La <b>extensión</b> (lo que va tras el último punto) dice qué tipo de archivo es y con qué programa se abre.</p>
+  <div class="caja fragment"><p>⚠️ <b>fotos-fiesta.jpg.exe</b>: con las extensiones ocultas parece una foto... pero es un <b>programa</b>. En Windows: <i>Ver → Mostrar → Extensiones de nombre de archivo</i>.</p></div>
+</section>
+
+<section>
+  <h2>Carpetas dentro de carpetas</h2>
+  <img class="fig" style="max-height:470px" src="img/arbol-carpetas.svg" alt="Archivador y árbol de carpetas">
+</section>
+
+<section>
+  <h2>Dónde se guarda: unidades y carpetas personales</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">💽</div><h3>Disco</h3>Windows: <span class="mono">C:</span><br>Linux: <span class="mono">/</span> (la raíz)</div>
+    <div class="tarjeta centro"><div class="icono">🔌</div><h3>USB</h3>Windows: <span class="mono">D:</span>, <span class="mono">E:</span>...<br>Linux: con su nombre</div>
+    <div class="tarjeta centro"><div class="icono">☁️</div><h3>OneDrive</h3>En el navegador, desde cualquier ordenador</div>
+  </div>
+  <div class="caja fragment"><p>⬇️ <b>Descargas es la sala de espera, no tu casa.</b> Lo que descargas llega ahí, pero hay que moverlo a su carpeta.</p></div>
+</section>
+
+<section>
+  <h2>La ruta: la dirección de un archivo</h2>
+  <img class="fig" style="max-height:330px" src="img/ruta.svg" alt="La ruta en Windows y en Linux">
+  <table>
+    <tr><th></th><th>🪟 Windows</th><th>🐧 Linux (LliureX y Debian)</th></tr>
+    <tr><td>Empieza por</td><td>La unidad: <span class="mono">C:</span></td><td>La raíz: <span class="mono">/</span></td></tr>
+    <tr><td>Separa con</td><td><span class="mono">\</span></td><td><span class="mono">/</span></td></tr>
+    <tr><td>Mayúsculas</td><td>Le dan igual</td><td><b>Cuentan</b>: Foto.jpg ≠ foto.jpg</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Tu turno: lee la ruta</h2>
+  <p class="centro mono" style="font-size:.8em">C:\Users\marta\Documents\4ESO\Historia\Tema2\revolucion-francesa.odt</p>
+  <ol style="font-size:.85em">
+    <li>¿En qué unidad está? <span class="fragment respuesta">C:</span></li>
+    <li>¿Qué carpeta lo contiene directamente? <span class="fragment respuesta">Tema2</span></li>
+    <li>¿Qué tipo de archivo es? <span class="fragment respuesta">Un documento de Writer (.odt)</span></li>
+    <li>¿Cómo sería en Linux, dentro de Documentos? <span class="fragment respuesta mono" style="font-size:.85em">/home/marta/Documentos/4ESO/Historia/Tema2/revolucion-francesa.odt</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>El explorador de archivos</h2>
+  <img class="fig" style="max-height:400px" src="img/explorador-partes.svg" alt="Partes del explorador de archivos">
+  <p class="pie">Windows: Explorador de archivos · LliureX: Dolphin · Debian: Archivos. Vista <b>Detalles</b> (o <i>Vista de lista</i>): tamaño, tipo y fecha. Ruta como texto: clic en la barra o <kbd>Ctrl</kbd> + <kbd>L</kbd></p>
+</section>
+
+<section data-background-iframe="interactivos/explorador-archivos.html#rutas" data-background-interactive data-interactivo>
+  <aside class="notes">¿Dónde está?: 10 preguntas sorteadas (5 de Windows y 5 de Linux). Al terminar dan un certificado con código para entregar en Aules. Haz clic fuera del interactivo o usa los controles para seguir.</aside>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 2</h2>
+  <div class="caja clave"><p>Todo lo que guardas es un <b>archivo</b> con nombre y extensión, dentro de <b>carpetas</b>. La <b>ruta</b> es su dirección completa: si sabes leerla, nunca pierdes un archivo.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 3. COPIAR, MOVER Y BORRAR -->
+<section data-columna="3 · Copiar y mover">
+
+<section class="divisor" data-bloque="3 · Copiar, mover y borrar" data-background-color="#FFC107">
+  <div class="numero">3</div>
+  <h1>Copiar, mover y borrar</h1>
+  <p>Atajos · copiar o mover · arrastrar · papelera · USB</p>
+</section>
+
+<section>
+  <h2>Cinco atajos que te ahorran horas</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">📄</div><kbd>Ctrl</kbd> + <kbd>C</kbd><br>Copiar</div>
+    <div class="tarjeta centro"><div class="icono">✂️</div><kbd>Ctrl</kbd> + <kbd>X</kbd><br>Cortar (para mover)</div>
+    <div class="tarjeta centro"><div class="icono">📋</div><kbd>Ctrl</kbd> + <kbd>V</kbd><br>Pegar</div>
+    <div class="tarjeta centro"><div class="icono">✏️</div><kbd>F2</kbd><br>Cambiar el nombre</div>
+    <div class="tarjeta centro"><div class="icono">↩️</div><kbd>Ctrl</kbd> + <kbd>Z</kbd><br>Deshacer: el que te salva</div>
+    <div class="tarjeta centro"><div class="icono">🗑️</div><kbd>Supr</kbd><br>A la papelera</div>
+  </div>
+  <p class="pie">Varios sueltos: <kbd>Ctrl</kbd> + clic · Varios seguidos: <kbd>Mayús</kbd> + clic · Todos: <kbd>Ctrl</kbd> + <kbd>A</kbd></p>
+</section>
+
+<section>
+  <h2>¿Copiar o mover?</h2>
+  <img class="fig" style="max-height:380px" src="img/copiar-mover.svg" alt="Copiar frente a mover">
+  <div class="caja fragment"><p>⚠️ Copias el trabajo al USB y sigues escribiendo en el ordenador: ahora tienes <b>dos versiones</b> con el mismo nombre. Decide siempre dónde está el original.</p></div>
+</section>
+
+<section>
+  <h2>También puedes arrastrar</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta"><h3>🪟 Windows</h3>En el mismo disco, <b>mueve</b>. A otra unidad (el USB), <b>copia</b>. Con <kbd>Ctrl</kbd>, siempre copia.</div>
+    <div class="tarjeta"><h3>🐧 LliureX</h3>Al soltar, Dolphin pregunta: <i>Mover aquí</i> o <i>Copiar aquí</i>.</div>
+    <div class="tarjeta"><h3>🐧 Debian</h3>Igual que Windows: mismo disco mueve, otra unidad copia.</div>
+  </div>
+  <div class="caja info"><p>¿Lo has soltado en la carpeta equivocada? <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</p></div>
+</section>
+
+<section>
+  <h2>La papelera y el USB</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">🗑️</div><h3>Papelera</h3>Lo que borras del disco va a la papelera. Botón derecho → <b>Restaurar</b>. <kbd>Mayús</kbd> + <kbd>Supr</kbd> borra para siempre.</div>
+    <div class="tarjeta"><div class="icono">🔌</div><h3>USB</h3><b>Expúlsalo</b> antes de quitarlo (⏏). Si lo quitas de golpe, el archivo puede estropearse.</div>
+  </div>
+  <div class="caja fragment"><p>⚠️ En Windows, lo que borras de un USB <b>no va a la papelera</b>. Si ves la palabra «permanentemente», piénsalo dos veces.</p></div>
+</section>
+
+<section data-background-iframe="interactivos/explorador-archivos.html#misiones" data-background-interactive data-interactivo>
+  <aside class="notes">Misiones: 8 retos sobre el ordenador de Marta (crear, mover, copiar, renombrar, borrar, recuperar). Se puede arrastrar. Al completarlas dan un certificado.</aside>
+</section>
+
+<section>
+  <h2>Reto: la mudanza</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <div class="tarjeta centro"><div class="icono" style="font-size:3em">📦</div><h3>Las Descargas de Marta</h3>Un mes sin ordenar: trabajos, fotos, duplicados y versiones.</div>
+    <ol style="font-size:.8em">
+      <li>Descarga y <b>extrae</b> <span class="mono">mudanza.zip</span>.</li>
+      <li>Crea <span class="mono">4ESO</span> con una carpeta por asignatura, y <span class="mono">Personal</span>.</li>
+      <li><b>Mueve</b> cada archivo a su sitio.</li>
+      <li>Borra el <b>duplicado</b> y la <b>versión antigua</b> (mira la fecha en <i>Detalles</i>).</li>
+      <li>¡Uy! Recupera la versión antigua de la <b>papelera</b>.</li>
+    </ol>
+  </div>
+  <p class="pie">Para terminar: duelo de atajos en parejas, 3 segundos por acción</p>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 3</h2>
+  <div class="caja clave"><p><b>Copiar</b> deja el archivo en dos sitios; <b>mover</b> lo cambia de sitio. Lo que borras va a la <b>papelera</b> (salvo en un USB en Windows). Con cinco atajos trabajarás el doble de rápido.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 4. ORDENA, COMPRIME Y ENTREGA -->
+<section data-columna="4 · Ordena y entrega">
+
+<section class="divisor" data-bloque="4 · Ordena, comprime y entrega" data-background-color="#FFC107">
+  <div class="numero">4</div>
+  <h1>Ordena, comprime y entrega</h1>
+  <p>Carpeta del curso · nombres · buscar · ZIP · Aules</p>
+</section>
+
+<section>
+  <h2>Una carpeta para cada cosa</h2>
+  <img class="fig" style="max-height:380px" src="img/carpeta-curso.svg" alt="Carpeta del curso y buenos nombres">
+  <div class="rejilla c3" style="margin-top:.3em">
+    <div class="caja"><p><b>1.</b> Curso → asignatura → unidad</p></div>
+    <div class="caja"><p><b>2.</b> Nada suelto: Descargas y Escritorio son de paso</p></div>
+    <div class="caja"><p><b>3.</b> Más de 15–20 cosas sueltas: subcarpetas</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Nombres que se entienden</h2>
+  <table>
+    <tr><th>Regla</th><th>❌ Mal</th><th>✅ Bien</th></tr>
+    <tr><td>Di qué es y de qué asignatura</td><td class="mono">Documento1.odt</td><td class="mono">Lengua_comentario-Lazarillo.odt</td></tr>
+    <tr><td>Fecha al principio y al revés</td><td class="mono">20-10-26 tarea.odt</td><td class="mono">2026-10-20_UD02_mudanza.odt</td></tr>
+    <tr><td>Versiones con número</td><td class="mono">trabajo final FINAL (2).odt</td><td class="mono">Historia_Ilustracion_v3.odt</td></tr>
+    <tr><td>Sin símbolos raros</td><td class="mono">¿tarea?.odt</td><td class="mono">tarea.odt</td></tr>
+  </table>
+  <div class="caja fragment"><p><b>¿Por qué la fecha al revés?</b> <span class="fragment">El ordenador ordena letra a letra: con <span class="mono">2026-10-20</span> los archivos quedan solos en orden de fecha.</span></p></div>
+</section>
+
+<section>
+  <h2>El ZIP: una maleta para tus archivos</h2>
+  <img class="fig" style="max-height:330px" src="img/zip.svg" alt="Comprimir y extraer un ZIP">
+  <div class="rejilla c2">
+    <div class="caja ok"><p>Sirve para <b>entregar o enviar</b> muchos archivos en uno y para <b>ahorrar espacio</b>.</p></div>
+    <div class="caja"><p>⚠️ <b>Extrae antes de trabajar.</b> Si abres un documento dentro del ZIP y lo cambias, puedes perder los cambios.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Predice antes de probar</h2>
+  <p>¿Qué se comprimirá más?</p>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">📄</div>Un texto normal</div>
+    <div class="tarjeta centro"><div class="icono">🖼️</div>Una foto JPG</div>
+    <div class="tarjeta centro"><div class="icono">🔁</div>Un texto que repite la misma frase</div>
+  </div>
+  <p class="centro fragment"><span class="respuesta">El texto repetido. La foto JPG casi nada: ya venía comprimida</span></p>
+</section>
+
+<section data-background-iframe="interactivos/laboratorio-zip.html" data-background-interactive data-interactivo>
+  <aside class="notes">Laboratorio de compresión: comprime de verdad en el navegador. Que comprueben su predicción.</aside>
+</section>
+
+<section>
+  <h2>Entregar en Aules</h2>
+  <ol>
+    <li>Comprime la carpeta: <span class="mono">Apellido_Nombre_UD02_carpeta.zip</span></li>
+    <li>En la tarea, pulsa <i>Agregar entrega</i>.</li>
+    <li>Arrastra el ZIP al recuadro y pulsa <i>Guardar cambios</i>.</li>
+    <li><b>Comprueba</b> que pone «Enviado para calificar».</li>
+  </ol>
+  <div class="caja ok"><p>🏅 <b>Carpeta impecable:</b> tu carpeta del curso, con al menos 5 archivos reales y buenos nombres, en un ZIP. Es la <b>parte A</b> de la tarea.</p></div>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 4</h2>
+  <div class="caja clave"><p><b>Una carpeta para cada cosa</b> y nombres que digan qué hay dentro: encuentras cualquier archivo en segundos. Un <b>ZIP</b> mete muchos archivos en uno para entregarlos; antes de trabajar, hay que <b>extraerlos</b>.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 5. INSTALAR Y ACTUALIZAR -->
+<section data-columna="5 · Instalar y actualizar">
+
+<section class="divisor" data-bloque="5 · Instalar, actualizar y protegerse" data-background-color="#FFC107">
+  <div class="numero">5</div>
+  <h1>Instalar, actualizar y protegerse</h1>
+  <p>Fuentes seguras · instaladores trampa · parches · antivirus</p>
+</section>
+
+<section>
+  <h2>¿De dónde descargo un programa?</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><h3>✅ Fuentes seguras</h3><ul><li>La tienda oficial: Microsoft Store, centro de software (LliureX), <i>Software</i> (Debian)</li><li>La web oficial del programa</li></ul></div>
+    <div class="tarjeta"><h3>❌ Fuentes peligrosas</h3><ul><li>Webs de descargas llenas de anuncios</li><li>Programas de pago «gratis» o crackeados</li><li>Archivos que te pasan por mensajería</li></ul></div>
+  </div>
+  <div class="caja fragment"><p>⚠️ En las webs de descargas, el botón <b>más grande</b> suele ser un anuncio.</p></div>
+</section>
+
+<section>
+  <h2>Los instaladores con trampa</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">☑️</div><h3>Casillas ya marcadas</h3>Barras de herramientas, «optimizadores», antivirus de prueba</div>
+    <div class="tarjeta"><div class="icono">🌐</div><h3>Cambiar tu navegador</h3>La página de inicio o el buscador</div>
+    <div class="tarjeta"><div class="icono">🔀</div><h3>Botones engañosos</h3>«Aceptar» instala el extra; hay que pulsar «Omitir»</div>
+    <div class="tarjeta"><div class="icono">⚡</div><h3>Instalación «rápida»</h3>Lo instala todo. Elige la <b>personalizada</b></div>
+  </div>
+  <div class="caja clave"><p><b>Regla de oro:</b> lee cada pantalla antes de pulsar «Siguiente».</p></div>
+</section>
+
+<section data-background-iframe="interactivos/instalador-trampa.html" data-background-interactive data-interactivo>
+  <aside class="notes">El instalador trampa: tres programas que instalar sin que se cuele nada. Logro «Ojo de halcón».</aside>
+</section>
+
+<section>
+  <h2>La carrera entre el parche y los atacantes</h2>
+  <img class="fig" style="max-height:400px" src="img/carrera-parche.svg" alt="La carrera entre el parche y los atacantes">
+  <p class="pie">Cuando sale un parche, todo el mundo conoce el fallo, también los atacantes. Quien no actualiza es el blanco fácil</p>
+</section>
+
+<section>
+  <h2>Actualizar: no lo dejes para mañana</h2>
+  <div class="caja info"><p><b>Caso real:</b> Windows 10 se quedó sin soporte en octubre de 2025 (con un año extra de parches hasta octubre de 2026). Millones de ordenadores funcionan, pero <b>ya no se cierran sus agujeros</b>.</p></div>
+  <div class="caja fragment"><p>⚠️ <b>Posponer siempre el reinicio:</b> el parche está descargado, pero el agujero sigue abierto.</p></div>
+  <table class="fragment">
+    <tr><th>🪟 Windows</th><th>🐧 LliureX</th><th>🐧 Debian</th></tr>
+    <tr><td><i>Configuración → Windows Update</i></td><td><i>LliureX-Up</i> (administrador)</td><td><i>Software → Actualizaciones</i> (administrador)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>El antivirus</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta"><div class="icono">🛡️</div><h3>Windows</h3>Ya trae <b>Microsoft Defender</b>. Basta con tenerlo activo y al día.</div>
+    <div class="tarjeta"><div class="icono">✌️</div><h3>Nunca dos</h3>Dos antivirus a la vez se estorban y protegen peor.</div>
+    <div class="tarjeta"><div class="icono">🐧</div><h3>Linux</h3>Menos ataques, pero los engaños por correo o web funcionan igual.</div>
+  </div>
+  <div class="caja fragment"><p>🚨 Una <b>web</b> dice «¡Tu ordenador tiene 5 virus!». <span class="fragment"><span class="respuesta">Es falso. Cierra la pestaña: los avisos de verdad vienen de Seguridad de Windows</span></span></p></div>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 5</h2>
+  <div class="caja clave"><p>Instala solo desde <b>fuentes oficiales</b> y lee cada pantalla. Las <b>actualizaciones</b> cierran agujeros de seguridad: no las pospongas. Windows ya trae <b>antivirus</b>; desconfía de los avisos de las webs.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 6. COPIAS DE SEGURIDAD -->
+<section data-columna="6 · Copias de seguridad">
+
+<section class="divisor" data-bloque="6 · Copias de seguridad" data-background-color="#FFC107">
+  <div class="numero">6</div>
+  <h1>Copias de seguridad</h1>
+  <p>Qué puede pasar · regla 3-2-1 · OneDrive · tu plan</p>
+</section>
+
+<section>
+  <h2>¿Qué puede pasar?</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">🗑️</div><h3>Borrar sin querer</h3>Lo más frecuente</div>
+    <div class="tarjeta centro"><div class="icono">💥</div><h3>Avería</h3>Los USB baratos fallan mucho</div>
+    <div class="tarjeta centro"><div class="icono">🎒</div><h3>Pérdida o robo</h3>El USB olvidado en el aula</div>
+    <div class="tarjeta centro"><div class="icono">🦠</div><h3>Ransomware</h3>Cifra tus archivos y pide dinero</div>
+    <div class="tarjeta centro"><div class="icono">🔥</div><h3>Accidente en casa</h3>Incendio, inundación, café</div>
+    <div class="tarjeta centro fragment"><div class="icono">🛟</div><h3>La solución</h3>Una <b>copia de seguridad</b> en otro sitio</div>
+  </div>
+</section>
+
+<section>
+  <h2>La regla 3-2-1</h2>
+  <img class="fig" style="max-height:360px" src="img/regla-321.svg" alt="La regla 3-2-1">
+  <div class="rejilla c3">
+    <div class="caja"><p><b>3 copias</b>: que fallen dos a la vez es muy improbable</p></div>
+    <div class="caja"><p><b>2 soportes</b>: un mismo fallo no afecta a los dos</p></div>
+    <div class="caja"><p><b>1 fuera de casa</b>: la nube sigue a salvo</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>OneDrive: tu nube del instituto</h2>
+  <p>Entra en <b>onedrive.com</b> con tu cuenta del instituto. En el navegador funciona igual en Windows y en Linux.</p>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">🗑️</div><h3>Papelera</h3>Recupera lo borrado durante unos 90 días</div>
+    <div class="tarjeta"><div class="icono">🕓</div><h3>Historial de versiones</h3>Vuelve a una versión anterior de un archivo</div>
+  </div>
+  <div class="caja fragment"><p>⚠️ <b>Comparte con cuidado:</b> un enlace para «cualquier persona» lo abre quien lo reciba.</p></div>
+</section>
+
+<section>
+  <h2>Sincronizar no es hacer una copia</h2>
+  <img class="fig" style="max-height:400px" src="img/sincronizar-copia.svg" alt="Sincronizar frente a copiar">
+  <p class="pie">Si borras o un ransomware cifra la carpeta, la nube sincronizada copia el desastre. Hace falta también una copia <b>desconectada</b></p>
+</section>
+
+<section data-background-iframe="interactivos/plan-copias.html" data-background-interactive data-interactivo>
+  <aside class="notes">Simulador de desastres: elegir dónde guardar los archivos y ver si sobreviven a un curso entero. Logro «A prueba de desastres».</aside>
+</section>
+
+<section>
+  <h2>Tu plan de copias: cuatro preguntas</h2>
+  <table>
+    <tr><th>Pregunta</th><th>Un ejemplo</th></tr>
+    <tr><td><b>¿Qué</b> copio?</td><td>La carpeta 4ESO y las fotos del móvil</td></tr>
+    <tr><td><b>¿Dónde?</b></td><td>OneDrive + un USB en casa</td></tr>
+    <tr><td><b>¿Cada cuánto?</b></td><td>OneDrive al terminar cada trabajo; el USB, cada viernes</td></tr>
+    <tr><td><b>¿Cómo compruebo</b> que funciona?</td><td>Una vez al mes, abro un archivo de la copia</td></tr>
+  </table>
+  <div class="caja ok"><p>Es la <b>parte B</b> de la tarea, junto con el chequeo del ordenador.</p></div>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 6</h2>
+  <div class="caja clave"><p>Todo lo que solo está en un sitio se puede perder. La <b>regla 3-2-1</b> te protege casi de todo. La nube sincronizada es muy útil, pero <b>no es una copia</b>: necesitas también una copia desconectada.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 7. EL MÓVIL POR DENTRO -->
+<section data-columna="7 · Tu móvil">
+
+<section class="divisor" data-bloque="7 · Tu móvil: sensores, sistema y permisos" data-background-color="#FFC107">
+  <div class="numero">7</div>
+  <h1>Tu móvil: sensores, sistema y permisos</h1>
+  <p>Un ordenador en el bolsillo · SoC · sensores · Android e iOS · permisos</p>
+</section>
+
+<section>
+  <h2>Un ordenador en el bolsillo</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><img src="img/fotos/movil-por-dentro.jpg" alt="Interior de un móvil"><b>Por dentro</b>: la batería ocupa casi la mitad</div>
+    <div class="tarjeta centro"><img src="img/fotos/placa-movil.jpg" alt="Placa base de un iPhone 4"><b>La placa</b>: pocos centímetros; el chip A4 es el SoC</div>
+    <div class="tarjeta centro"><img src="img/fotos/fairphone-modulos.jpg" alt="Módulos del Fairphone 3"><b>Fairphone</b>: módulos que se cambian con un destornillador</div>
+  </div>
+  <p class="creditos centro">Fotos de Wikimedia Commons: Galaxy Note 20 Ultra, de X-SHLIED (CC BY 4.0) · iPhone 4, de Raimond Spekking (CC BY-SA 4.0) · Fairphone 3, de PKFP (CC BY-SA 4.0)</p>
+</section>
+
+<section>
+  <h2>El SoC: casi todo en un chip</h2>
+  <img class="fig" style="max-height:340px" src="img/soc.svg" alt="Ordenador frente a SoC">
+  <div class="rejilla c4">
+    <div class="tarjeta centro"><b>CPU</b><br>apps y sistema</div>
+    <div class="tarjeta centro"><b>GPU</b><br>imagen y juegos</div>
+    <div class="tarjeta centro"><b>NPU</b><br>inteligencia artificial</div>
+    <div class="tarjeta centro"><b>Módem</b><br>4G y 5G</div>
+  </div>
+</section>
+
+<section>
+  <h2>Los sentidos del móvil</h2>
+  <img class="fig" style="max-height:400px" src="img/sensores-movil.svg" alt="Sensores de un móvil">
+  <div class="caja fragment"><p>Giras el móvil y el vídeo se pone horizontal: ¿qué sensor? <span class="fragment respuesta">El acelerómetro</span></p></div>
+</section>
+
+<section>
+  <h2>Reto: caza de sensores</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <img class="fig" style="max-height:300px" src="img/qr-sensores.svg" alt="Código QR de la caza de sensores">
+    <div>
+      <p>Escanea el código <b>con tu móvil</b> y supera los 5 retos: nivel, brújula, agitar, sonido y GPS.</p>
+      <div class="caja info"><p>Fíjate en <b>qué retos te piden permiso</b> y en cuáles no.</p></div>
+      <p class="pie">Con permiso del profesor o la profesora. Ningún dato sale de tu móvil</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>El sistema operativo del móvil</h2>
+  <img class="fig" style="max-height:340px" src="img/sistema-operativo.svg" alt="El sistema operativo decide qué puede hacer cada app">
+  <table>
+    <tr><th></th><th>Android</th><th>iOS</th></tr>
+    <tr><td>Empresa</td><td>Google (Samsung, Xiaomi, Motorola...)</td><td>Apple (solo iPhone)</td></tr>
+    <tr><td>Tienda</td><td>Google Play</td><td>App Store</td></tr>
+    <tr><td>Actualizaciones</td><td>Según fabricante y modelo</td><td>Iguales para todos los compatibles</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Los permisos</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">📍</div><h3>Ubicación</h3>Dónde vives y estudias</div>
+    <div class="tarjeta centro"><div class="icono">🎤</div><h3>Micrófono</h3>Lo que se dice cerca</div>
+    <div class="tarjeta centro"><div class="icono">👥</div><h3>Contactos</h3>Los datos de tus amigos</div>
+  </div>
+  <p style="font-size:.75em">Opciones intermedias: <b>solo mientras se usa</b> · <b>preguntar siempre</b> · <b>ubicación aproximada</b> · <b>fotos concretas</b></p>
+  <div class="caja clave fragment"><p>¿Tiene sentido que esta app pida este permiso? Una linterna no necesita tu ubicación.</p></div>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 7</h2>
+  <div class="caja clave"><p>Un móvil es un ordenador con casi todo en un chip, el <b>SoC</b>, y con <b>sensores</b> que miden el mundo. Su sistema operativo obliga a cada app a pedir <b>permiso</b> para usar la cámara, el micrófono o la ubicación. Revísalos.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 8. EL MÓVIL AL DÍA -->
+<section data-columna="8 · Tu móvil, al día">
+
+<section class="divisor" data-bloque="8 · Tu móvil, al día y en forma" data-background-color="#FFC107">
+  <div class="numero">8</div>
+  <h1>Tu móvil, al día y en forma</h1>
+  <p>¿Caduca? · precio por año seguro · chequeo · batería · reparar</p>
+</section>
+
+<section>
+  <h2>¿Caduca tu móvil?</h2>
+  <p>Cada modelo recibe actualizaciones <b>unos años</b>. Después sigue funcionando, pero:</p>
+  <ul>
+    <li>Los nuevos agujeros de seguridad <b>no se cierran nunca</b>.</li>
+    <li>Las apps (banco, mensajería) dejan de funcionar poco a poco.</li>
+  </ul>
+  <div class="caja info"><p>🇪🇺 Desde junio de 2025, los móviles nuevos en la UE deben actualizarse al menos <b>5 años desde que el modelo deja de venderse</b>.</p></div>
+  <div class="caja fragment"><p>⚠️ Los años se cuentan <b>desde que salió a la venta</b>: si salió hace 3 años con 5 de soporte, le quedan <b>2</b>.</p></div>
+</section>
+
+<section>
+  <h2>El precio por año seguro</h2>
+  <p class="centro" style="font-size:1.1em"><b>precio ÷ años de actualizaciones que le quedan</b></p>
+  <div class="rejilla c2">
+    <div class="tarjeta centro"><div class="icono">📱</div><h3>Móvil A</h3>450 € · le quedan 7 años<p class="fragment"><span class="respuesta">64 € al año</span></p></div>
+    <div class="tarjeta centro"><div class="icono">📱</div><h3>Móvil B</h3>200 € · le quedan 2 años<p class="fragment"><span class="respuesta">100 € al año</span></p></div>
+  </div>
+  <div class="caja fragment"><p>¿Cuál es más barato de verdad? <span class="fragment respuesta">El A, aunque cueste más</span></p></div>
+</section>
+
+<section data-background-iframe="interactivos/caduca-mi-movil.html" data-background-interactive data-interactivo>
+  <aside class="notes">¿Caduca mi móvil?: calculadora del precio por año seguro y reto «¿chollo o trampa?». Logro «Mecánico/a del móvil» con 60 puntos.</aside>
+</section>
+
+<section>
+  <h2>El chequeo médico del móvil</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">🔋</div><h3>Batería</h3>Qué gasta más y su <b>salud</b></div>
+    <div class="tarjeta centro"><div class="icono">💾</div><h3>Almacenamiento</h3>Cuánto queda y qué ocupa más</div>
+    <div class="tarjeta centro"><div class="icono">⏱️</div><h3>Tiempo de uso</h3>Horas al día y apps</div>
+  </div>
+  <div class="caja info"><p>🔍 Los nombres cambian según la marca: usa la <b>lupa de los ajustes</b>. Anota solo datos, nunca capturas de tus apps.</p></div>
+</section>
+
+<section>
+  <h2>La batería: ion-litio</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><h3>✅ La cuida</h3><ul><li>Entre el 20 % y el 80 %</li><li>Carga optimizada</li><li>Cargadores de calidad</li></ul></div>
+    <div class="tarjeta"><h3>❌ La estropea</h3><ul><li>Dejarla en 0 % a menudo</li><li>El calor (sol, coche)</li><li>Jugar mientras carga</li></ul></div>
+  </div>
+  <div class="caja"><p>Por debajo del <b>80 % de salud</b>, ya no llega al final del día. Cambiar la batería cuesta mucho menos que un móvil nuevo.</p></div>
+</section>
+
+<section>
+  <h2>Reparar, reutilizar o reciclar</h2>
+  <img class="fig" style="max-height:300px" src="img/vida-movil.svg" alt="Ciclo de vida de un móvil">
+  <div class="rejilla c4" style="margin-top:.4em">
+    <div class="tarjeta centro"><b>1. Reparar</b><br>batería o pantalla</div>
+    <div class="tarjeta centro"><b>2. Otro uso</b><br>despertador, cámara</div>
+    <div class="tarjeta centro"><b>3. Vender o regalar</b><br>restablecido de fábrica</div>
+    <div class="tarjeta centro"><b>4. Reciclar</b><br>punto limpio</div>
+  </div>
+</section>
+
+<section>
+  <h2>La etiqueta europea</h2>
+  <img class="fig" style="max-height:470px" src="img/etiqueta-ue.svg" alt="Etiqueta energética de móviles">
+  <p class="pie">Obligatoria desde junio de 2025: incluye la clase de <b>reparabilidad</b> del móvil</p>
+</section>
+
+<section data-background-iframe="interactivos/dato-o-reclamo.html" data-background-interactive data-interactivo>
+  <aside class="notes">¿Dato o reclamo?: aprender a leer los anuncios de móviles antes de la parte C de la tarea.</aside>
+</section>
+
+<section>
+  <h2>Consulta técnica: ¿lo arreglo o me compro otro?</h2>
+  <img class="fig" style="max-height:420px" src="img/reparar-o-comprar.svg" alt="Diagrama para decidir qué hacer con el móvil">
+  <p class="pie">Parte C de la tarea: diagnóstico de un móvil real (o de la abuela Rosa, Pau o el tío Javi) y una recomendación razonada</p>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 8</h2>
+  <div class="caja clave"><p>Un móvil sin actualizaciones funciona, pero cada vez es más fácil de atacar: importan los <b>años seguros que le quedan</b>. Cuidar la batería, hacer copias y <b>reparar antes de cambiar</b> ahorra dinero y residuos.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ RESUMEN -->
+<section data-columna="Resumen">
+
+<section class="portada" data-bloque="UD2 · Resumen" data-background-gradient="linear-gradient(160deg, #FFFDF7 55%, #FFE082)">
+  <h2 style="border:0; text-align:center">Lo que te llevas de esta unidad</h2>
+  <div class="rejilla c4">
+    <div class="tarjeta centro"><div class="icono">🖥️</div>Windows y Linux tienen <b>las mismas partes</b></div>
+    <div class="tarjeta centro"><div class="icono">📁</div>Una <b>ruta</b> para cada archivo y una carpeta para cada cosa</div>
+    <div class="tarjeta centro"><div class="icono">🛡️</div><b>Actualiza</b> y haz <b>copias 3-2-1</b></div>
+    <div class="tarjeta centro"><div class="icono">📱</div>Revisa <b>permisos</b> y años seguros del móvil</div>
+  </div>
+  <p style="margin-top:1.2em; font-size:.8em">Tarea: <a href="Tareas/1.Mi.equipo.en.orden.html">Mi equipo en orden</a> (A: carpeta del curso · B: chequeo y plan de copias · C: consulta técnica del móvil)</p>
+  <p style="font-size:.8em">🚀 Próxima unidad: <b>de usar apps a crearlas</b> con App Inventor</p>
+  <p><a href="index.html">← Volver a los apuntes</a></p>
+</section>
+
+</section>
+
+</div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 720,
+  margin: 0.05,
+  hash: true,
+  controls: true,
+  progress: true,
+  // Número «bloque.diapositiva»; la portada y el cierre van sin número de bloque
+  slideNumber: diapo => {
+    const { h, v } = Reveal.getIndices(diapo);
+    if (h === 0) return ['Inicio'];
+    if (h === Reveal.getHorizontalSlides().length - 1) return ['Resumen'];
+    return [h + '.' + (v + 1)];
+  },
+  navigationMode: 'default',
+  controlsTutorial: false,
+  controlsBackArrows: 'visible',
+  // ← → pasan a la diapositiva anterior o siguiente (también entre bloques).
+  // En la vista general (Esc), ← → se mueven por columnas.
+  keyboard: {
+    37: () => Reveal.isOverview() ? Reveal.left() : Reveal.prev(),
+    39: () => Reveal.isOverview() ? Reveal.right() : Reveal.next()
+  },
+  transition: 'slide',
+  plugins: [RevealNotes, RevealZoom]
+});
+
+// Cabecera: muestra el bloque actual y se oculta en la portada, los separadores y los interactivos
+const cabecera = document.getElementById('cabecera');
+const textoBloque = document.getElementById('bloque');
+function bloqueDe(diapo) {
+  const todas = Reveal.getSlides();
+  for (let i = todas.indexOf(diapo); i >= 0; i--) {
+    if (todas[i].dataset.bloque) return todas[i].dataset.bloque;
+  }
+  return 'UD2 · Sistemas operativos';
+}
+function actualizar(e) {
+  const d = e.currentSlide;
+  textoBloque.textContent = bloqueDe(d);
+  const ocultar = d.classList.contains('portada') || d.classList.contains('divisor') || d.hasAttribute('data-interactivo');
+  cabecera.classList.toggle('oculta', ocultar);
+}
+Reveal.on('ready', actualizar);
+Reveal.on('slidechanged', actualizar);
+Reveal.on('overviewshown', () => cabecera.classList.add('oculta'));
+
+// Botones ‹ › de la pantalla: igual que las flechas del teclado (anterior y siguiente, en orden).
+// En la vista general se dejan como en reveal.js: cambian de columna.
+function pulsarBoton(e) {
+  const boton = e.target.closest('.reveal .controls .navigate-left, .reveal .controls .navigate-right');
+  if (!boton || Reveal.isOverview()) return;
+  e.preventDefault();          // en pantallas táctiles evita el clic que llega después del toque
+  e.stopImmediatePropagation();
+  boton.classList.contains('navigate-left') ? Reveal.prev() : Reveal.next();
+}
+['touchstart', 'click'].forEach(ev => document.addEventListener(ev, pulsarBoton, { capture: true, passive: false }));
+function actualizarBotones() {
+  if (Reveal.isOverview()) return;
+  const frag = Reveal.availableFragments();
+  const hayAnterior = !Reveal.isFirstSlide() || frag.prev;
+  const haySiguiente = !Reveal.isLastSlide() || frag.next;
+  document.querySelectorAll('.reveal .controls .navigate-left').forEach(b => { b.classList.toggle('enabled', hayAnterior); b.disabled = !hayAnterior; });
+  document.querySelectorAll('.reveal .controls .navigate-right').forEach(b => { b.classList.toggle('enabled', haySiguiente); b.disabled = !haySiguiente; });
+}
+['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden', 'overviewhidden'].forEach(ev => Reveal.on(ev, actualizarBotones));
+Reveal.on('overviewhidden', () => actualizar({ currentSlide: Reveal.getCurrentSlide() }));
+</script>
+</body>
+</html>

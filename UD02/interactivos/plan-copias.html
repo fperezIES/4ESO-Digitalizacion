@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de desastres</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --texto: #263238; --suave: #546E7A; --borde: #CFD8DC;
+    --acento: #E65100; --acento-fondo: #FFF3E0; --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE;
+    --azul: #1E88E5; --azul-fondo: #E3F2FD; --ambar: #FFB300; --ambar-fondo: #FFF8E1;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 760px; margin: 0 auto; padding: 14px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: var(--suave); margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
+  .sitios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr)); gap: 8px; }
+  .sitio { display: block; cursor: pointer; border: 3px solid var(--borde); border-radius: 14px; padding: 10px; background: #fff; text-align: center; font-size: 14px; line-height: 1.35; user-select: none; }
+  .sitio input { display: none; }
+  .sitio .em { font-size: 34px; display: block; }
+  .sitio b { display: block; font-size: 15px; margin: 2px 0; }
+  .sitio span { color: var(--suave); font-size: 13px; }
+  .sitio.on { border-color: var(--ok); background: var(--ok-fondo); }
+  .sitio.fijo { cursor: default; border-color: var(--azul); background: var(--azul-fondo); }
+  .sitio.perdido { border-color: var(--mal); background: var(--mal-fondo); }
+  .sitio.salvado { border-color: var(--ok); background: var(--ok-fondo); }
+  .sitio .estado { display: block; font-weight: 700; margin-top: 4px; min-height: 1.3em; font-size: 13px; }
+  .accion { font: inherit; cursor: pointer; border: none; border-radius: 12px; padding: 11px 20px; font-weight: 700; font-size: 16px; background: var(--acento); color: #fff; margin-top: 12px; }
+  .accion:disabled { opacity: .4; cursor: default; }
+  .desastre { margin-top: 14px; background: #fff; border: 3px solid var(--ambar); border-radius: 16px; padding: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .desastre .mes { color: var(--suave); font-size: 14px; }
+  .desastre h2 { font-size: 19px; margin: 2px 0 6px; }
+  .desastre p { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+  .veredicto { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
+  .veredicto.ok { background: var(--ok-fondo); border: 2px solid var(--ok); }
+  .veredicto.mal { background: var(--mal-fondo); border: 2px solid var(--mal); }
+  .linea { display: flex; gap: 4px; margin: 12px 0 0; }
+  .linea div { flex: 1; height: 30px; border-radius: 8px; background: #ECEFF1; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .linea div.ok { background: var(--ok-fondo); border: 2px solid var(--ok); }
+  .linea div.mal { background: var(--mal-fondo); border: 2px solid var(--mal); }
+  .final { text-align: center; font-size: 16px; line-height: 1.5; }
+  .final .grande { font-size: 46px; font-weight: 700; color: var(--acento); }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>🛟 Simulador de desastres</h1>
+  <p class="sub">Tu trabajo del curso está en el ordenador. Elige dónde guardas copias y vive un curso entero. ¿Sobrevivirán tus archivos a todo lo que va a pasar?</p>
+
+  <div class="sitios" id="sitios"></div>
+  <button class="accion" id="empezar">▶ Empezar el curso</button>
+  <div class="linea oculto" id="linea"></div>
+  <div id="escena"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const SITIOS = [
+    { id: 'pc', em: '💻', t: 'Ordenador', d: 'El original. Siempre está', fijo: true },
+    { id: 'usb', em: '🔌', t: 'USB en la mochila', d: 'Copias a mano cada semana' },
+    { id: 'nube', em: '☁️', t: 'OneDrive sincronizado', d: 'Se copia solo al momento' },
+    { id: 'casa', em: '💾', t: 'Disco en casa', d: 'Copias los viernes y lo desenchufas' },
+  ];
+  // Para cada desastre: qué le pasa a cada sitio. true = se pierde; 'salva' = se recupera gracias a algo especial.
+  const DESASTRES = [
+    { mes: 'Octubre', em: '🗑️', t: 'Borrado sin querer',
+      d: 'Borras la carpeta de Historia para hacer sitio y vacías la papelera. OneDrive, como está sincronizado, también la borra.',
+      pierde: { pc: true, nube: 'salva' },
+      nota: { nube: 'Se borró también, pero sigue unos 90 días en la papelera de OneDrive' } },
+    { mes: 'Noviembre', em: '🎒', t: 'Pierdes la mochila',
+      d: 'Te dejas la mochila en el autobús, con el USB dentro. Nadie la devuelve.',
+      pierde: { usb: true } },
+    { mes: 'Enero', em: '💥', t: 'El disco se estropea',
+      d: 'El ordenador no arranca: el disco ha muerto. En el servicio técnico dicen que no se puede recuperar nada.',
+      pierde: { pc: true } },
+    { mes: 'Febrero', em: '🦠', t: 'Ransomware',
+      d: 'Abres un adjunto falso. Un malware cifra todo lo que hay en el ordenador y en todo lo que está conectado: ese día tenías el USB enchufado, y OneDrive sincroniza los archivos cifrados.',
+      pierde: { pc: true, usb: true, nube: true },
+      nota: { nube: 'Se han sincronizado los archivos cifrados. Recuperar las versiones anteriores una a una es una pesadilla' } },
+    { mes: 'Abril', em: '🌊', t: 'Inundación en casa',
+      d: 'Se rompe una tubería mientras estás en el instituto. El portátil y el disco que guardabas en casa se mojan.',
+      pierde: { pc: true, casa: true } },
+    { mes: 'Mayo', em: '📝', t: 'Guardas encima',
+      d: 'Abres una versión vieja del trabajo final y la guardas encima de la buena. OneDrive sincroniza el cambio al momento.',
+      pierde: { pc: true, nube: 'salva' },
+      nota: { nube: 'También cambió, pero el historial de versiones guarda la buena' } },
+  ];
+  const elegidos = new Set(['pc']);
+  let i = -1, sobrevividos = 0, jugando = false;
+
+  function pintarSitios(efecto) {
+    $('sitios').innerHTML = SITIOS.map(s => {
+      const on = elegidos.has(s.id);
+      let clase = s.fijo ? 'fijo' : on ? 'on' : '', estado = '';
+      if (efecto && on) {
+        const p = efecto.pierde[s.id];
+        if (p === true) { clase = 'perdido'; estado = '❌ Perdido'; }
+        else if (p === 'salva') { clase = 'salvado'; estado = '🛟 Recuperado'; }
+        else { clase = 'salvado'; estado = '✅ Intacto'; }
+      } else if (!jugando && !s.fijo) estado = on ? '✔ Elegido' : 'Toca para elegir';
+      return `<label class="sitio ${clase}" data-id="${s.id}"><span class="em">${s.em}</span><b>${s.t}</b><span>${s.d}</span><span class="estado">${estado}</span></label>`;
+    }).join('');
+  }
+  $('sitios').addEventListener('click', e => {
+    const l = e.target.closest('.sitio'); if (!l || jugando) return;
+    const id = l.dataset.id; if (id === 'pc') return;
+    elegidos.has(id) ? elegidos.delete(id) : elegidos.add(id);
+    pintarSitios();
+  });
+  function linea() {
+    $('linea').classList.remove('oculto');
+    $('linea').innerHTML = DESASTRES.map((d, k) => `<div class="${k <= i && d.res !== undefined ? (d.res ? 'ok' : 'mal') : ''}" title="${d.mes}">${k <= i ? d.em : '·'}</div>`).join('');
+  }
+  function siguiente() {
+    i++;
+    if (i >= DESASTRES.length) return final();
+    const d = DESASTRES[i];
+    pintarSitios(d);
+    const supervivientes = [...elegidos].filter(s => d.pierde[s] !== true);
+    d.res = supervivientes.length > 0;
+    if (d.res) sobrevividos++;
+    const notas = Object.entries(d.nota || {}).filter(([s]) => elegidos.has(s)).map(([s, n]) => `<br>☁️ ${n}.`).join('');
+    const nombres = supervivientes.map(s => SITIOS.find(x => x.id === s).t.toLowerCase());
+    $('escena').innerHTML = `<div class="desastre"><div class="mes">${d.mes}</div><h2>${d.em} ${d.t}</h2><p>${d.d}</p>
+      <div class="veredicto ${d.res ? 'ok' : 'mal'}">${d.res
+        ? `✅ <b>Tu trabajo sobrevive</b> gracias a: ${nombres.join(', ')}. Vuelves a copiarlo a los demás sitios y sigues.`
+        : '❌ <b>Has perdido tu trabajo.</b> No quedaba ninguna copia sana. Te toca rehacerlo...'}${notas}</div>
+      <button class="accion" id="sig">${i < DESASTRES.length - 1 ? 'Siguiente mes →' : 'Ver el resultado'}</button></div>`;
+    $('sig').onclick = siguiente;
+    linea();
+  }
+  function final() {
+    jugando = false;
+    linea();
+    const total = DESASTRES.length;
+    const consejo = sobrevividos === total
+      ? '🏅 <b>¡A prueba de desastres!</b> Tu plan cumple la regla 3-2-1: copias en varios sitios, una fuera de casa (la nube) y una desconectada (el disco de casa).'
+      : elegidos.size === 1
+        ? 'Solo tenías el original: con una sola copia, cualquier desastre te deja sin nada.'
+      : !elegidos.has('casa') && elegidos.has('nube')
+        ? 'Te falta una copia <b>desconectada</b>: lo que está enchufado o sincronizado cae con el ransomware.'
+        : !elegidos.has('nube')
+          ? 'Te falta una copia <b>fuera de casa</b>: si pasa algo en casa, se pierde todo lo que hay allí.'
+          : 'Prueba otra combinación: busca un plan con una copia fuera de casa y otra desconectada.';
+    $('escena').innerHTML = `<div class="final"><p>Has sobrevivido a</p><div class="grande">${sobrevividos} de ${total}</div><p>desastres.</p><p>${consejo}</p>
+      <button class="accion" id="otra">↻ Probar otro plan</button></div>`;
+    $('otra').onclick = () => { i = -1; sobrevividos = 0; DESASTRES.forEach(d => delete d.res); $('escena').innerHTML = ''; $('linea').classList.add('oculto'); $('empezar').classList.remove('oculto'); pintarSitios(); };
+  }
+  $('empezar').onclick = () => { jugando = true; $('empezar').classList.add('oculto'); siguiente(); };
+  pintarSitios();
+})();
+</script>
+</body>
+</html>

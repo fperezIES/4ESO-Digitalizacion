@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Los sensores de un móvil</title>
+  <rect width="860" height="470" rx="16" fill="#FFFDF7"/>
+  <text x="430" y="36" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Los sentidos de tu móvil</text>
+
+  <!-- Móvil -->
+  <rect x="365" y="62" width="130" height="250" rx="22" fill="#37474F"/>
+  <rect x="373" y="80" width="114" height="214" rx="10" fill="#E3F2FD"/>
+  <circle cx="430" cy="71" r="4" fill="#90A4AE"/>
+  <rect x="452" y="68" width="18" height="6" rx="3" fill="#FFB300"/>
+  <circle cx="410" cy="71" r="3" fill="#FFB300"/>
+  <circle cx="430" cy="230" r="14" fill="none" stroke="#1E88E5" stroke-width="2"/>
+  <path d="M424 230 q6 -10 12 0 M421 233 q9 -16 18 0" fill="none" stroke="#1E88E5" stroke-width="1.5"/>
+  <rect x="398" y="130" width="64" height="40" rx="6" fill="#FFF8E1" stroke="#FFB300" stroke-width="2"/>
+  <text x="430" y="149" font-size="11" font-weight="700" fill="#E65100" text-anchor="middle">Chip de</text>
+  <text x="430" y="162" font-size="11" font-weight="700" fill="#E65100" text-anchor="middle">sensores</text>
+  <rect x="418" y="302" width="24" height="5" rx="2.5" fill="#90A4AE"/>
+  <text x="430" y="118" font-size="12" fill="#455A64" text-anchor="middle">pantalla</text>
+
+  <!-- Líneas -->
+  <g stroke="#90A4AE" stroke-width="1.5" fill="none" stroke-dasharray="4 3">
+    <path d="M300 92 L407 71"/>
+    <path d="M300 150 L452 71"/>
+    <path d="M300 208 L373 200"/>
+    <path d="M300 266 L416 232"/>
+    <path d="M300 324 L418 305"/>
+    <path d="M560 92 L462 138"/>
+    <path d="M560 150 L462 148"/>
+    <path d="M560 208 L462 158"/>
+    <path d="M560 266 L462 166"/>
+    <path d="M560 324 L462 170"/>
+  </g>
+
+  <!-- Izquierda -->
+  <g font-size="13" fill="#455A64">
+    <rect x="30" y="70" width="270" height="46" rx="10" fill="#FFF8E1" stroke="#FFB300" stroke-width="2"/>
+    <text x="44" y="99" font-size="22">💡</text>
+    <text x="76" y="89" font-weight="700" fill="#E65100" font-size="14">Sensor de luz</text>
+    <text x="76" y="106">Ajusta el brillo de la pantalla</text>
+
+    <rect x="30" y="128" width="270" height="46" rx="10" fill="#FFF8E1" stroke="#FFB300" stroke-width="2"/>
+    <text x="44" y="157" font-size="22">👂</text>
+    <text x="76" y="147" font-weight="700" fill="#E65100" font-size="14">Sensor de proximidad</text>
+    <text x="76" y="164">Apaga la pantalla junto a la oreja</text>
+
+    <rect x="30" y="186" width="270" height="46" rx="10" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text x="44" y="215" font-size="22">👆</text>
+    <text x="76" y="205" font-weight="700" fill="#0D47A1" font-size="14">Pantalla táctil</text>
+    <text x="76" y="222">Dónde y cuántos dedos tocan</text>
+
+    <rect x="30" y="244" width="270" height="46" rx="10" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text x="44" y="273" font-size="22">🔒</text>
+    <text x="76" y="263" font-weight="700" fill="#0D47A1" font-size="14">Lector de huellas</text>
+    <text x="76" y="280">Desbloquea solo con tu dedo</text>
+
+    <rect x="30" y="302" width="270" height="46" rx="10" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+    <text x="44" y="331" font-size="22">🎤</text>
+    <text x="76" y="321" font-weight="700" fill="#0D47A1" font-size="14">Micrófonos</text>
+    <text x="76" y="338">Tu voz y el ruido de alrededor</text>
+  </g>
+
+  <!-- Derecha -->
+  <g font-size="13" fill="#455A64">
+    <rect x="560" y="70" width="270" height="46" rx="10" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+    <text x="574" y="99" font-size="22">📐</text>
+    <text x="606" y="89" font-weight="700" fill="#1B5E20" font-size="14">Acelerómetro</text>
+    <text x="606" y="106">Movimiento, inclinación, sacudidas</text>
+
+    <rect x="560" y="128" width="270" height="46" rx="10" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+    <text x="574" y="157" font-size="22">🌀</text>
+    <text x="606" y="147" font-weight="700" fill="#1B5E20" font-size="14">Giroscopio</text>
+    <text x="606" y="164">Giros: juegos y fotos panorámicas</text>
+
+    <rect x="560" y="186" width="270" height="46" rx="10" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+    <text x="574" y="215" font-size="22">🧭</text>
+    <text x="606" y="205" font-weight="700" fill="#1B5E20" font-size="14">Magnetómetro</text>
+    <text x="606" y="222">La brújula: dónde está el norte</text>
+
+    <rect x="560" y="244" width="270" height="46" rx="10" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+    <text x="574" y="273" font-size="22">⛰️</text>
+    <text x="606" y="263" font-weight="700" fill="#1B5E20" font-size="14">Barómetro</text>
+    <text x="606" y="280">Presión del aire: a qué altura estás</text>
+
+    <rect x="560" y="302" width="270" height="46" rx="10" fill="#FCE4EC" stroke="#D81B60" stroke-width="2"/>
+    <text x="574" y="331" font-size="22">📍</text>
+    <text x="606" y="321" font-weight="700" fill="#880E4F" font-size="14">GPS (antena)</text>
+    <text x="606" y="338">Tu posición con satélites</text>
+  </g>
+
+  <!-- Leyenda -->
+  <g font-size="13" fill="#455A64">
+    <rect x="130" y="384" width="600" height="62" rx="12" fill="#FFFFFF" stroke="#CFD8DC"/>
+    <rect x="150" y="402" width="14" height="14" rx="3" fill="#E8F5E9" stroke="#43A047"/>
+    <text x="170" y="414">Movimiento y posición</text>
+    <rect x="335" y="402" width="14" height="14" rx="3" fill="#FFF8E1" stroke="#FFB300"/>
+    <text x="355" y="414">Entorno</text>
+    <rect x="440" y="402" width="14" height="14" rx="3" fill="#E3F2FD" stroke="#1E88E5"/>
+    <text x="460" y="414">Contacto y voz</text>
+    <rect x="580" y="402" width="14" height="14" rx="3" fill="#FCE4EC" stroke="#D81B60"/>
+    <text x="600" y="414">Ubicación</text>
+    <text x="430" y="436" text-anchor="middle" font-size="12">No todos los móviles tienen todos los sensores: el barómetro suele faltar en los modelos baratos</text>
+  </g>
+</svg>

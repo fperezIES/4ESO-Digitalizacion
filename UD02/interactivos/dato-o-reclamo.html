@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Dato o reclamo?</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A;
+    --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE; --acento: #E65100;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--suave); margin: 0 0 14px; font-size: 15px; }
+  .barra { height: 10px; background: #ECEFF1; border-radius: 5px; overflow: hidden; margin-bottom: 14px; }
+  .barra div { height: 100%; background: var(--acento); width: 0; transition: width .3s; }
+  .tarjeta { background: #fff; border: 3px solid var(--borde); border-radius: 16px; padding: 22px 18px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .num { color: var(--suave); font-size: 14px; }
+  .frase { font-size: 24px; font-weight: 700; margin: 10px 0 18px; line-height: 1.3; }
+  .frase::before { content: "📢 "; }
+  .botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  button { font: inherit; cursor: pointer; border-radius: 12px; padding: 12px 20px; font-weight: 700; font-size: 17px; border: 3px solid transparent; }
+  .dato { background: #E3F2FD; border-color: #1E88E5; color: #0D47A1; }
+  .reclamo { background: #FCE4EC; border-color: #D81B60; color: #880E4F; }
+  .siguiente { background: var(--acento); color: #fff; margin-top: 14px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .respuesta { margin-top: 16px; padding: 12px 14px; border-radius: 12px; text-align: left; font-size: 16px; line-height: 1.45; }
+  .respuesta.ok { background: var(--ok-fondo); border: 2px solid var(--ok); }
+  .respuesta.mal { background: var(--mal-fondo); border: 2px solid var(--mal); }
+  .final { font-size: 18px; line-height: 1.5; }
+  .final .grande { font-size: 44px; font-weight: 700; color: var(--acento); }
+  .oculto { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>¿Dato o reclamo?</h1>
+  <p class="sub">Lee cada frase de un anuncio de móviles. ¿Es un <b>dato útil</b> para decidir o un <b>reclamo publicitario</b>?</p>
+  <div class="barra"><div id="progreso"></div></div>
+
+  <div id="juego" class="tarjeta">
+    <div class="num" id="num"></div>
+    <div class="frase" id="frase"></div>
+    <div class="botones">
+      <button class="dato" data-r="dato">📊 Dato útil</button>
+      <button class="reclamo" data-r="reclamo">🎣 Reclamo</button>
+    </div>
+    <div id="respuesta" class="respuesta oculto" role="status" aria-live="polite"></div>
+    <button id="siguiente" class="siguiente oculto">Siguiente →</button>
+  </div>
+
+  <div id="final" class="tarjeta final oculto">
+    <div>Has acertado</div>
+    <div class="grande" id="aciertos"></div>
+    <div id="comentario"></div>
+    <button class="siguiente" id="otra">Jugar otra vez</button>
+  </div>
+</div>
+<script>
+(function () {
+  const FRASES = [
+    { f: 'Cámara de 200 MP', r: 'reclamo', e: 'Los megapíxeles solos no garantizan buenas fotos. Importan el tamaño del sensor, la lente y el procesado.' },
+    { f: 'Resistencia IP68', r: 'dato', e: 'Es un estándar: protección total contra el polvo y contra la inmersión en agua.' },
+    { f: 'Pantalla Ultra Vision Pro Max', r: 'reclamo', e: 'Es un nombre comercial. Busca el tipo (OLED o LCD), la resolución, los Hz y el brillo.' },
+    { f: '7 años de actualizaciones de seguridad', r: 'dato', e: 'Es un compromiso concreto y comprobable. Cuantos más años, más tiempo podrás usarlo de forma segura.' },
+    { f: 'Inteligencia artificial integrada', r: 'reclamo', e: 'Es demasiado vago. ¿Qué funciones concretas? ¿Funcionan sin Internet? ¿Son gratis siempre?' },
+    { f: 'Zoom 100x', r: 'reclamo', e: 'Casi siempre es zoom digital, que recorta y pierde calidad. Lo útil es el zoom óptico (3x, 5x...).' },
+    { f: '12 GB de RAM', r: 'dato', e: 'Es una cifra concreta que indica cuántas apps puede mantener abiertas a la vez.' },
+    { f: 'Diseño premium y elegante', r: 'reclamo', e: 'Es una opinión. Si te importa el material, busca el dato concreto: aluminio, vidrio, plástico...' },
+    { f: 'Clase A de reparabilidad (etiqueta UE)', r: 'dato', e: 'Lo exige la etiqueta energética europea: indica lo fácil que es reparar el móvil.' },
+    { f: '¡Hasta 2 días de batería!', r: 'reclamo', e: '«Hasta» indica el mejor caso posible. Compara la autonomía de la etiqueta UE, medida igual para todos.' },
+    { f: 'NFC para pagos', r: 'dato', e: 'Es una función concreta: pagar acercando el móvil al datáfono.' },
+    { f: 'El móvil más rápido del mundo', r: 'reclamo', e: '¿Más rápido en qué y comparado con qué? Sin una prueba concreta, no sirve para decidir.' },
+    { f: 'Pantalla de 120 Hz', r: 'dato', e: 'La tasa de refresco se puede comparar: 120 Hz se ve más fluido que 60 Hz.' },
+    { f: 'Batería de 5000 mAh', r: 'dato', e: 'Es un dato real, aunque la autonomía también depende del SoC y de la pantalla.' }
+  ];
+  const RONDA = 10;
+  const $ = id => document.getElementById(id);
+  let lista = [], i = 0, aciertos = 0;
+
+  function barajar(a) {
+    a = a.slice();
+    for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
+    return a;
+  }
+  function mostrar() {
+    const it = lista[i];
+    $('num').textContent = `Frase ${i + 1} de ${lista.length}`;
+    $('frase').textContent = it.f;
+    $('respuesta').className = 'respuesta oculto';
+    $('siguiente').classList.add('oculto');
+    document.querySelectorAll('[data-r]').forEach(b => b.disabled = false);
+    $('progreso').style.width = (i / lista.length * 100) + '%';
+  }
+  function responder(r) {
+    const it = lista[i];
+    const bien = r === it.r;
+    if (bien) aciertos++;
+    document.querySelectorAll('[data-r]').forEach(b => b.disabled = true);
+    const nombre = it.r === 'dato' ? 'un dato útil' : 'un reclamo';
+    $('respuesta').innerHTML = (bien ? '✔ <b>¡Bien!</b> ' : '✘ <b>No.</b> ') + `Es ${nombre}. ${it.e}`;
+    $('respuesta').className = 'respuesta ' + (bien ? 'ok' : 'mal');
+    $('siguiente').classList.remove('oculto');
+    $('siguiente').focus();
+  }
+  function siguiente() {
+    i++;
+    if (i < lista.length) return mostrar();
+    $('progreso').style.width = '100%';
+    $('juego').classList.add('oculto');
+    $('final').classList.remove('oculto');
+    $('aciertos').textContent = `${aciertos} de ${lista.length}`;
+    $('comentario').textContent = aciertos >= 9 ? '¡Experto o experta en anuncios! No hay quien te engañe.'
+      : aciertos >= 6 ? 'Muy bien. Repasa los fallos y vuelve a intentarlo.'
+      : 'La publicidad sabe lo que hace. Lee las explicaciones y prueba otra vez.';
+  }
+  function empezar() {
+    lista = barajar(FRASES).slice(0, RONDA);
+    i = 0; aciertos = 0;
+    $('final').classList.add('oculto');
+    $('juego').classList.remove('oculto');
+    mostrar();
+  }
+  document.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => responder(b.dataset.r)));
+  $('siguiente').addEventListener('click', siguiente);
+  $('otra').addEventListener('click', empezar);
+  empezar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador de archivos</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --texto: #263238; --suave: #546E7A; --borde: #CFD8DC;
+    --acento: #E65100; --acento-fondo: #FFF3E0; --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE;
+    --azul: #1E88E5; --azul-fondo: #E3F2FD; --ambar-fondo: #FFF8E1;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 860px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .pestanas { display: flex; gap: 8px; margin-bottom: 10px; }
+  .pestanas button { flex: 1; min-width: 0; font: inherit; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 12px; padding: 9px; font-weight: 700; font-size: 15px; color: var(--texto); }
+  .pestanas button.activa { border-color: var(--acento); background: var(--acento-fondo); }
+  .panel { background: #fff; border: 2px solid var(--borde); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; font-size: 15px; line-height: 1.4; }
+  .cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pts { font-weight: 700; color: var(--acento); font-size: 18px; }
+  .enunciado { font-weight: 700; margin: 6px 0; }
+  .ruta-txt { font-family: "Roboto Mono", Consolas, monospace; font-size: 13.5px; background: #ECEFF1; border-radius: 6px; padding: 1px 5px; word-break: break-all; }
+  .opciones { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+  .opciones button { font: inherit; text-align: left; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 10px; padding: 7px 10px; font-family: "Roboto Mono", Consolas, monospace; font-size: 13.5px; word-break: break-all; color: var(--texto); }
+  .opciones button:hover:not(:disabled) { border-color: var(--acento); }
+  .opciones button.bien { border-color: var(--ok); background: var(--ok-fondo); }
+  .opciones button.malo { border-color: var(--mal); background: var(--mal-fondo); }
+  .opciones.texto button { font-family: inherit; font-size: 15px; }
+  .resp { margin-top: 8px; padding: 7px 10px; border-radius: 10px; }
+  .resp.ok { background: var(--ok-fondo); border: 2px solid var(--ok); }
+  .resp.mal { background: var(--mal-fondo); border: 2px solid var(--mal); }
+  button.accion { font: inherit; cursor: pointer; border: none; border-radius: 10px; padding: 8px 16px; font-weight: 700; font-size: 15px; background: var(--acento); color: #fff; margin-top: 8px; }
+  button.secund { background: #fff; color: var(--texto); border: 2px solid var(--borde); }
+  .so { display: inline-flex; border: 2px solid var(--borde); border-radius: 10px; overflow: hidden; }
+  .so button { font: inherit; border: none; background: #fff; padding: 5px 10px; cursor: pointer; font-size: 14px; color: var(--texto); }
+  .so button.activa { background: var(--azul-fondo); font-weight: 700; }
+  .so button:disabled { cursor: default; }
+  .misiones { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 4px; }
+  .misiones li { padding: 4px 8px; border-radius: 8px; background: #FAFAFA; font-size: 13.5px; }
+  .misiones li.hecha { background: var(--ok-fondo); color: var(--ok); }
+  .misiones li.hecha::before { content: "✅ "; }
+  .misiones li:not(.hecha)::before { content: "⬜ "; }
+  /* Explorador */
+  .ventana { border: 1.5px solid #90A4AE; border-radius: 10px; background: #fff; overflow: hidden; }
+  .titulo { background: #ECEFF1; padding: 5px 10px; font-size: 13px; color: #455A64; display: flex; justify-content: space-between; }
+  .barra { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; border-bottom: 1px solid #ECEFF1; }
+  .barra button { font: inherit; font-size: 13px; cursor: pointer; border: 1px solid transparent; background: none; border-radius: 6px; padding: 4px 7px; color: var(--texto); }
+  .barra button:hover:not(:disabled) { background: var(--azul-fondo); border-color: #BBDEFB; }
+  .barra button:disabled { opacity: .35; cursor: default; }
+  .dir { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-bottom: 1px solid #ECEFF1; }
+  .dir button { font: inherit; border: none; background: none; cursor: pointer; font-size: 16px; padding: 0 4px; color: var(--texto); }
+  .dir button:disabled { opacity: .3; cursor: default; }
+  .dir .ruta-txt { flex: 1; min-width: 0; background: #F5F5F5; border: 1px solid var(--borde); padding: 4px 8px; }
+  .cuerpo { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 250px; }
+  .cuerpo > * { min-width: 0; }
+  .lado { background: #FAFAFA; border-right: 1px solid #ECEFF1; padding: 6px 4px; font-size: 13.5px; }
+  .lado div { padding: 4px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lado div:hover { background: var(--azul-fondo); }
+  .lado div.activa { background: #BBDEFB; font-weight: 700; }
+  .lado hr { border: none; border-top: 1px solid #E0E0E0; margin: 4px 0; }
+  .zona { padding: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; align-content: start; user-select: none; }
+  .item { border: 2px solid transparent; border-radius: 8px; padding: 6px 4px; text-align: center; cursor: pointer; font-size: 12.5px; word-break: break-word; }
+  .item:hover { background: #F5F5F5; }
+  .item.sel { background: var(--azul-fondo); border-color: var(--azul); }
+  .item.cortado { opacity: .45; }
+  .item.destino, .lado div.destino { background: var(--ok-fondo); outline: 2px dashed var(--ok); }
+  .item .ic { font-size: 30px; display: block; line-height: 1.2; }
+  .item input { width: 100%; font: inherit; font-size: 12.5px; padding: 2px; border: 2px solid var(--azul); border-radius: 4px; }
+  .item .origen { color: var(--suave); font-size: 11px; display: block; }
+  .vacio { color: var(--suave); font-size: 13.5px; padding: 12px; grid-column: 1 / -1; }
+  .estado { background: #FAFAFA; border-top: 1px solid #ECEFF1; padding: 4px 10px; font-size: 12px; color: var(--suave); }
+  .aviso { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: #263238; color: #fff; padding: 9px 16px; border-radius: 10px; font-size: 14.5px; max-width: 92%; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 5; }
+  .aviso.ver { opacity: 1; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; z-index: 6; padding: 16px; }
+  .modal .caja { background: #fff; border-radius: 12px; padding: 16px; max-width: 380px; box-shadow: 0 8px 30px rgba(0,0,0,.25); font-size: 15px; line-height: 1.4; }
+  .modal .botones { display: flex; justify-content: flex-end; gap: 8px; }
+  .atajos { font-size: 12.5px; color: var(--suave); margin-top: 6px; }
+  kbd { background: #ECEFF1; border: 1px solid #B0BEC5; border-radius: 4px; padding: 0 4px; font-family: inherit; font-size: 12px; }
+  .oculto { display: none !important; }
+  /* Certificado */
+  .cert-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .cert-form input { flex: 1 1 220px; font: inherit; font-size: 15px; padding: 8px 10px; border: 2px solid var(--borde); border-radius: 10px; }
+  .cert-form button { margin-top: 0; }
+  .cert { margin-top: 10px; border: 3px double var(--acento); border-radius: 14px; background: var(--acento-fondo); padding: 12px 16px; text-align: center; }
+  .cert .cert-tit { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 700; }
+  .cert .cert-nom { font-size: 22px; font-weight: 700; margin: 6px 0 2px; word-break: break-word; }
+  .cert .cert-act { font-size: 15px; }
+  .cert .cert-pts { font-size: 18px; font-weight: 700; color: var(--ok); margin: 4px 0; }
+  .cert .cert-pie { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 13.5px; color: var(--suave); margin-top: 8px; }
+  .cert .cert-cod { font-family: "Roboto Mono", Consolas, monospace; font-weight: 700; color: var(--texto); font-size: 15px; }
+  .cert-nota { font-size: 13px; color: var(--suave); margin-top: 6px; }
+  @media (max-width: 560px) {
+    .cuerpo { grid-template-columns: minmax(0, 1fr); }
+    .lado { display: flex; align-items: center; overflow-x: auto; border-right: none; border-bottom: 1px solid #ECEFF1; }
+    .lado div { flex: 0 0 auto; }
+    .lado hr { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>📁 Explorador de archivos</h1>
+  <div class="pestanas">
+    <button data-modo="rutas">🧭 ¿Dónde está?</button>
+    <button data-modo="misiones">🎯 Misiones</button>
+  </div>
+
+  <div id="pRutas" class="panel oculto">
+    <div class="cab"><span id="rNum"></span><span class="pts" id="rPts"></span></div>
+    <div class="enunciado" id="rEnun"></div>
+    <div id="rCuerpo"></div>
+    <div id="rResp"></div>
+    <button class="accion oculto" id="rSig">Siguiente →</button>
+  </div>
+
+  <div id="pMis" class="panel oculto">
+    <div class="cab">
+      <span>Ordena el ordenador de Marta. <span class="pts" id="mPts"></span></span>
+      <span class="so" id="soSel"><button data-so="win">🪟 Windows</button><button data-so="lin">🐧 LliureX</button></span>
+    </div>
+    <ul class="misiones" id="mLista"></ul>
+    <div id="mCert"></div>
+    <div class="atajos">Atajos: <kbd>Ctrl</kbd>+<kbd>C</kbd> copiar · <kbd>Ctrl</kbd>+<kbd>X</kbd> cortar · <kbd>Ctrl</kbd>+<kbd>V</kbd> pegar · <kbd>F2</kbd> renombrar · <kbd>Supr</kbd> borrar · <kbd>Ctrl</kbd>+<kbd>Z</kbd> deshacer · <kbd>Ctrl</kbd>+clic para seleccionar varios · También puedes <b>arrastrar</b> a una carpeta para mover (con <kbd>Ctrl</kbd> pulsado, copia)</div>
+  </div>
+
+  <div class="ventana" id="ventana">
+    <div class="titulo"><span id="vTitulo">📁 Explorador de archivos</span><span>–  ▢  ✕</span></div>
+    <div class="barra" id="barra">
+      <button data-op="nueva">📁 Nueva carpeta</button>
+      <button data-op="cortar">✂️ Cortar</button>
+      <button data-op="copiar">📄 Copiar</button>
+      <button data-op="pegar">📋 Pegar</button>
+      <button data-op="renombrar">✏️ Renombrar</button>
+      <button data-op="eliminar">🗑️ Eliminar</button>
+      <button data-op="restaurar" class="oculto">↩️ Restaurar</button>
+      <button data-op="vaciar" class="oculto">🔥 Vaciar papelera</button>
+      <button data-op="deshacer">↶ Deshacer</button>
+    </div>
+    <div class="dir">
+      <button id="bAtras" title="Atrás">←</button>
+      <button id="bArriba" title="Subir un nivel">↑</button>
+      <span class="ruta-txt" id="dir"></span>
+    </div>
+    <div class="cuerpo">
+      <div class="lado" id="lado"></div>
+      <div class="zona" id="zona" tabindex="0"></div>
+    </div>
+    <div class="estado" id="estado"></div>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+
+<script>
+(function () {
+  'use strict';
+  // ------------------------------------------------------------ sistema de archivos
+  let N = {}, papelera = [], sig = 1;
+  function nodo(nombre, tipo, padre, extra) {
+    const id = extra && extra.id ? extra.id : 'n' + (sig++);
+    N[id] = Object.assign({ id, nombre, tipo, hijos: [], padre: padre || null }, extra || {});
+    if (padre) N[padre].hijos.push(id);
+    return id;
+  }
+  function crearFS(modo) {
+    N = {}; papelera = []; sig = 1;
+    nodo('Disco local (C:)', 'dir', null, { id: 'disk', dl: 'Disco', pw: 'C:', pl: '' });
+    nodo('USB (E:)', 'dir', null, { id: 'usb', dl: 'USB', pw: 'E:', pl: '/media/marta/USB' });
+    const us = nodo('Usuarios', 'dir', 'disk', { id: 'users', dl: 'home', pw: 'Users', pl: 'home' });
+    nodo('marta', 'dir', us, { id: 'marta' });
+    nodo('Escritorio', 'dir', 'marta', { id: 'desk', pw: 'Desktop' });
+    nodo('Documentos', 'dir', 'marta', { id: 'docs', pw: 'Documents' });
+    nodo('Descargas', 'dir', 'marta', { id: 'down', pw: 'Downloads' });
+    nodo('Imágenes', 'dir', 'marta', { id: 'pics', pw: 'Pictures' });
+    nodo('lista-tareas.txt', 'file', 'desk');
+    const eso = nodo('4ESO', 'dir', 'docs', { id: 'eso' });
+    const dig = nodo('Digitalización', 'dir', eso);
+    const ud1 = nodo('UD01', 'dir', dig); nodo('UD02', 'dir', dig);
+    nodo('apuntes-UD01.pdf', 'file', ud1);
+    const len = nodo('Lengua', 'dir', eso);
+    nodo('comentario-Lazarillo.odt', 'file', len); nodo('poema-Machado.txt', 'file', len);
+    const his = nodo('Historia', 'dir', eso, { id: 'his' });
+    nodo('mapa-europa.png', 'file', his);
+    const t2 = nodo('Tema2', 'dir', his); nodo('revolucion-francesa.odt', 'file', t2);
+    const ing = nodo('Inglés', 'dir', eso, { id: 'ing' });
+    nodo('vocabulary-unit2.ods', 'file', ing);
+    nodo('horario.pdf', 'file', eso);
+    const per = nodo('Personal', 'dir', 'docs');
+    nodo('receta-paella.odt', 'file', per); nodo('presupuesto-viaje.ods', 'file', per);
+    nodo('fallas-2026.jpg', 'file', 'pics');
+    nodo('trabajo-tecnologia.odt', 'file', 'usb');
+    if (modo === 'misiones') {
+      ['Documento1.odt', 'resumen-revolucion.odt', 'IMG_20261003_101522.jpg', 'IMG_20261003_101640.jpg',
+       'IMG_20261003_101702.jpg', 'copia de horario (1).pdf'].forEach(n => nodo(n, 'file', 'down'));
+      const ex = nodo('examen-ingles.odt', 'file', null);
+      papelera.push({ id: ex, origen: 'ing' });
+    } else {
+      nodo('Documento1.odt', 'file', 'down');
+    }
+  }
+  const ext = n => (n.nombre.match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
+  function icono(n) {
+    if (n.id === 'disk') return '💽';
+    if (n.id === 'usb') return '🔌';
+    if (n.tipo === 'dir') return '📁';
+    return { odt: '📝', pdf: '📕', jpg: '🖼️', png: '🖼️', ods: '📊', txt: '📄' }[ext(n)] || '📄';
+  }
+  let so = 'win';
+  const verNombre = n => (so === 'lin' && n.dl) || n.nombre;
+  const nombreRuta = n => so === 'lin' ? (n.pl !== undefined ? n.pl : n.nombre) : (n.pw !== undefined ? n.pw : n.nombre);
+  function ruta(id) {
+    const cad = [];
+    for (let n = N[id]; n; n = N[n.padre]) cad.unshift(n);
+    if (!cad.length) return '';
+    const raiz = cad[0], resto = cad.slice(1).map(nombreRuta);
+    if (so === 'win') return [nombreRuta(raiz)].concat(resto).join('\\') + (resto.length ? '' : '\\');
+    const base = nombreRuta(raiz);
+    return (base === '' ? '' : base) + '/' + resto.join('/');
+  }
+  const dentroDe = (id, ancestro) => { for (let n = N[id]; n; n = N[n.padre]) if (n.id === ancestro) return true; return false; };
+  const hijoLlamado = (padre, nombre) => N[padre].hijos.find(h => N[h].nombre.toLowerCase() === nombre.toLowerCase());
+  function quitar(id) { const p = N[id].padre; if (p) N[p].hijos = N[p].hijos.filter(h => h !== id); N[id].padre = null; }
+  function poner(id, padre) { N[id].padre = padre; N[padre].hijos.push(id); }
+  function nombreLibre(padre, nombre, copia) {
+    if (!hijoLlamado(padre, nombre)) return nombre;
+    const m = nombre.match(/^(.*?)(\.[^.]+)?$/);
+    for (let i = 1; ; i++) {
+      const c = copia ? `${m[1]} - copia${i > 1 ? ' (' + i + ')' : ''}${m[2] || ''}` : `${m[1]} (${i + 1})${m[2] || ''}`;
+      if (!hijoLlamado(padre, c)) return c;
+    }
+  }
+  function clonar(id, padre) {
+    const o = N[id];
+    const nuevo = nodo(o.nombre, o.tipo, padre);
+    o.hijos.slice().forEach(h => clonar(h, nuevo));
+    return nuevo;
+  }
+  function borrarArbol(id) { N[id].hijos.slice().forEach(borrarArbol); delete N[id]; }
+
+  // ------------------------------------------------------------ estado del explorador
+  let cur = 'docs', selec = new Set(), ultimo = null, clip = null, atras = [], deshacer = [], editando = null;
+  let modo = 'rutas', bloqueado = false;
+  const $ = id => document.getElementById(id);
+  function foto() { deshacer.push(JSON.stringify({ N, papelera, sig, cur })); if (deshacer.length > 40) deshacer.shift(); }
+  function aviso(t) { const a = $('aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ver'), 2600); }
+  function ir(id, sinHistorial) {
+    if (id !== cur && !sinHistorial) atras.push(cur);
+    cur = id; selec.clear(); ultimo = null; editando = null; pintar();
+  }
+  function hijosOrdenados(id) {
+    return N[id].hijos.slice().sort((a, b) => (N[a].tipo === N[b].tipo ? 0 : N[a].tipo === 'dir' ? -1 : 1) ||
+      N[a].nombre.localeCompare(N[b].nombre, 'es', { sensitivity: 'base' }));
+  }
+  function pintar() {
+    const enPap = cur === 'papelera';
+    $('dir').textContent = enPap ? '🗑️ Papelera' : ruta(cur);
+    $('bAtras').disabled = !atras.length;
+    $('bArriba').disabled = enPap || !N[cur].padre;
+    const lado = [['desk', '🖥️ Escritorio'], ['down', '⬇️ Descargas'], ['docs', '📄 Documentos'], ['pics', '🖼️ Imágenes'], '-',
+      ['disk', so === 'win' ? '💽 Disco local (C:)' : '💽 Disco'], ['usb', so === 'win' ? '🔌 USB (E:)' : '🔌 USB'], '-', ['papelera', '🗑️ Papelera']];
+    $('lado').innerHTML = lado.map(x => x === '-' ? '<hr>' : `<div data-ir="${x[0]}" class="${x[0] === cur ? 'activa' : ''}">${x[1]}</div>`).join('');
+    const zona = $('zona');
+    const ids = enPap ? papelera.map(p => p.id) : hijosOrdenados(cur);
+    if (!ids.length) zona.innerHTML = `<div class="vacio">${enPap ? 'La papelera está vacía.' : 'Esta carpeta está vacía.'}</div>`;
+    else zona.innerHTML = ids.map(id => {
+      const n = N[id], cortado = clip && clip.modo === 'cortar' && clip.ids.includes(id);
+      const origen = enPap ? `<span class="origen">de ${verNombre(N[papelera.find(p => p.id === id).origen])}</span>` : '';
+      const nom = editando === id ? `<input value="${n.nombre.replace(/"/g, '&quot;')}">` : esc(verNombre(n));
+      const arrastrable = modo === 'misiones' && !enPap && editando !== id;
+      return `<div class="item${selec.has(id) ? ' sel' : ''}${cortado ? ' cortado' : ''}" data-id="${id}"${arrastrable ? ' draggable="true"' : ''}><span class="ic">${icono(n)}</span>${nom}${origen}</div>`;
+    }).join('');
+    const inp = zona.querySelector('input');
+    if (inp) { inp.focus(); const p = inp.value.lastIndexOf('.'); inp.setSelectionRange(0, N[editando].tipo === 'file' && p > 0 ? p : inp.value.length); }
+    $('estado').textContent = `${ids.length} elemento${ids.length === 1 ? '' : 's'}` + (selec.size ? ` · ${selec.size} seleccionado${selec.size === 1 ? '' : 's'}` : '') +
+      (clip ? ` · En el portapapeles: ${clip.ids.length} (${clip.modo === 'copiar' ? 'copiado' : 'cortado'})` : '');
+    const b = op => $('barra').querySelector(`[data-op="${op}"]`);
+    const conSel = selec.size > 0;
+    ['nueva', 'cortar', 'copiar', 'pegar', 'renombrar', 'eliminar'].forEach(op => b(op).classList.toggle('oculto', enPap));
+    ['restaurar', 'vaciar'].forEach(op => b(op).classList.toggle('oculto', !enPap));
+    b('cortar').disabled = b('copiar').disabled = b('eliminar').disabled = !conSel || bloqueado;
+    b('renombrar').disabled = selec.size !== 1 || bloqueado;
+    b('pegar').disabled = !clip || bloqueado;
+    b('nueva').disabled = bloqueado;
+    b('restaurar').disabled = !conSel; b('vaciar').disabled = !papelera.length;
+    b('deshacer').disabled = !deshacer.length || bloqueado;
+    $('barra').classList.toggle('oculto', modo === 'rutas');
+  }
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  // ------------------------------------------------------------ operaciones
+  const ops = {
+    nueva() {
+      foto();
+      const id = nodo(nombreLibre(cur, 'Nueva carpeta'), 'dir', cur);
+      selec = new Set([id]); editando = id; pintar(); comprobar();
+    },
+    renombrar() { if (selec.size === 1) { editando = [...selec][0]; pintar(); } },
+    copiar() { clip = { modo: 'copiar', ids: [...selec] }; aviso(`📄 Copiado: ${clip.ids.length} elemento(s). Ve a la carpeta de destino y pega.`); pintar(); },
+    cortar() { clip = { modo: 'cortar', ids: [...selec] }; aviso(`✂️ Cortado: ${clip.ids.length} elemento(s). Ve a la carpeta de destino y pega.`); pintar(); },
+    pegar() {
+      if (!clip) return;
+      if (!clip.ids.some(id => N[id] && N[id].padre)) { clip = null; pintar(); return; }
+      const nuevos = trasladar(clip.ids, clip.modo, cur);
+      if (!nuevos) return;
+      const verbo = clip.modo === 'copiar' ? 'Copiado' : 'Movido';
+      if (clip.modo === 'cortar') clip = null;
+      selec = new Set(nuevos); aviso(`📋 ${verbo}: ${nuevos.length} elemento(s).`); pintar(); comprobar();
+    },
+    eliminar() {
+      if (!selec.size) return;
+      const ids = [...selec];
+      const enUsb = dentroDe(ids[0], 'usb');
+      const hacer = () => {
+        foto();
+        ids.forEach(id => {
+          if (enUsb) { quitar(id); borrarArbol(id); }
+          else { const o = N[id].padre; quitar(id); papelera.push({ id, origen: o }); }
+        });
+        selec.clear(); aviso(enUsb ? '🔥 Eliminado para siempre (no estaba en el disco, sino en el USB).' : '🗑️ Enviado a la papelera.');
+        pintar(); comprobar();
+      };
+      if (enUsb && so === 'win') confirmar(`¿Está seguro de que desea eliminar <b>permanentemente</b> ${ids.length === 1 ? 'este elemento' : 'estos ' + ids.length + ' elementos'}?<br><small>Lo que se borra de un USB en Windows no va a la papelera.</small>`, hacer);
+      else hacer();
+    },
+    restaurar() {
+      if (!selec.size) return;
+      foto();
+      [...selec].forEach(id => {
+        const i = papelera.findIndex(p => p.id === id); const o = papelera[i].origen; papelera.splice(i, 1);
+        const destino = N[o] && (N[o].padre || o === 'disk' || o === 'usb') ? o : 'docs';
+        N[id].nombre = nombreLibre(destino, N[id].nombre); poner(id, destino);
+      });
+      selec.clear(); aviso('↩️ Restaurado a su carpeta original.'); pintar(); comprobar();
+    },
+    vaciar() {
+      confirmar('¿Eliminar <b>permanentemente</b> todo lo que hay en la papelera?', () => {
+        foto(); papelera.forEach(p => borrarArbol(p.id)); papelera = []; selec.clear(); pintar(); comprobar();
+      });
+    },
+    deshacer() {
+      if (!deshacer.length) return;
+      const e = JSON.parse(deshacer.pop()); N = e.N; papelera = e.papelera; sig = e.sig;
+      if (!N[e.cur] && e.cur !== 'papelera') e.cur = 'docs';
+      cur = e.cur; selec.clear(); editando = null; aviso('↶ Deshecho.'); pintar(); comprobar();
+    },
+  };
+  // Copia o mueve (modo 'copiar' o 'cortar') a la carpeta destino. Lo usan Pegar y arrastrar y soltar
+  function trasladar(ids, modoClip, destino) {
+    const vivos = ids.filter(id => N[id] && N[id].padre);
+    if (!vivos.length) return null;
+    if (vivos.some(id => dentroDe(destino, id))) { aviso('⛔ No puedes pegar una carpeta dentro de sí misma.'); return null; }
+    if (modoClip === 'cortar' && vivos.every(id => N[id].padre === destino)) { aviso('Ya están en esta carpeta: entra en la carpeta de destino y pega allí.'); return null; }
+    foto();
+    const nuevos = [];
+    vivos.forEach(id => {
+      if (modoClip === 'copiar') {
+        const nombre = nombreLibre(destino, N[id].nombre, true);
+        const c = clonar(id, destino); N[c].nombre = nombre;
+        nuevos.push(c);
+      } else {
+        if (N[id].padre === destino) return;
+        quitar(id); N[id].nombre = nombreLibre(destino, N[id].nombre); poner(id, destino); nuevos.push(id);
+      }
+    });
+    return nuevos;
+  }
+  function confirmar(html, si) {
+    const m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = `<div class="caja"><p>${html}</p><div class="botones"><button class="accion secund">Cancelar</button><button class="accion">Sí, eliminar</button></div></div>`;
+    document.body.appendChild(m);
+    const [no, ok] = m.querySelectorAll('button');
+    no.onclick = () => m.remove();
+    ok.onclick = () => { m.remove(); si(); };
+    ok.focus();
+  }
+  function terminarRenombrar(guardar) {
+    const id = editando; if (!id) return;
+    const inp = $('zona').querySelector('input');
+    const nuevo = inp ? inp.value.trim() : '';
+    editando = null;
+    if (guardar && nuevo && nuevo !== N[id].nombre) {
+      if (/[\\/:*?"<>|]/.test(nuevo)) { aviso('⛔ Un nombre no puede contener \\ / : * ? " < > |'); pintar(); return; }
+      if (hijoLlamado(N[id].padre, nuevo) && hijoLlamado(N[id].padre, nuevo) !== id) { aviso('⛔ Ya hay algo con ese nombre en esta carpeta.'); pintar(); return; }
+      foto(); N[id].nombre = nuevo;
+      const ea = (N[id].nombre.match(/\.[^.]+$/) || [''])[0];
+      if (N[id].tipo === 'file' && !ea) aviso('⚠️ Has quitado la extensión: el ordenador ya no sabrá qué tipo de archivo es.');
+    }
+    pintar(); comprobar();
+  }
+
+  // ------------------------------------------------------------ eventos del explorador
+  $('lado').addEventListener('click', e => { const d = e.target.closest('[data-ir]'); if (d) ir(d.dataset.ir); });
+  $('bAtras').onclick = () => { if (atras.length) ir(atras.pop(), true); };
+  $('bArriba').onclick = () => { if (cur !== 'papelera' && N[cur].padre) ir(N[cur].padre); };
+  $('barra').addEventListener('click', e => { const b = e.target.closest('[data-op]'); if (b && !b.disabled) ops[b.dataset.op](); });
+  const zona = $('zona');
+  // El doble clic se detecta a mano: el primer clic repinta la zona y el navegador ya no ve dos clics sobre el mismo elemento
+  let clicPrevio = { id: null, t: 0 };
+  function abrir(id) {
+    if (cur === 'papelera') return;
+    if (N[id].tipo === 'dir') ir(id); else aviso('En el simulador los archivos no se abren: solo se organizan.');
+  }
+  zona.addEventListener('click', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (editando) terminarRenombrar(true);
+    const it = e.target.closest('.item');
+    if (!it) { selec.clear(); pintar(); return; }
+    const id = it.dataset.id;
+    const doble = !e.ctrlKey && !e.metaKey && !e.shiftKey && clicPrevio.id === id && e.timeStamp - clicPrevio.t < 500;
+    clicPrevio = doble ? { id: null, t: 0 } : { id, t: e.timeStamp };
+    if (doble) { abrir(id); return; }
+    if (e.ctrlKey || e.metaKey) { selec.has(id) ? selec.delete(id) : selec.add(id); ultimo = id; }
+    else if (e.shiftKey && ultimo) {
+      const lista = [...zona.querySelectorAll('.item')].map(x => x.dataset.id);
+      const [a, b] = [lista.indexOf(ultimo), lista.indexOf(id)].sort((x, y) => x - y);
+      selec = new Set(lista.slice(a, b + 1));
+    } else { selec = new Set([id]); ultimo = id; }
+    pintar(); zona.focus();
+  });
+  // En Mac, Ctrl+clic es el botón derecho y no llega como clic: se trata igual que Ctrl+clic en Windows
+  zona.addEventListener('contextmenu', e => {
+    const it = e.target.closest('.item');
+    if (!it || !e.ctrlKey || editando) return;
+    e.preventDefault();
+    const id = it.dataset.id;
+    selec.has(id) ? selec.delete(id) : selec.add(id); ultimo = id;
+    pintar(); zona.focus();
+  });
+
+  // Arrastrar y soltar: sobre una carpeta, el panel lateral o la papelera
+  let arrastrados = null;
+  const unidad = id => id === 'papelera' ? 'papelera' : dentroDe(id, 'usb') ? 'usb' : 'disk';
+  function destinoDe(e) {
+    const el = e.target.closest('.item[data-id], #lado [data-ir]');
+    if (!el || !arrastrados) return null;
+    const id = el.dataset.id || el.dataset.ir;
+    if (id === 'papelera') return cur === 'papelera' ? null : { el, id };
+    if (!N[id] || N[id].tipo !== 'dir' || arrastrados.includes(id)) return null;
+    return { el, id };
+  }
+  // En Windows, arrastrar a otra unidad (por ejemplo, al USB) copia en vez de mover; con Ctrl (o Alt en Mac) siempre copia
+  const copiaAlSoltar = (e, destino) => e.ctrlKey || e.altKey || (so === 'win' && unidad(destino) !== unidad(cur));
+  const limpiarDestino = () => document.querySelectorAll('.destino').forEach(x => x.classList.remove('destino'));
+  zona.addEventListener('dragstart', e => {
+    const it = e.target.closest('.item[draggable]');
+    if (!it) { e.preventDefault(); return; }
+    if (editando) terminarRenombrar(true);
+    const id = it.dataset.id;
+    if (!selec.has(id)) {
+      selec = new Set([id]); ultimo = id;
+      zona.querySelectorAll('.item').forEach(x => x.classList.toggle('sel', x.dataset.id === id));
+    }
+    arrastrados = [...selec];
+    e.dataTransfer.effectAllowed = 'copyMove';
+    e.dataTransfer.setData('text/plain', arrastrados.map(x => N[x].nombre).join('\n'));
+  });
+  document.addEventListener('dragover', e => {
+    const d = destinoDe(e);
+    limpiarDestino();
+    if (!d) return;
+    e.preventDefault();
+    d.el.classList.add('destino');
+    e.dataTransfer.dropEffect = d.id !== 'papelera' && copiaAlSoltar(e, d.id) ? 'copy' : 'move';
+  });
+  document.addEventListener('drop', e => {
+    const d = destinoDe(e);
+    limpiarDestino();
+    if (!d) return;
+    e.preventDefault();
+    const ids = arrastrados; arrastrados = null;
+    if (d.id === 'papelera') { selec = new Set(ids); ops.eliminar(); return; }
+    const copia = copiaAlSoltar(e, d.id);
+    const nuevos = trasladar(ids, copia ? 'copiar' : 'cortar', d.id);
+    if (!nuevos) return;
+    selec.clear();
+    const otra = so === 'win' && unidad(d.id) !== unidad(cur) && !e.ctrlKey && !e.altKey;
+    aviso(copia ? `📄 Copiado: ${nuevos.length} elemento(s) en ${verNombre(N[d.id])}.` + (otra ? ' En Windows, arrastrar a otra unidad copia, no mueve.' : '')
+                : `📦 Movido: ${nuevos.length} elemento(s) a ${verNombre(N[d.id])}.`);
+    pintar(); comprobar();
+  });
+  document.addEventListener('dragend', () => { arrastrados = null; limpiarDestino(); });
+
+  zona.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') {
+      if (e.key === 'Enter') { e.preventDefault(); terminarRenombrar(true); zona.focus(); }
+      if (e.key === 'Escape') { terminarRenombrar(false); zona.focus(); }
+      return;
+    }
+    if (modo === 'rutas') { if (e.key === 'Enter' && selec.size === 1 && N[[...selec][0]] && N[[...selec][0]].tipo === 'dir') ir([...selec][0]); return; }
+    const c = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+    if (c && k === 'c' && selec.size && cur !== 'papelera') { e.preventDefault(); ops.copiar(); }
+    else if (c && k === 'x' && selec.size && cur !== 'papelera') { e.preventDefault(); ops.cortar(); }
+    else if (c && k === 'v' && cur !== 'papelera') { e.preventDefault(); ops.pegar(); }
+    else if (c && k === 'z') { e.preventDefault(); ops.deshacer(); }
+    else if (c && k === 'a') { e.preventDefault(); selec = new Set(cur === 'papelera' ? papelera.map(p => p.id) : N[cur].hijos); pintar(); }
+    else if (e.key === 'F2' && cur !== 'papelera') { e.preventDefault(); ops.renombrar(); }
+    else if ((e.key === 'Delete' || (e.key === 'Backspace' && e.metaKey)) && cur !== 'papelera') { e.preventDefault(); ops.eliminar(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); $('bArriba').click(); }
+    else if (e.key === 'Enter' && selec.size === 1 && cur !== 'papelera' && N[[...selec][0]].tipo === 'dir') ir([...selec][0]);
+  });
+
+  // ------------------------------------------------------------ modo «¿Dónde está?»
+  const W = (...p) => p.join('\\'), L = (...p) => '/' + p.join('/');
+  const PREGUNTAS = [
+    { so: 'win', tipo: 'ruta', archivo: 'comentario-Lazarillo.odt',
+      ok: W('C:', 'Users', 'marta', 'Documents', '4ESO', 'Lengua', 'comentario-Lazarillo.odt'),
+      mal: ['C:/Users/marta/Documents/4ESO/Lengua/comentario-Lazarillo.odt', W('C:', 'Users', 'marta', 'Documents', 'Lengua', 'comentario-Lazarillo.odt'),
+        W('C:', 'Users', 'marta', 'Downloads', '4ESO', 'Lengua', 'comentario-Lazarillo.odt')],
+      pista: 'Busca el archivo en Documentos › 4ESO › Lengua. En Windows se separa con \\ y no puede faltar ninguna carpeta.' },
+    { so: 'win', tipo: 'buscar', ruta: W('C:', 'Users', 'marta', 'Documents', '4ESO', 'Historia', 'Tema2', 'revolucion-francesa.odt'),
+      archivo: 'revolucion-francesa.odt', pista: 'Lee la ruta de izquierda a derecha y abre cada carpeta en ese orden: Documentos, 4ESO, Historia, Tema2.' },
+    { so: 'win', tipo: 'ruta', archivo: 'lista-tareas.txt',
+      ok: W('C:', 'Users', 'marta', 'Desktop', 'lista-tareas.txt'),
+      mal: [W('C:', 'Desktop', 'lista-tareas.txt'), W('C:', 'Users', 'Desktop', 'marta', 'lista-tareas.txt'), W('C:', 'Users', 'marta', 'Documents', 'lista-tareas.txt')],
+      pista: 'Está en el Escritorio de Marta, que en la ruta de Windows se llama Desktop y está dentro de su carpeta de usuario.' },
+    { so: 'win', tipo: 'ruta', archivo: 'trabajo-tecnologia.odt',
+      ok: 'E:\\trabajo-tecnologia.odt',
+      mal: ['C:\\trabajo-tecnologia.odt', W('C:', 'Users', 'marta', 'E', 'trabajo-tecnologia.odt'), W('E:', 'Users', 'marta', 'trabajo-tecnologia.odt')],
+      pista: 'Está en el USB, que es la unidad E:. La ruta empieza por la letra de la unidad.' },
+    { so: 'win', tipo: 'texto', enun: '¿En qué carpeta está el archivo <span class="ruta-txt">C:\\Users\\marta\\Documents\\Personal\\receta-paella.odt</span>?',
+      ok: 'En Personal', mal: ['En Documents', 'En marta', 'En receta-paella'],
+      pista: 'El archivo está dentro de la última carpeta de la ruta, justo antes de su nombre.' },
+    { so: 'lin', tipo: 'ruta', archivo: 'vocabulary-unit2.ods',
+      ok: L('home', 'marta', 'Documentos', '4ESO', 'Inglés', 'vocabulary-unit2.ods'),
+      mal: ['\\home\\marta\\Documentos\\4ESO\\Inglés\\vocabulary-unit2.ods', L('marta', 'Documentos', '4ESO', 'Inglés', 'vocabulary-unit2.ods'),
+        L('home', 'marta', 'Documentos', 'Inglés', '4ESO', 'vocabulary-unit2.ods')],
+      pista: 'En LliureX la ruta empieza por / (la raíz), sigue por home y tu usuario, y se separa con /.' },
+    { so: 'lin', tipo: 'buscar', ruta: L('home', 'marta', 'Documentos', '4ESO', 'Digitalización', 'UD01', 'apuntes-UD01.pdf'),
+      archivo: 'apuntes-UD01.pdf', pista: 'Entra en Documentos, después en 4ESO, Digitalización y UD01.' },
+    { so: 'lin', tipo: 'ruta', archivo: 'fallas-2026.jpg',
+      ok: L('home', 'marta', 'Imágenes', 'fallas-2026.jpg'),
+      mal: [L('home', 'Imágenes', 'fallas-2026.jpg'), L('home', 'marta', 'Imágenes', 'fallas-2026'), 'C:/home/marta/Imágenes/fallas-2026.jpg'],
+      pista: 'La ruta termina con el nombre completo del archivo, con su extensión. En LliureX no hay letras de unidad.' },
+    { so: 'lin', tipo: 'buscar', ruta: '/media/marta/USB/trabajo-tecnologia.odt',
+      archivo: 'trabajo-tecnologia.odt', pista: 'En LliureX, los USB aparecen dentro de /media. Búscalo en el panel lateral.' },
+    { so: 'lin', tipo: 'texto', enun: 'En LliureX, <span class="ruta-txt">/home/marta/Documentos/Notas.txt</span> y <span class="ruta-txt">/home/marta/Documentos/notas.txt</span>...',
+      ok: 'Son dos archivos distintos', mal: ['Son el mismo archivo', 'Solo son distintos en el Escritorio', 'Depende del programa con que se abran'],
+      pista: 'En Linux, las mayúsculas y las minúsculas cuentan: Notas y notas son nombres diferentes.' },
+    // Más preguntas para el sorteo: cada partida usa 5 de Windows y 5 de Linux
+    { so: 'win', tipo: 'buscar', ruta: W('C:', 'Users', 'marta', 'Documents', '4ESO', 'Lengua', 'poema-Machado.txt'),
+      archivo: 'poema-Machado.txt', pista: 'Abre Documentos, después 4ESO y después Lengua.' },
+    { so: 'win', tipo: 'ruta', archivo: 'mapa-europa.png',
+      ok: W('C:', 'Users', 'marta', 'Documents', '4ESO', 'Historia', 'mapa-europa.png'),
+      mal: [W('C:', 'Users', 'marta', 'Documents', '4ESO', 'Historia', 'Tema2', 'mapa-europa.png'), W('C:', 'Users', 'marta', 'Pictures', 'mapa-europa.png'),
+        W('C:', 'Users', 'marta', 'Documents', 'Historia', '4ESO', 'mapa-europa.png')],
+      pista: 'Aunque sea una imagen, está en Documentos › 4ESO › Historia, no en Imágenes ni dentro de Tema2.' },
+    { so: 'win', tipo: 'ruta', archivo: 'horario.pdf',
+      ok: W('C:', 'Users', 'marta', 'Documents', '4ESO', 'horario.pdf'),
+      mal: [W('C:', 'Users', 'marta', 'Documents', 'horario.pdf'), W('C:', 'Users', 'marta', 'Documents', '4ESO', 'Digitalización', 'horario.pdf'),
+        'C:/Users/marta/Documents/4ESO/horario.pdf'],
+      pista: 'Está suelto dentro de 4ESO, al lado de las carpetas de las asignaturas.' },
+    { so: 'win', tipo: 'buscar', ruta: W('C:', 'Users', 'marta', 'Documents', 'Personal', 'presupuesto-viaje.ods'),
+      archivo: 'presupuesto-viaje.ods', pista: 'Personal está en Documentos, al lado de 4ESO.' },
+    { so: 'win', tipo: 'texto', enun: 'En Windows, <span class="ruta-txt">C:\\Users\\marta\\Documents\\Notas.txt</span> y <span class="ruta-txt">C:\\Users\\marta\\Documents\\notas.txt</span>...',
+      ok: 'Son el mismo archivo', mal: ['Son dos archivos distintos', 'Uno es una copia del otro', 'Depende del programa con que se abran'],
+      pista: 'A Windows le dan igual las mayúsculas y las minúsculas. A Linux, no.' },
+    { so: 'lin', tipo: 'ruta', archivo: 'receta-paella.odt',
+      ok: L('home', 'marta', 'Documentos', 'Personal', 'receta-paella.odt'),
+      mal: [L('home', 'marta', 'Personal', 'receta-paella.odt'), L('home', 'Documentos', 'marta', 'Personal', 'receta-paella.odt'),
+        '/home/marta/Documentos/Personal/receta-paella'],
+      pista: 'Después de /home va el usuario (marta) y después Documentos. Y el nombre lleva siempre su extensión.' },
+    { so: 'lin', tipo: 'buscar', ruta: L('home', 'marta', 'Documentos', '4ESO', 'Lengua', 'comentario-Lazarillo.odt'),
+      archivo: 'comentario-Lazarillo.odt', pista: 'Entra en Documentos, después en 4ESO y en Lengua.' },
+    { so: 'lin', tipo: 'ruta', archivo: 'Documento1.odt',
+      ok: L('home', 'marta', 'Descargas', 'Documento1.odt'),
+      mal: [L('home', 'marta', 'Documentos', 'Documento1.odt'), '\\home\\marta\\Descargas\\Documento1.odt', L('Descargas', 'marta', 'Documento1.odt')],
+      pista: 'Está en Descargas, la sala de espera. En Linux se separa con / y se empieza por la raíz.' },
+    { so: 'lin', tipo: 'texto', enun: '¿En qué carpeta está el archivo <span class="ruta-txt">/home/marta/Documentos/4ESO/Inglés/vocabulary-unit2.ods</span>?',
+      ok: 'En Inglés', mal: ['En 4ESO', 'En Documentos', 'En home'],
+      pista: 'El archivo está dentro de la última carpeta de la ruta, justo antes de su nombre.' },
+    { so: 'lin', tipo: 'ruta', archivo: 'lista-tareas.txt',
+      ok: L('home', 'marta', 'Escritorio', 'lista-tareas.txt'),
+      mal: [L('Escritorio', 'lista-tareas.txt'), L('home', 'Escritorio', 'marta', 'lista-tareas.txt'), 'C:/home/marta/Escritorio/lista-tareas.txt'],
+      pista: 'El Escritorio es una carpeta más dentro de tu carpeta de usuario: /home/marta/Escritorio.' },
+  ];
+  const mezclar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const POR_SO = 5;
+  // Cada partida: 5 preguntas de Windows y 5 de Linux, sorteadas y mezcladas
+  const sortear = () => mezclar(['win', 'lin'].flatMap(s => mezclar(PREGUNTAS.filter(q => q.so === s)).slice(0, POR_SO)));
+  let partida = sortear(), rI = 0, rPts = 0, rHecha = false;
+  function cambiarSO(nuevo) { so = nuevo; $('soSel').querySelectorAll('button').forEach(b => b.classList.toggle('activa', b.dataset.so === so)); $('vTitulo').textContent = so === 'win' ? '📁 Explorador de archivos' : '📁 Dolphin'; pintar(); }
+  function pregunta() {
+    rHecha = false;
+    const q = partida[rI];
+    cambiarSO(q.so); atras = []; ir('docs', true);
+    $('rNum').textContent = `Pregunta ${rI + 1} de ${partida.length} · ${q.so === 'win' ? '🪟 Windows' : '🐧 Linux'}`;
+    $('rPts').textContent = rPts + ' puntos';
+    $('rResp').innerHTML = ''; $('rSig').classList.add('oculto');
+    if (q.tipo === 'buscar') {
+      $('rEnun').innerHTML = `Navega hasta este archivo, haz clic en él y pulsa «Comprobar»:<br><span class="ruta-txt">${esc(q.ruta)}</span>`;
+      $('rCuerpo').innerHTML = '<button class="accion" id="rComp">✔ Comprobar</button>';
+      $('rComp').onclick = () => {
+        if (rHecha) return;
+        const s = [...selec];
+        const bien = s.length === 1 && N[s[0]].nombre === q.archivo && ruta(s[0]) === q.ruta;
+        if (!s.length) { aviso('Primero haz clic en el archivo para seleccionarlo.'); return; }
+        responder(bien, q);
+      };
+    } else {
+      $('rEnun').innerHTML = q.tipo === 'ruta' ? `¿Cuál es la ruta de <b>${esc(q.archivo)}</b>? Búscalo en el explorador si lo necesitas.` : q.enun;
+      const ops2 = mezclar([q.ok].concat(q.mal));
+      $('rCuerpo').innerHTML = `<div class="opciones${q.tipo === 'texto' ? ' texto' : ''}">` + ops2.map(o => `<button>${esc(o)}</button>`).join('') + '</div>';
+      $('rCuerpo').querySelectorAll('button').forEach(b => b.onclick = () => {
+        if (rHecha) return;
+        const bien = b.textContent === q.ok;
+        $('rCuerpo').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === q.ok) x.classList.add('bien'); });
+        if (!bien) b.classList.add('malo');
+        responder(bien, q);
+      });
+    }
+  }
+  function responder(bien, q) {
+    rHecha = true;
+    if (bien) rPts += 10;
+    $('rPts').textContent = rPts + ' puntos';
+    $('rResp').innerHTML = `<div class="resp ${bien ? 'ok' : 'mal'}">${bien ? '✅ ¡Correcto! +10' : '❌ No es correcto.'} ${esc(q.pista)}</div>`;
+    const b = $('rSig'); b.classList.remove('oculto');
+    b.textContent = rI < partida.length - 1 ? 'Siguiente →' : 'Ver resultado';
+  }
+  $('rSig').onclick = () => {
+    if (rI < partida.length - 1) { rI++; pregunta(); return; }
+    $('rNum').textContent = 'Resultado'; $('rSig').classList.add('oculto');
+    $('rEnun').innerHTML = `Has conseguido <span class="pts">${rPts} de 100 puntos</span>. ` +
+      (rPts === 100 ? '🏅 ¡Logro «GPS de archivos» desbloqueado!' : rPts >= 70 ? '¡Muy bien! Repite para llegar a 100: las preguntas cambian en cada partida.' : 'Repasa el apartado de la ruta y vuelve a intentarlo: las preguntas cambian en cada partida.');
+    $('rResp').innerHTML = '<button class="accion" id="rOtra">↻ Nueva partida</button>';
+    $('rOtra').onclick = () => { partida = sortear(); rI = 0; rPts = 0; pregunta(); };
+    certificado($('rCuerpo'), '¿Dónde está? (rutas)', `${rPts} de 100 puntos`);
+  };
+
+  // ------------------------------------------------------------ modo «Misiones»
+  const enCarpeta = (padre, nombre, tipo) => { const h = N[padre] && hijoLlamado(padre, nombre); return h && (!tipo || N[h].tipo === tipo) ? h : null; };
+  const existeEnArbol = nombre => Object.values(N).some(n => n.nombre.toLowerCase() === nombre.toLowerCase() && (n.padre || n.id === 'disk' || n.id === 'usb'));
+  const MISIONES = [
+    { t: 'Dentro de <b>Documentos › 4ESO</b>, crea una carpeta llamada <b>Valenciano</b>.', ok: () => !!enCarpeta('eso', 'Valenciano', 'dir') },
+    { t: 'Mueve <b>resumen-revolucion.odt</b> de <b>Descargas</b> a <b>4ESO › Historia</b>.', ok: () => !!enCarpeta('his', 'resumen-revolucion.odt') && !enCarpeta('down', 'resumen-revolucion.odt') },
+    { t: 'Copia <b>horario.pdf</b> (está en 4ESO) al <b>USB</b>. El original debe quedarse donde estaba.', ok: () => !!enCarpeta('usb', 'horario.pdf') && !!enCarpeta('eso', 'horario.pdf') },
+    { t: 'Cambia el nombre de <b>Documento1.odt</b> (en Descargas) por <b>Lengua_Lazarillo.odt</b>.', ok: () => existeEnArbol('Lengua_Lazarillo.odt') && !existeEnArbol('Documento1.odt') },
+    { t: 'Mueve las <b>tres fotos IMG_...jpg</b> de Descargas a <b>Imágenes</b>. Truco: selecciónalas a la vez con <kbd>Ctrl</kbd>+clic.', ok: () => ['IMG_20261003_101522.jpg', 'IMG_20261003_101640.jpg', 'IMG_20261003_101702.jpg'].every(f => enCarpeta('pics', f) && !enCarpeta('down', f)) },
+    { t: 'Borra el duplicado <b>copia de horario (1).pdf</b> de Descargas.', ok: () => !existeEnArbol('copia de horario (1).pdf') },
+    { t: 'Alguien borró <b>examen-ingles.odt</b>. Recupéralo de la <b>Papelera</b>.', ok: () => !!enCarpeta('ing', 'examen-ingles.odt') },
+    { t: 'Haz una copia de seguridad: copia la carpeta <b>4ESO</b> entera al <b>USB</b>.', ok: () => { const c = enCarpeta('usb', '4ESO', 'dir'); return !!c && N[c].hijos.length >= 4 && !!enCarpeta('docs', '4ESO', 'dir'); } },
+  ];
+  let hechas = new Set();
+  function pintarMisiones() {
+    $('mLista').innerHTML = MISIONES.map((m, i) => `<li class="${hechas.has(i) ? 'hecha' : ''}">${i + 1}. ${m.t}</li>`).join('');
+    $('mPts').textContent = `${hechas.size} de ${MISIONES.length}`;
+  }
+  function comprobar() {
+    if (modo !== 'misiones') return;
+    let nueva = false;
+    MISIONES.forEach((m, i) => { const ok = m.ok(); if (ok && !hechas.has(i)) { hechas.add(i); nueva = true; } });
+    pintarMisiones();
+    if (nueva) aviso(hechas.size === MISIONES.length ? '🏅 ¡Todas las misiones superadas! Logro «Mudanza exprés».' : '✅ ¡Misión cumplida!');
+    if (nueva && hechas.size === MISIONES.length) certificado($('mCert'), `Misiones con archivos (${so === 'win' ? 'Windows' : 'Linux'})`, `${MISIONES.length} de ${MISIONES.length} misiones`);
+  }
+  $('soSel').addEventListener('click', e => { const b = e.target.closest('[data-so]'); if (b && modo === 'misiones') cambiarSO(b.dataset.so); });
+
+  // ------------------------------------------------------------ certificado
+  // El código depende del nombre, la actividad, el resultado, la fecha y la hora. El profesorado lo
+  // comprueba con tareas/UD02/verificar-certificados.html (no se publica), que usa la misma función.
+  const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  function codigo(texto) {
+    let h = 0x811c9dc5;
+    for (const c of 'UD02·4ESO·IESSV|' + texto) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < 6; i++) { s += abc[h % 32]; h = (Math.floor(h / 32) ^ Math.imul(h, 7)) >>> 0; }
+    return s.slice(0, 3) + '-' + s.slice(3);
+  }
+  function certificado(caja, actividad, resultado) {
+    caja.innerHTML = `<div class="cert-form"><input id="certNom" maxlength="60" placeholder="Escribe tu nombre y apellidos" autocomplete="name">
+      <button class="accion" id="certBtn">🎓 Obtener certificado</button></div>`;
+    const crear = () => {
+      const nombre = $('certNom').value.trim().replace(/\s+/g, ' ');
+      if (nombre.split(' ').length < 2) { aviso('Escribe tu nombre y al menos un apellido.'); $('certNom').focus(); return; }
+      const d = new Date(), dos = n => String(n).padStart(2, '0');
+      const fecha = `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()}`, hora = `${dos(d.getHours())}:${dos(d.getMinutes())}`;
+      const cod = codigo([normalizar(nombre), normalizar(actividad), normalizar(resultado), fecha, hora].join('|'));
+      caja.innerHTML = `<div class="cert"><div class="cert-tit">Certificado · UD02 Digitalización</div>
+        <div class="cert-nom">${esc(nombre)}</div><div class="cert-act">ha completado <b>${esc(actividad)}</b></div>
+        <div class="cert-pts">${esc(resultado)}</div>
+        <div class="cert-pie"><span>📅 ${fecha} · ${hora}</span><span>Código: <span class="cert-cod">${cod}</span></span></div></div>
+        <div class="cert-nota">📸 Haz una captura de pantalla de este certificado y entrégala en Aules.</div>`;
+    };
+    $('certBtn').onclick = crear;
+    $('certNom').addEventListener('keydown', e => { if (e.key === 'Enter') crear(); });
+  }
+
+  // ------------------------------------------------------------ cambio de modo
+  function ponerModo(m) {
+    modo = m;
+    document.querySelectorAll('.pestanas button').forEach(b => b.classList.toggle('activa', b.dataset.modo === m));
+    $('pRutas').classList.toggle('oculto', m !== 'rutas');
+    $('pMis').classList.toggle('oculto', m !== 'misiones');
+    crearFS(m); clip = null; deshacer = []; atras = []; hechas = new Set(); selec.clear();
+    if (m === 'rutas') { partida = sortear(); rI = 0; rPts = 0; pregunta(); }
+    else { cambiarSO(so); ir('down', true); pintarMisiones(); $('mCert').innerHTML = ''; }
+    if (location.hash !== '#' + m) history.replaceState(null, '', '#' + m);
+  }
+  document.querySelectorAll('.pestanas button').forEach(b => b.onclick = () => ponerModo(b.dataset.modo));
+  ponerModo(location.hash === '#misiones' ? 'misiones' : 'rutas');
+})();
+</script>
+</body>
+</html>

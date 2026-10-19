@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Cinco pasos para instalar una app con seguridad</title>
+  <rect width="860" height="250" rx="16" fill="#FFFDF7"/>
+  <text x="430" y="34" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Instalar una app en 5 pasos</text>
+  <path d="M100 118 H760" stroke="#FFB300" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <g text-anchor="middle">
+    <circle cx="100" cy="118" r="44" fill="#FFF8E1" stroke="#FFB300" stroke-width="3"/>
+    <text x="100" y="131" font-size="36">🤔</text>
+    <circle cx="132" cy="84" r="13" fill="#E65100"/><text x="132" y="89" font-size="14" font-weight="700" fill="#FFF">1</text>
+    <text x="100" y="186" font-size="15" font-weight="700" fill="#263238">¿La necesito?</text>
+    <text x="100" y="206" font-size="12.5" fill="#455A64">Si no, no la instales</text>
+
+    <circle cx="265" cy="118" r="44" fill="#E3F2FD" stroke="#1E88E5" stroke-width="3"/>
+    <text x="265" y="131" font-size="36">🏪</text>
+    <circle cx="297" cy="84" r="13" fill="#E65100"/><text x="297" y="89" font-size="14" font-weight="700" fill="#FFF">2</text>
+    <text x="265" y="186" font-size="15" font-weight="700" fill="#263238">Tienda oficial</text>
+    <text x="265" y="206" font-size="12.5" fill="#455A64">Google Play o App Store</text>
+
+    <circle cx="430" cy="118" r="44" fill="#E8F5E9" stroke="#43A047" stroke-width="3"/>
+    <text x="430" y="131" font-size="36">🧑‍💻</text>
+    <circle cx="462" cy="84" r="13" fill="#E65100"/><text x="462" y="89" font-size="14" font-weight="700" fill="#FFF">3</text>
+    <text x="430" y="186" font-size="15" font-weight="700" fill="#263238">Desarrollador</text>
+    <text x="430" y="206" font-size="12.5" fill="#455A64">¿Es quien dice ser?</text>
+
+    <circle cx="595" cy="118" r="44" fill="#FFF8E1" stroke="#FFB300" stroke-width="3"/>
+    <text x="595" y="131" font-size="36">⭐</text>
+    <circle cx="627" cy="84" r="13" fill="#E65100"/><text x="627" y="89" font-size="14" font-weight="700" fill="#FFF">4</text>
+    <text x="595" y="186" font-size="15" font-weight="700" fill="#263238">Opiniones y datos</text>
+    <text x="595" y="206" font-size="12.5" fill="#455A64">Recientes · qué datos recoge</text>
+
+    <circle cx="760" cy="118" r="44" fill="#FCE4EC" stroke="#D81B60" stroke-width="3"/>
+    <text x="760" y="131" font-size="36">🔐</text>
+    <circle cx="792" cy="84" r="13" fill="#E65100"/><text x="792" y="89" font-size="14" font-weight="700" fill="#FFF">5</text>
+    <text x="760" y="186" font-size="15" font-weight="700" fill="#263238">Revisa los permisos</text>
+    <text x="760" y="206" font-size="12.5" fill="#455A64">Solo los que tengan sentido</text>
+  </g>
+</svg>

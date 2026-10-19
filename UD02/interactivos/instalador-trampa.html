@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El instalador trampa</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --texto: #263238; --suave: #546E7A; --borde: #CFD8DC;
+    --acento: #E65100; --acento-fondo: #FFF3E0; --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE;
+    --azul: #1E88E5; --azul-fondo: #E3F2FD; --ambar-fondo: #FFF8E1;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 720px; margin: 0 auto; padding: 14px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: var(--suave); margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+  .cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 15px; gap: 8px; flex-wrap: wrap; }
+  .pts { font-size: 22px; font-weight: 700; color: var(--acento); }
+  .barra { height: 8px; background: #ECEFF1; border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
+  .barra div { height: 100%; background: var(--acento); width: 0; transition: width .3s; }
+  .ventana { background: #fff; border: 1.5px solid #90A4AE; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .tit { background: #ECEFF1; padding: 6px 12px; font-size: 13.5px; color: #455A64; display: flex; justify-content: space-between; gap: 8px; }
+  .tit .url { font-family: "Roboto Mono", Consolas, monospace; background: #fff; border-radius: 6px; padding: 1px 8px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cont { padding: 16px; font-size: 15px; line-height: 1.45; min-height: 230px; }
+  .cont h2 { font-size: 18px; margin: 0 0 8px; }
+  .web { display: grid; gap: 10px; }
+  .anuncio { position: relative; border: none; border-radius: 10px; padding: 16px; font: inherit; font-size: 20px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(#43A047, #2E7D32); box-shadow: 0 4px 0 #1B5E20; }
+  .anuncio.azul { background: linear-gradient(#1E88E5, #1565C0); box-shadow: 0 4px 0 #0D47A1; font-size: 16px; }
+  .anuncio small { position: absolute; top: 3px; right: 8px; font-size: 10px; font-weight: 400; opacity: .8; }
+  .enlace { background: none; border: none; font: inherit; color: #1565C0; text-decoration: underline; cursor: pointer; text-align: left; padding: 0; font-size: 14px; }
+  .pie { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px; background: #FAFAFA; border-top: 1px solid #ECEFF1; flex-wrap: wrap; }
+  .boton { font: inherit; font-size: 14.5px; cursor: pointer; border-radius: 8px; padding: 7px 16px; border: 1.5px solid #90A4AE; background: #fff; color: var(--texto); }
+  .boton.prim { background: var(--azul); color: #fff; border-color: var(--azul); font-weight: 700; }
+  .boton.gigante { font-size: 17px; padding: 10px 26px; background: #43A047; border-color: #2E7D32; color: #fff; font-weight: 800; }
+  .boton.gris { color: #9E9E9E; border-color: #E0E0E0; font-size: 12.5px; }
+  label.op { display: flex; gap: 8px; align-items: flex-start; padding: 7px; border-radius: 8px; cursor: pointer; }
+  label.op:hover { background: #F5F5F5; }
+  label.op input { margin-top: 4px; transform: scale(1.2); }
+  .letra { font-size: 11.5px; color: #9E9E9E; }
+  .tienda { display: grid; gap: 8px; }
+  .app-t { display: flex; gap: 12px; align-items: center; border: 2px solid var(--borde); border-radius: 12px; padding: 10px; cursor: pointer; background: #fff; font: inherit; text-align: left; color: var(--texto); }
+  .app-t:hover { border-color: var(--azul); }
+  .app-t .ico { font-size: 34px; }
+  .app-t .info { flex: 1; font-size: 14px; }
+  .app-t .info b { font-size: 15.5px; }
+  .msg { background: #E8F5E9; border-radius: 12px 12px 12px 2px; padding: 10px 12px; max-width: 360px; margin-bottom: 10px; font-size: 14.5px; }
+  .adj { display: inline-flex; gap: 6px; align-items: center; background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; margin-top: 6px; font-family: "Roboto Mono", Consolas, monospace; font-size: 13px; }
+  .alarma { background: #B71C1C; color: #fff; border-radius: 10px; padding: 16px; text-align: center; }
+  .alarma h2 { color: #fff; }
+  .eleccion { display: grid; gap: 8px; margin-top: 12px; }
+  .eleccion button { font: inherit; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 10px; padding: 9px 12px; text-align: left; font-size: 15px; color: var(--texto); }
+  .eleccion button:hover { border-color: var(--acento); }
+  .resp { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
+  .resp.ok { background: var(--ok-fondo); border: 2px solid var(--ok); }
+  .resp.mal { background: var(--mal-fondo); border: 2px solid var(--mal); }
+  .progreso { height: 18px; background: #ECEFF1; border-radius: 9px; overflow: hidden; margin: 18px 0; }
+  .progreso div { height: 100%; width: 0; background: var(--azul); transition: width 1.4s; }
+  .accion { font: inherit; cursor: pointer; border: none; border-radius: 12px; padding: 10px 20px; font-weight: 700; font-size: 16px; background: var(--acento); color: #fff; margin-top: 12px; }
+  .final { text-align: center; font-size: 16px; line-height: 1.5; }
+  .final .grande { font-size: 46px; font-weight: 700; color: var(--acento); }
+  .extras { text-align: left; display: inline-block; margin: 8px 0; }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>🪤 El instalador trampa</h1>
+  <p class="sub">Instala lo que necesitas sin que se cuele nada más. Lee cada pantalla con calma: aquí nadie tiene prisa.</p>
+  <div class="cab"><span id="ronda"></span><span class="pts" id="pts">0 puntos</span></div>
+  <div class="barra"><div id="avance"></div></div>
+  <div id="escena"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  let puntos = 0, extras = [], paso = 0;
+  const TOTAL = 100;
+  function sumar(n) { puntos += n; $('pts').textContent = puntos + ' puntos'; }
+  function ventana(titulo, url, cuerpo, pie) {
+    return `<div class="ventana"><div class="tit">${url ? `<span class="url">🔒 ${url}</span>` : `<span>${titulo}</span>`}<span>–  ▢  ✕</span></div>
+      <div class="cont">${cuerpo}</div>${pie ? `<div class="pie">${pie}</div>` : ''}</div>`;
+  }
+  function explicar(bien, texto, siguiente) {
+    const d = document.createElement('div');
+    d.className = 'resp ' + (bien ? 'ok' : 'mal');
+    d.innerHTML = (bien ? '✅ ' : '❌ ') + texto + '<br><button class="accion">Seguir →</button>';
+    $('escena').querySelectorAll('button, input').forEach(b => b.disabled = true);
+    $('escena').appendChild(d);
+    d.querySelector('button').disabled = false;
+    d.querySelector('button').onclick = () => { paso++; mostrar(); };
+    d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  const ESCENAS = [
+    // ---- Ronda 1: descargar e instalar AudioEdit
+    () => {
+      ronda(1, 'Necesitas AudioEdit, un editor de audio gratuito, para grabar un pódcast de Lengua.');
+      $('escena').innerHTML = ventana('', 'www.descargas-gratis-mega.net/audioedit',
+        `<div class="web"><h2>AudioEdit 3.2 · Descarga gratis</h2>
+        <button class="anuncio" data-r="ad1"><small>Anuncio</small>⬇️ DESCARGAR AHORA</button>
+        <button class="anuncio azul" data-r="ad2"><small>Anuncio</small>▶ Start Download · Fast &amp; Free</button>
+        <button class="enlace" data-r="ok">Descargar AudioEdit 3.2 (64 bits) desde la web oficial · audioedit.org</button>
+        <span class="letra">Publicidad: los botones de colores llevan a productos de nuestros patrocinadores.</span></div>`);
+      $('escena').querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+        if (b.dataset.r === 'ok') { sumar(15); explicar(true, 'Bien visto. Los botones grandes eran <b>anuncios</b> (lo pone en letra pequeña). El enlace de verdad era el pequeño, y lleva a la web oficial.'); }
+        else { extras.push('🧲 «Driver Updater Pro», que descargaste desde un anuncio'); explicar(false, 'Era un <b>anuncio</b>: te has descargado otro programa. En las webs de descargas, el botón más llamativo casi nunca es el bueno. Fíjate en la letra pequeña y, mejor aún, ve a la web oficial.'); }
+      });
+    },
+    () => {
+      $('escena').innerHTML = ventana('Instalación de AudioEdit 3.2', '',
+        `<h2>Tipo de instalación</h2>
+        <label class="op"><input type="radio" name="tipo" value="rec" checked><span><b>Recomendada</b> (para la mayoría de usuarios)<br><span class="letra">Incluye componentes adicionales de nuestros socios.</span></span></label>
+        <label class="op"><input type="radio" name="tipo" value="per"><span><b>Personalizada</b> (avanzada)<br><span class="letra">Elige qué componentes instalar.</span></span></label>`,
+        `<button class="boton">Cancelar</button><button class="boton prim" id="sig">Siguiente &gt;</button>`);
+      $('sig').onclick = () => {
+        const v = document.querySelector('input[name="tipo"]:checked').value;
+        if (v === 'per') { sumar(15); explicar(true, 'Perfecto. La instalación <b>personalizada</b> te deja ver qué se va a instalar. La «recomendada» suele instalarlo todo sin preguntar.'); }
+        else { extras.push('🔍 Barra de herramientas «SuperBuscar»', '🏠 Página de inicio cambiada a SuperBuscar'); paso++; explicar(false, 'La «recomendada» decía en letra pequeña: <i>incluye componentes adicionales de nuestros socios</i>. Se han instalado sin preguntarte una barra de herramientas y un cambio en tu navegador. Elige siempre la <b>personalizada</b>.'); }
+      };
+    },
+    () => {
+      $('escena').innerHTML = ventana('Instalación de AudioEdit 3.2', '',
+        `<h2>Elige los componentes</h2>
+        <label class="op"><input type="checkbox" checked disabled><span><b>AudioEdit 3.2</b> (necesario)</span></label>
+        <label class="op"><input type="checkbox" id="c1" checked><span>Instalar la barra de herramientas SuperBuscar para buscar más rápido</span></label>
+        <label class="op"><input type="checkbox" id="c2" checked><span>Usar SuperBuscar como página de inicio y buscador predeterminado</span></label>
+        <label class="op"><input type="checkbox" id="c3"><span>Crear un acceso directo en el escritorio</span></label>`,
+        `<button class="boton">Cancelar</button><button class="boton prim" id="sig">Siguiente &gt;</button>`);
+      $('sig').onclick = () => {
+        const c1 = $('c1').checked, c2 = $('c2').checked;
+        if (!c1) sumar(10); else extras.push('🔍 Barra de herramientas «SuperBuscar»');
+        if (!c2) sumar(10); else extras.push('🏠 Página de inicio cambiada a SuperBuscar');
+        if (!c1 && !c2) explicar(true, 'Has desmarcado los dos extras. El acceso directo es cosa tuya: es inofensivo.');
+        else explicar(false, 'Se te ha colado algo: las casillas venían <b>ya marcadas</b>. Un programa para editar audio no necesita cambiar tu navegador. Desmarca todo lo que no hayas buscado.');
+      };
+    },
+    () => {
+      $('escena').innerHTML = ventana('Instalación de AudioEdit 3.2', '',
+        `<h2>🎁 ¡Oferta especial solo para ti!</h2>
+        <p>Tu ordenador podría ir <b>hasta un 300 % más rápido</b>. Instala también <b>PC Cleaner Max</b> y elimina todos los problemas de tu PC.</p>
+        <p class="letra">Al pulsar «Aceptar» aceptas instalar PC Cleaner Max y sus condiciones de uso.</p>`,
+        `<button class="boton gris" id="no">Rechazar</button><button class="boton gigante" id="si">Aceptar</button>`);
+      $('si').onclick = () => { extras.push('🧹 «PC Cleaner Max», un falso optimizador'); explicar(false, '«Aceptar» parecía el botón para seguir, pero lo que aceptabas era <b>instalar otro programa</b>. Los falsos optimizadores llenan la pantalla de avisos para que pagues. El botón bueno era el pequeño y gris: <b>Rechazar</b>.'); };
+      $('no').onclick = () => { sumar(15); explicar(true, 'Muy bien. El botón para no instalar el extra estaba <b>escondido</b>: pequeño y gris. «Aceptar» instalaba otro programa.'); };
+    },
+    () => {
+      $('escena').innerHTML = ventana('Instalación de AudioEdit 3.2', '',
+        `<h2>Instalando AudioEdit...</h2><div class="progreso"><div id="pr"></div></div><p id="fin" class="oculto">✅ Instalación terminada.</p>`,
+        `<button class="boton prim oculto" id="sig">Finalizar</button>`);
+      requestAnimationFrame(() => { $('pr').style.width = '100%'; });
+      setTimeout(() => { $('fin').classList.remove('oculto'); $('sig').classList.remove('oculto'); }, 1500);
+      $('sig').onclick = () => { paso++; mostrar(); };
+    },
+    // ---- Ronda 2: tienda oficial
+    () => {
+      ronda(2, 'Ahora necesitas un editor de vídeo. Esta vez lo buscas en la tienda oficial.');
+      $('escena').innerHTML = ventana('', 'Microsoft Store · «videocut»',
+        `<div class="tienda">
+        <button class="app-t" data-r="mal"><span class="ico">🎬</span><span class="info"><b>VideoCut PRO Free 2026 ✂️🔥</b><br>FreeAppzWorld · ⭐ 3,1 · 10 mil descargas</span></button>
+        <button class="app-t" data-r="ok"><span class="ico">🎞️</span><span class="info"><b>VideoCut</b><br>VideoCut Labs · ⭐ 4,6 · 5 millones de descargas</span></button>
+        <button class="app-t" data-r="mal"><span class="ico">🎥</span><span class="info"><b>Video Cut - Editor de Vídeo Gratis</b><br>Top Apps Studio · ⭐ 3,8 · 50 mil descargas</span></button>
+        </div><p class="letra">Toca la app que vas a instalar.</p>`);
+      $('escena').querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+        if (b.dataset.r === 'ok') { sumar(15); explicar(true, 'Correcto: es la del <b>desarrollador oficial</b>, con muchas más descargas y mejor valoración. En las tiendas también hay copias que imitan el nombre de las famosas.'); }
+        else { extras.push('🎭 Una app que imita a VideoCut, llena de anuncios'); explicar(false, 'Era una <b>imitación</b>. Fíjate en quién la publica (el desarrollador), en las descargas y en la valoración. Los nombres con «PRO Free» y muchos emojis son sospechosos.'); }
+      });
+    },
+    // ---- Ronda 3: situaciones
+    () => {
+      ronda(3, 'Situaciones del día a día.');
+      $('escena').innerHTML = ventana('💬 Mensajería', '',
+        `<div class="msg"><b>Álex:</b> tíooo mira, el Minecraft completo GRATIS 😎 instálalo y jugamos esta tarde<br>
+        <span class="adj">📦 Minecraft_full_gratis.exe · 2,1 MB</span></div>
+        <div class="eleccion"><button data-r="abrir">Lo abro: me lo envía un amigo</button><button data-r="reenviar">Lo reenvío al grupo de clase</button><button data-r="ok">Lo borro y le digo a Álex que no lo abra</button></div>`);
+      $('escena').querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+        if (b.dataset.r === 'ok') { sumar(10); explicar(true, 'Bien. Un juego de pago «gratis» en un <b>.exe</b> que llega por mensajería es el truco clásico para colar malware. Además, 2 MB es muy poco para un juego completo. Avisar a tu amigo también es importante: quizá su cuenta se la han robado.'); }
+        else { extras.push('🦠 Malware que llegó en un .exe por mensajería'); explicar(false, 'Mala idea. Aunque lo envíe un amigo (o su cuenta robada), un juego de pago «gratis» en un <b>.exe</b> es casi siempre malware. Y reenviarlo lo extiende a toda la clase.'); }
+      });
+    },
+    () => {
+      $('escena').innerHTML = ventana('', 'www.apuntes-faciles-gratis.xyz',
+        `<div class="alarma"><h2>⚠️ ¡ALERTA DE SEGURIDAD!</h2>Se han detectado <b>5 VIRUS</b> en tu ordenador.<br>Tus archivos se borrarán en <b>00:59</b>.</div>
+        <div class="eleccion"><button data-r="bajar">Descargo el limpiador que recomienda</button><button data-r="llamar">Llamo al teléfono de soporte que aparece</button><button data-r="ok">Cierro la pestaña</button></div>`);
+      $('escena').querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+        if (b.dataset.r === 'ok') { sumar(10); explicar(true, 'Exacto. Una <b>página web</b> no puede analizar tu ordenador. Es un aviso falso para asustarte con prisas. Los avisos de verdad vienen de <i>Seguridad de Windows</i>.'); }
+        else { extras.push('😱 Un falso antivirus que pide dinero'); explicar(false, 'Era un aviso <b>falso</b>. Las webs no pueden ver si tu ordenador tiene virus; solo quieren asustarte para que instales algo o pagues. Cierra la pestaña.'); }
+      });
+    },
+  ];
+  function ronda(n, texto) { $('ronda').innerHTML = `<b>Ronda ${n} de 3</b> · ${texto}`; }
+  function mostrar() {
+    $('avance').style.width = (paso / ESCENAS.length * 100) + '%';
+    if (paso < ESCENAS.length) { ESCENAS[paso](); return; }
+    $('ronda').innerHTML = '<b>Resultado</b>';
+    const limpio = !extras.length;
+    $('escena').innerHTML = `<div class="final"><div class="grande">${puntos} / ${TOTAL}</div>` +
+      (limpio ? '<p>🏅 <b>¡Ni un solo extra!</b> Logro «Ojo de halcón» desbloqueado.</p>'
+        : `<p>Esto se ha colado en tu ordenador:</p><div class="extras">${extras.map(e => '• ' + e).join('<br>')}</div><p>Vuelve a intentarlo leyendo cada pantalla con calma.</p>`) +
+      '<button class="accion" id="otra">↻ Volver a empezar</button></div>';
+    $('otra').onclick = () => { puntos = 0; extras = []; paso = 0; $('pts').textContent = '0 puntos'; mostrar(); };
+  }
+  mostrar();
+})();
+</script>
+</body>
+</html>

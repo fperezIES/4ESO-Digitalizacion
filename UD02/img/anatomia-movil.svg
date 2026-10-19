@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Capas de un teléfono móvil por dentro</title>
+  <rect width="860" height="520" rx="16" fill="#FFFDF7"/>
+  <text x="430" y="40" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Un móvil por dentro: capa a capa</text>
+
+  <!-- Capa 1: pantalla -->
+  <g transform="translate(40 80) skewY(-12)">
+    <rect width="150" height="300" rx="20" fill="#263238"/>
+    <rect x="8" y="10" width="134" height="280" rx="14" fill="#4FC3F7"/>
+    <circle cx="75" cy="24" r="5" fill="#263238"/>
+  </g>
+  <!-- Capa 2: placa -->
+  <g transform="translate(240 80) skewY(-12)">
+    <rect width="150" height="300" rx="20" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+    <rect x="20" y="20" width="110" height="110" rx="8" fill="#A5D6A7" stroke="#2E7D32"/>
+    <rect x="45" y="45" width="60" height="60" rx="4" fill="#FFE082" stroke="#FF8F00" stroke-width="2"/>
+    <text x="75" y="80" font-size="14" font-weight="700" fill="#E65100" text-anchor="middle">SoC</text>
+    <rect x="25" y="145" width="45" height="28" rx="3" fill="#64B5F6" stroke="#1565C0"/>
+    <rect x="80" y="145" width="45" height="28" rx="3" fill="#FFAB91" stroke="#D84315"/>
+    <rect x="25" y="185" width="100" height="22" rx="3" fill="#CE93D8" stroke="#6A1B9A"/>
+  </g>
+  <!-- Capa 3: batería y cámaras -->
+  <g transform="translate(440 80) skewY(-12)">
+    <rect width="150" height="300" rx="20" fill="#ECEFF1" stroke="#78909C" stroke-width="2"/>
+    <rect x="20" y="90" width="110" height="180" rx="10" fill="#FFF59D" stroke="#F9A825" stroke-width="2"/>
+    <text x="75" y="185" font-size="26" text-anchor="middle">🔋</text>
+    <circle cx="40" cy="40" r="16" fill="#37474F"/>
+    <circle cx="40" cy="40" r="7" fill="#90CAF9"/>
+    <circle cx="80" cy="40" r="16" fill="#37474F"/>
+    <circle cx="80" cy="40" r="7" fill="#90CAF9"/>
+  </g>
+  <!-- Capa 4: carcasa -->
+  <g transform="translate(640 80) skewY(-12)">
+    <rect width="150" height="300" rx="20" fill="#B0BEC5" stroke="#455A64" stroke-width="2"/>
+    <rect x="15" y="15" width="70" height="55" rx="14" fill="#90A4AE"/>
+  </g>
+
+  <!-- Rótulos -->
+  <g font-size="15" fill="#263238" text-anchor="middle">
+    <text x="115" y="420" font-weight="700">1. Pantalla táctil</text>
+    <text x="115" y="442" font-size="13" fill="#546E7A">Muestra la imagen y</text>
+    <text x="115" y="459" font-size="13" fill="#546E7A">detecta los dedos</text>
+
+    <text x="315" y="420" font-weight="700">2. Placa base</text>
+    <text x="315" y="442" font-size="13" fill="#546E7A">SoC, RAM, almacenamiento</text>
+    <text x="315" y="459" font-size="13" fill="#546E7A">y antenas (5G, Wi-Fi...)</text>
+
+    <text x="515" y="420" font-weight="700">3. Batería y cámaras</text>
+    <text x="515" y="442" font-size="13" fill="#546E7A">La batería ocupa casi</text>
+    <text x="515" y="459" font-size="13" fill="#546E7A">la mitad del interior</text>
+
+    <text x="715" y="420" font-weight="700">4. Carcasa</text>
+    <text x="715" y="442" font-size="13" fill="#546E7A">Protege y sella frente</text>
+    <text x="715" y="459" font-size="13" fill="#546E7A">al agua y el polvo</text>
+  </g>
+  <g font-size="12" fill="#455A64">
+    <rect x="250" y="485" width="12" height="12" fill="#64B5F6"/><text x="268" y="495">RAM</text>
+    <rect x="315" y="485" width="12" height="12" fill="#FFAB91"/><text x="333" y="495">Almacenamiento</text>
+    <rect x="440" y="485" width="12" height="12" fill="#CE93D8"/><text x="458" y="495">Módem y antenas</text>
+  </g>
+</svg>

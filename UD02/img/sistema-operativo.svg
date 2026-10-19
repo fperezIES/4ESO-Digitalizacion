@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>El sistema operativo decide qué puede hacer cada app</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#455A64"/></marker></defs>
+  <rect width="860" height="440" rx="16" fill="#FFFDF7"/>
+  <text x="430" y="34" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">El sistema operativo: la conserjería del móvil</text>
+  <text x="60" y="96" font-size="15" font-weight="700" fill="#455A64">📱 APPS</text>
+  <text x="60" y="118" font-size="12.5" fill="#455A64">Piden permiso</text>
+  <rect x="40" y="214" width="780" height="76" rx="16" fill="#FFF3E0" stroke="#E65100" stroke-width="3"/>
+  <text x="58" y="262" font-size="34">🔑</text>
+  <text x="100" y="246" font-size="16" font-weight="700" fill="#BF360C">Sistema</text>
+  <text x="100" y="266" font-size="16" font-weight="700" fill="#BF360C">operativo</text>
+  <text x="60" y="346" font-size="15" font-weight="700" fill="#455A64">🔧 HARDWARE</text>
+  <g text-anchor="middle">
+    <rect x="258" y="56" width="64" height="64" rx="16" fill="#43A047"/>
+    <text x="290" y="100" font-size="30">💬</text>
+    <text x="290" y="138" font-size="13" fill="#455A64">Mensajería</text>
+    <rect x="220" y="150" width="140" height="30" rx="15" fill="#FFFFFF" stroke="#90A4AE"/>
+    <text x="290" y="170" font-size="12" fill="#263238">¿Puedo usar el micro?</text>
+    <line x1="290" y1="182" x2="290" y2="210" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="220" y="236" width="140" height="34" rx="10" fill="#E8F5E9" stroke="#2E7D32"/>
+    <text x="290" y="258" font-size="12.5" font-weight="700" fill="#1B5E20">✅ Sí: para los audios</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="408" y="56" width="64" height="64" rx="16" fill="#1E88E5"/>
+    <text x="440" y="100" font-size="30">🗺️</text>
+    <text x="440" y="138" font-size="13" fill="#455A64">Mapas</text>
+    <rect x="370" y="150" width="140" height="30" rx="15" fill="#FFFFFF" stroke="#90A4AE"/>
+    <text x="440" y="170" font-size="12" fill="#263238">¿Puedo saber dónde está?</text>
+    <line x1="440" y1="182" x2="440" y2="210" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="370" y="236" width="140" height="34" rx="10" fill="#E8F5E9" stroke="#2E7D32"/>
+    <text x="440" y="258" font-size="12.5" font-weight="700" fill="#1B5E20">✅ Sí, mientras la usas</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="558" y="56" width="64" height="64" rx="16" fill="#8E24AA"/>
+    <text x="590" y="100" font-size="30">🧩</text>
+    <text x="590" y="138" font-size="13" fill="#455A64">Puzles</text>
+    <rect x="520" y="150" width="140" height="30" rx="15" fill="#FFFFFF" stroke="#90A4AE"/>
+    <text x="590" y="170" font-size="12" fill="#263238">¿Puedo ver los contactos?</text>
+    <line x1="590" y1="182" x2="590" y2="210" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="520" y="236" width="140" height="34" rx="10" fill="#FFEBEE" stroke="#C62828"/>
+    <text x="590" y="258" font-size="12.5" font-weight="700" fill="#B71C1C">❌ No, no lo necesitas</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="708" y="56" width="64" height="64" rx="16" fill="#FFB300"/>
+    <text x="740" y="100" font-size="30">🔦</text>
+    <text x="740" y="138" font-size="13" fill="#455A64">Linterna</text>
+    <rect x="670" y="150" width="140" height="30" rx="15" fill="#FFFFFF" stroke="#90A4AE"/>
+    <text x="740" y="170" font-size="12" fill="#263238">¿Puedo saber dónde está?</text>
+    <line x1="740" y1="182" x2="740" y2="210" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="670" y="236" width="140" height="34" rx="10" fill="#FFEBEE" stroke="#C62828"/>
+    <text x="740" y="258" font-size="12.5" font-weight="700" fill="#B71C1C">❌ No, no lo necesitas</text>
+  </g>
+  <line x1="430" y1="292" x2="430" y2="326" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+  <text x="440" y="314" font-size="12.5" fill="#455A64">Solo si el sistema dice que sí</text>
+  <g text-anchor="middle" font-size="13" fill="#455A64">
+    <rect x="200" y="356" width="620" height="66" rx="14" fill="#ECEFF1" stroke="#90A4AE"/>
+    <text x="255" y="392" font-size="24">🧠</text><text x="255" y="412">SoC</text>
+    <text x="357" y="392" font-size="24">💾</text><text x="357" y="412">Memoria</text>
+    <text x="459" y="392" font-size="24">🎤</text><text x="459" y="412">Micrófono</text>
+    <text x="561" y="392" font-size="24">📷</text><text x="561" y="412">Cámara</text>
+    <text x="663" y="392" font-size="24">📍</text><text x="663" y="412">GPS</text>
+    <text x="765" y="392" font-size="24">🔋</text><text x="765" y="412">Batería</text>
+  </g>
+</svg>

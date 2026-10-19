@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="490" viewBox="0 0 860 490" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Capas de un ordenador: usuario, programas, sistema operativo y hardware</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#455A64"/></marker></defs>
+  <rect width="860" height="490" rx="16" fill="#FFFDF7"/>
+  <text x="430.0" y="34" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">El sistema operativo: el intermediario entre tú y el ordenador</text>
+  <rect x="30" y="60" width="800" height="62" rx="14" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="2.5"/>
+  <text x="50" y="96.0" font-size="13" font-weight="700" fill="#455A64">TÚ</text>
+  <rect x="30" y="150" width="800" height="88" rx="14" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2.5"/>
+  <text x="50" y="199.0" font-size="13" font-weight="700" fill="#455A64">PROGRAMAS</text>
+  <rect x="30" y="266" width="800" height="96" rx="14" fill="#FFF3E0" stroke="#E65100" stroke-width="2.5"/>
+  <text x="50" y="319.0" font-size="13" font-weight="700" fill="#455A64">SISTEMA OPERATIVO</text>
+  <rect x="30" y="390" width="800" height="66" rx="14" fill="#ECEFF1" stroke="#90A4AE" stroke-width="2.5"/>
+  <text x="50" y="428.0" font-size="13" font-weight="700" fill="#455A64">HARDWARE</text>
+  <text x="200" y="98" font-size="28" fill="#263238">🙋</text>
+  <text x="245" y="96" font-size="15" fill="#263238">Das órdenes: haces clic, escribes, hablas...</text>
+  <rect x="200" y="162" width="108" height="64" rx="12" fill="#FFFFFF" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="254" y="192" font-size="24" fill="#263238" text-anchor="middle">🌐</text>
+  <text x="254" y="216" font-size="12.5" fill="#263238" text-anchor="middle">Navegador</text>
+  <rect x="325" y="162" width="108" height="64" rx="12" fill="#FFFFFF" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="379" y="192" font-size="24" fill="#263238" text-anchor="middle">📝</text>
+  <text x="379" y="216" font-size="12.5" fill="#263238" text-anchor="middle">Writer</text>
+  <rect x="450" y="162" width="108" height="64" rx="12" fill="#FFFFFF" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="504" y="192" font-size="24" fill="#263238" text-anchor="middle">🎵</text>
+  <text x="504" y="216" font-size="12.5" fill="#263238" text-anchor="middle">Música</text>
+  <rect x="575" y="162" width="108" height="64" rx="12" fill="#FFFFFF" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="629" y="192" font-size="24" fill="#263238" text-anchor="middle">🎮</text>
+  <text x="629" y="216" font-size="12.5" fill="#263238" text-anchor="middle">Juego</text>
+  <rect x="700" y="162" width="108" height="64" rx="12" fill="#FFFFFF" stroke="#1E88E5" stroke-width="1.5"/>
+  <text x="754" y="192" font-size="24" fill="#263238" text-anchor="middle">📹</text>
+  <text x="754" y="216" font-size="12.5" fill="#263238" text-anchor="middle">Videollamada</text>
+  <text x="200" y="300" font-size="30" fill="#263238">🔑</text>
+  <rect x="245" y="280" width="270" height="30" rx="15" fill="#FFFFFF" stroke="#E65100" stroke-width="1.5"/>
+  <text x="380" y="300" font-size="13.5" font-weight="700" fill="#BF360C" text-anchor="middle">Reparte la CPU y la RAM</text>
+  <rect x="535" y="280" width="270" height="30" rx="15" fill="#FFFFFF" stroke="#E65100" stroke-width="1.5"/>
+  <text x="670" y="300" font-size="13.5" font-weight="700" fill="#BF360C" text-anchor="middle">Guarda y ordena los archivos</text>
+  <rect x="245" y="318" width="270" height="30" rx="15" fill="#FFFFFF" stroke="#E65100" stroke-width="1.5"/>
+  <text x="380" y="338" font-size="13.5" font-weight="700" fill="#BF360C" text-anchor="middle">Controla los periféricos</text>
+  <rect x="535" y="318" width="270" height="30" rx="15" fill="#FFFFFF" stroke="#E65100" stroke-width="1.5"/>
+  <text x="670" y="338" font-size="13.5" font-weight="700" fill="#BF360C" text-anchor="middle">Usuarios y permisos</text>
+  <text x="205" y="431" font-size="24" fill="#263238">🧠</text>
+  <text x="237" y="428" font-size="13.5" fill="#263238">CPU</text>
+  <text x="309" y="431" font-size="24" fill="#263238">⚡</text>
+  <text x="341" y="428" font-size="13.5" fill="#263238">RAM</text>
+  <text x="413" y="431" font-size="24" fill="#263238">💽</text>
+  <text x="445" y="428" font-size="13.5" fill="#263238">Disco</text>
+  <text x="517" y="431" font-size="24" fill="#263238">🖥️</text>
+  <text x="549" y="428" font-size="13.5" fill="#263238">Pantalla</text>
+  <text x="621" y="431" font-size="24" fill="#263238">⌨️</text>
+  <text x="653" y="428" font-size="13.5" fill="#263238">Teclado</text>
+  <text x="725" y="431" font-size="24" fill="#263238">🖨️</text>
+  <text x="757" y="428" font-size="13.5" fill="#263238">Impresora</text>
+  <line x1="120" y1="124" x2="120" y2="148" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="140" y1="148" x2="140" y2="124" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="120" y1="240" x2="120" y2="264" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="140" y1="264" x2="140" y2="240" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="120" y1="364" x2="120" y2="388" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="140" y1="388" x2="140" y2="364" stroke="#455A64" stroke-width="2" marker-end="url(#f)"/>
+  <text x="430.0" y="478" font-size="13" fill="#546E7A" text-anchor="middle">Los programas no tocan el hardware: se lo piden al sistema operativo</text>
+</svg>

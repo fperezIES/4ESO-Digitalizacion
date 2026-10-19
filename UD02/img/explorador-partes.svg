@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Partes del explorador de archivos de Windows</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#455A64"/></marker></defs>
+  <rect width="860" height="470" rx="16" fill="#FFFDF7"/>
+  <text x="430.0" y="34" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Las partes del explorador de archivos</text>
+  <rect x="40" y="56" width="780" height="330" rx="10" fill="#FFFFFF" stroke="#78909C" stroke-width="1.5"/>
+  <rect x="40" y="56" width="780" height="30" rx="10" fill="#ECEFF1"/>
+  <text x="54" y="76" font-size="12.5" fill="#455A64">📁 Explorador de archivos</text>
+  <text x="806" y="76" font-size="12" fill="#455A64" text-anchor="end">–   ▢   ✕</text>
+  <text x="54" y="110" font-size="13" fill="#455A64">＋ Nuevo    ✂️    📋    📄    ✏️    🗑️    ⇅ Ordenar    ☰ Ver</text>
+  <rect x="50" y="122" width="540" height="28" rx="6" fill="#F5F5F5" stroke="#CFD8DC" stroke-width="1"/>
+  <text x="60" y="141" font-size="13" fill="#263238">←  →  ↑    📁 › Documentos › 4ESO › Digitalización</text>
+  <rect x="600" y="122" width="210" height="28" rx="6" fill="#F5F5F5" stroke="#CFD8DC" stroke-width="1"/>
+  <text x="612" y="141" font-size="12.5" fill="#546E7A">🔍 Buscar en Digitalización</text>
+  <rect x="50" y="160" width="170" height="196" rx="6" fill="#FAFAFA"/>
+  <text x="62" y="184" font-size="13" fill="#263238">🏠 Inicio</text>
+  <text x="62" y="207" font-size="13" fill="#263238">🖥️ Escritorio</text>
+  <text x="62" y="230" font-size="13" fill="#263238">⬇️ Descargas</text>
+  <text x="62" y="253" font-size="13" font-weight="700" fill="#263238">📄 Documentos</text>
+  <text x="62" y="276" font-size="13" fill="#263238">🖼️ Imágenes</text>
+  <text x="62" y="299" font-size="13" fill="#263238">☁️ OneDrive</text>
+  <text x="62" y="322" font-size="13" fill="#263238">💻 Este equipo</text>
+  <text x="62" y="345" font-size="13" fill="#263238">🔌 USB (E:)</text>
+  <g transform="translate(268 182) scale(1.2)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="292" y="238" font-size="12.5" fill="#263238" text-anchor="middle">UD01</text>
+  <g transform="translate(376 182) scale(1.2)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="400" y="238" font-size="12.5" fill="#263238" text-anchor="middle">UD02</text>
+  <g transform="translate(484 182) scale(1.2)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="508" y="238" font-size="12.5" fill="#263238" text-anchor="middle">Apuntes</text>
+  <g transform="translate(598 176) scale(1.0)"><path d="M0 3 a3 3 0 0 1 3 -3 h18 l11 11 v26 a3 3 0 0 1 -3 3 h-26 a3 3 0 0 1 -3 -3 z" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.5"/><path d="M21 0 v8 a3 3 0 0 0 3 3 h8" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.5"/><rect x="-4" y="20" width="32" height="13" rx="3" fill="#C62828"/><text x="0" y="30" font-size="10" font-weight="700" fill="#FFFFFF">PDF</text></g>
+  <text x="616" y="238" font-size="12.5" fill="#263238" text-anchor="middle">horario.pdf</text>
+  <g transform="translate(706 176) scale(1.0)"><path d="M0 3 a3 3 0 0 1 3 -3 h18 l11 11 v26 a3 3 0 0 1 -3 3 h-26 a3 3 0 0 1 -3 -3 z" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.5"/><path d="M21 0 v8 a3 3 0 0 0 3 3 h8" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.5"/><rect x="-4" y="20" width="32" height="13" rx="3" fill="#2E7D32"/><text x="0" y="30" font-size="10" font-weight="700" fill="#FFFFFF">ODS</text></g>
+  <text x="724" y="238" font-size="12.5" fill="#263238" text-anchor="middle">notas.ods</text>
+  <rect x="41" y="360" width="778" height="25" rx="0" fill="#FAFAFA"/>
+  <text x="54" y="377" font-size="12" fill="#546E7A">5 elementos</text>
+  <circle cx="400" cy="104" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="400" y="109" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <circle cx="568" cy="136" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="568" y="141" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <circle cx="794" cy="136" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="794" y="141" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <circle cx="208" cy="176" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="208" y="181" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <circle cx="510" cy="286" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="510" y="291" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <circle cx="140" cy="372" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="140" y="377" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <circle cx="50" cy="405" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="50" y="410" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="68" y="410" font-size="12.5" fill="#263238">Herramientas: nuevo, cortar, copiar, pegar, borrar...</text>
+  <circle cx="450" cy="405" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="450" y="410" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="468" y="410" font-size="12.5" fill="#263238">Barra de dirección: en qué carpeta estás</text>
+  <circle cx="50" cy="427" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="50" y="432" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="68" y="432" font-size="12.5" fill="#263238">Buscar dentro de la carpeta</text>
+  <circle cx="450" cy="427" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="450" y="432" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="468" y="432" font-size="12.5" fill="#263238">Panel de navegación: accesos rápidos y unidades</text>
+  <circle cx="50" cy="449" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="50" y="454" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="68" y="454" font-size="12.5" fill="#263238">Zona de archivos: el contenido de la carpeta</text>
+  <circle cx="450" cy="449" r="12" fill="#E65100" stroke="#FFFFFF" stroke-width="2"/><text x="450" y="454" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="468" y="454" font-size="12.5" fill="#263238">Barra de estado: cuántos elementos hay</text>
+</svg>

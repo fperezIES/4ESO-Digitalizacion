@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="450" viewBox="0 0 860 450" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Estructura de carpetas del curso y ejemplos de nombres de archivo</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#455A64"/></marker></defs>
+  <rect width="860" height="450" rx="16" fill="#FFFDF7"/>
+  <text x="430.0" y="34" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Tu carpeta del curso y los buenos nombres</text>
+  <rect x="30" y="54" width="330" height="370" rx="14" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="48" y="80" font-size="15" font-weight="700" fill="#263238">📁 Una carpeta para cada cosa</text>
+  <g transform="translate(52 95) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="80" y="109" font-size="14" font-weight="700" fill="#263238">4ESO</text>
+  <path d="M63 116 V130 H76" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g transform="translate(78 125) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="106" y="139" font-size="14" fill="#263238">Digitalización</text>
+  <path d="M89 146 V160 H102" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g transform="translate(104 155) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="132" y="169" font-size="14" fill="#263238">UD01_Ordenador</text>
+  <path d="M89 146 V190 H102" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g transform="translate(104 185) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="132" y="199" font-size="14" fill="#263238">UD02_Sistemas</text>
+  <path d="M89 146 V220 H102" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g transform="translate(104 215) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="132" y="229" font-size="14" fill="#263238">UD03_AppInventor</text>
+  <path d="M63 116 V250 H76" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g transform="translate(78 245) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="106" y="259" font-size="14" fill="#263238">Lengua</text>
+  <path d="M89 266 V280 H102" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g transform="translate(104 275) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="132" y="289" font-size="14" fill="#263238">1_Lazarillo</text>
+  <path d="M63 116 V310 H76" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g transform="translate(78 305) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="106" y="319" font-size="14" fill="#263238">Historia</text>
+  <path d="M63 116 V340 H76" fill="none" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g transform="translate(78 335) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="106" y="349" font-size="14" fill="#263238">Inglés</text>
+  <g transform="translate(52 365) scale(0.5)"><path d="M0 4 a4 4 0 0 1 4 -4 h12 l4 5 h16 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#FFCA28" stroke="#F9A825" stroke-width="1.5"/></g>
+  <text x="80" y="379" font-size="14" font-weight="700" fill="#263238">Personal</text>
+  <text x="48" y="410" font-size="13" fill="#546E7A">Asignatura → unidad o tema. Nada suelto</text>
+  <rect x="380" y="54" width="450" height="176" rx="14" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+  <text x="400" y="80" font-size="15" font-weight="700" fill="#C62828">❌ Así no lo encontrarás</text>
+  <text x="410" y="108" font-size="15" fill="#263238" font-family="Roboto Mono, Consolas, monospace">Documento1.docx</text>
+  <text x="410" y="138" font-size="15" fill="#263238" font-family="Roboto Mono, Consolas, monospace">trabajo final FINAL (2).odt</text>
+  <text x="410" y="168" font-size="15" fill="#263238" font-family="Roboto Mono, Consolas, monospace">IMG_20261020_103412.jpg</text>
+  <text x="410" y="198" font-size="15" fill="#263238" font-family="Roboto Mono, Consolas, monospace">asdf.pdf</text>
+  <rect x="380" y="244" width="450" height="180" rx="14" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="400" y="270" font-size="15" font-weight="700" fill="#1B5E20">✅ Así sí</text>
+  <text x="410" y="298" font-size="15" fill="#263238" font-family="Roboto Mono, Consolas, monospace">2026-10-20_UD02_mudanza.odt</text>
+  <text x="410" y="326" font-size="15" fill="#263238" font-family="Roboto Mono, Consolas, monospace">Lengua_Lazarillo_v2.odt</text>
+  <text x="410" y="354" font-size="15" fill="#263238" font-family="Roboto Mono, Consolas, monospace">excursion-Xativa_01.jpg</text>
+  <text x="400" y="388" font-size="13" fill="#1B5E20">Qué es + de qué asignatura · fecha al revés</text>
+  <text x="400" y="408" font-size="13" fill="#1B5E20">(año-mes-día) para que se ordenen · v1, v2...</text>
+</svg>

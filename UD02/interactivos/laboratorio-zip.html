@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de compresión</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --texto: #263238; --suave: #546E7A; --borde: #CFD8DC;
+    --acento: #E65100; --acento-fondo: #FFF3E0; --ok: #2E7D32; --ok-fondo: #E8F5E9; --ambar: #FFB300; --ambar-fondo: #FFF8E1;
+    --azul: #1E88E5; --azul-fondo: #E3F2FD;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 760px; margin: 0 auto; padding: 14px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: var(--suave); margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
+  .muestras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 8px; margin-bottom: 12px; }
+  .muestra { font: inherit; text-align: left; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 12px; padding: 10px; color: var(--texto); }
+  .muestra:hover { border-color: var(--acento); }
+  .muestra.activa { border-color: var(--acento); background: var(--acento-fondo); }
+  .muestra b { display: block; font-size: 15px; }
+  .muestra span { font-size: 13px; color: var(--suave); }
+  .muestra .em { font-size: 26px; }
+  .tarjeta { background: #fff; border: 3px solid var(--ambar); border-radius: 16px; padding: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  textarea { width: 100%; min-height: 80px; font: inherit; font-size: 14px; padding: 8px; border: 2px solid var(--borde); border-radius: 10px; resize: vertical; }
+  canvas { max-width: 100%; border-radius: 8px; display: block; margin: 0 auto 8px; }
+  .vista { max-height: 130px; overflow: auto; font-size: 13.5px; background: #FAFAFA; border-radius: 8px; padding: 8px; margin-bottom: 10px; white-space: pre-wrap; }
+  .fila { display: grid; grid-template-columns: 110px 1fr 90px; gap: 8px; align-items: center; margin: 6px 0; font-size: 14px; }
+  .barra { height: 22px; background: #ECEFF1; border-radius: 11px; overflow: hidden; }
+  .barra div { height: 100%; border-radius: 11px; transition: width .6s; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ahorro { text-align: center; font-size: 18px; margin-top: 8px; }
+  .ahorro b { font-size: 30px; color: var(--acento); }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #ECEFF1; text-align: left; }
+  th { color: var(--suave); font-weight: 700; font-size: 13px; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .nota { font-size: 14px; line-height: 1.45; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--azul-fondo); }
+  .error { background: #FFEBEE; border: 2px solid #C62828; padding: 10px; border-radius: 12px; }
+  .oculto { display: none !important; }
+  @media (max-width: 480px) { .fila { grid-template-columns: 80px 1fr 70px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>🗜️ Laboratorio de compresión</h1>
+  <p class="sub">Elige una muestra y mira cuánto ocupa antes y después de comprimirla en ZIP. Antes de pulsar, intenta predecirlo.</p>
+
+  <div class="muestras" id="muestras"></div>
+
+  <div class="tarjeta">
+    <div id="vista"></div>
+    <div class="fila"><span>📦 Original</span><div class="barra"><div id="bOrig" style="width:0;background:#78909C"></div></div><span class="num" id="nOrig">—</span></div>
+    <div class="fila"><span>🗜️ En ZIP</span><div class="barra"><div id="bZip" style="width:0;background:var(--ok)"></div></div><span class="num" id="nZip">—</span></div>
+    <div class="ahorro" id="ahorro">&nbsp;</div>
+  </div>
+
+  <table id="tabla" class="oculto">
+    <thead><tr><th>Muestra</th><th class="n">Original</th><th class="n">En ZIP</th><th class="n">Ahorro</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="nota">💡 <b>¿Cómo funciona?</b> El compresor busca <b>repeticiones</b> y las guarda de forma más corta: en lugar de escribir «fiestas fiestas fiestas fiestas», guarda algo como «fiestas ×4». Cuanto más se repite algo, más se ahorra. Las fotos JPG ya vienen comprimidas, así que casi no queda nada que ahorrar.</div>
+  <div id="sinSoporte" class="error oculto">Tu navegador no puede comprimir. Prueba con una versión reciente de Chrome, Firefox o Edge.</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const QUIJOTE = 'En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches, duelos y quebrantos los sábados, lantejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes de su hacienda. El resto della concluían sayo de velarte, calzas de velludo para las fiestas, con sus pantuflos de lo mesmo, y los días de entre semana se honraba con su vellorí de lo más fino. Tenía en su casa una ama que pasaba de los cuarenta, y una sobrina que no llegaba a los veinte, y un mozo de campo y plaza, que así ensillaba el rocín como tomaba la podadera. Frisaba la edad de nuestro hidalgo con los cincuenta años; era de complexión recia, seco de carnes, enjuto de rostro, gran madrugador y amigo de la caza. Quieren decir que tenía el sobrenombre de Quijada, o Quesada, que en esto hay alguna diferencia en los autores que deste caso escriben, aunque por conjeturas verosímiles se deja entender que se llamaba Quijana. Pero esto importa poco a nuestro cuento: basta que en la narración dél no se salga un punto de la verdad. Es, pues, de saber que este sobredicho hidalgo, los ratos que estaba ocioso, que eran los más del año, se daba a leer libros de caballerías con tanta afición y gusto, que olvidó casi de todo punto el ejercicio de la caza y aun la administración de su hacienda.';
+  const REPE = Array(60).fill('¡Felices fiestas! ').join('');
+  const MUESTRAS = [
+    { id: 'quijote', em: '📖', t: 'Texto', d: 'El comienzo del Quijote' },
+    { id: 'repe', em: '🔁', t: 'Texto repetitivo', d: '«¡Felices fiestas!» 60 veces' },
+    { id: 'bmp', em: '🖼️', t: 'Imagen sin comprimir', d: 'Formato BMP: píxel a píxel' },
+    { id: 'jpg', em: '📷', t: 'La misma imagen en JPG', d: 'Ya viene comprimida' },
+    { id: 'propio', em: '✍️', t: 'Tu propio texto', d: 'Escribe o pega lo que quieras' },
+  ];
+  const $ = id => document.getElementById(id);
+  const soporta = typeof CompressionStream !== 'undefined';
+  if (!soporta) $('sinSoporte').classList.remove('oculto');
+
+  async function comprimir(bytes) {
+    const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return (await new Response(s).arrayBuffer()).byteLength;
+  }
+  const kb = n => n < 1024 ? n + ' B' : (n / 1024).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' KB';
+
+  // Una imagen dibujada en el navegador: el castillo de la excursión
+  const lienzo = document.createElement('canvas');
+  lienzo.width = 320; lienzo.height = 200;
+  (function dibujar() {
+    const c = lienzo.getContext('2d');
+    const g = c.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, '#64B5F6'); g.addColorStop(1, '#E3F2FD');
+    c.fillStyle = g; c.fillRect(0, 0, 320, 200);
+    c.fillStyle = '#A5D6A7'; c.fillRect(0, 150, 320, 50);
+    c.fillStyle = '#FFEB3B'; c.beginPath(); c.arc(270, 40, 22, 0, 7); c.fill();
+    c.fillStyle = '#B0BEC5'; c.fillRect(100, 80, 120, 75); c.fillRect(85, 55, 30, 100); c.fillRect(205, 55, 30, 100);
+    c.fillStyle = '#C62828';
+    [[85, 55], [205, 55]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x - 4, y); c.lineTo(x + 15, y - 28); c.lineTo(x + 34, y); c.fill(); });
+    c.fillStyle = '#6D4C41'; c.fillRect(148, 115, 24, 40);
+    for (let i = 0; i < 1600; i++) { c.fillStyle = `rgba(${Math.random() * 60 | 0},${120 + Math.random() * 80 | 0},40,.35)`; c.fillRect(Math.random() * 320, 150 + Math.random() * 50, 2, 2); }
+  })();
+  const bmp = () => {
+    const d = lienzo.getContext('2d').getImageData(0, 0, 320, 200).data;
+    const rgb = new Uint8Array(320 * 200 * 3 + 54);
+    for (let i = 0, j = 54; i < d.length; i += 4) { rgb[j++] = d[i + 2]; rgb[j++] = d[i + 1]; rgb[j++] = d[i]; }
+    return rgb;
+  };
+  const jpg = () => Uint8Array.from(atob(lienzo.toDataURL('image/jpeg', 0.85).split(',')[1]), c => c.charCodeAt(0));
+
+  const resultados = {};
+  let actual = null, temporizador = null;
+  async function mostrar(id) {
+    actual = id;
+    document.querySelectorAll('.muestra').forEach(b => b.classList.toggle('activa', b.dataset.id === id));
+    const v = $('vista');
+    let datos;
+    if (id === 'quijote' || id === 'repe') {
+      const txt = id === 'quijote' ? QUIJOTE : REPE;
+      v.innerHTML = `<div class="vista"></div>`; v.firstChild.textContent = txt;
+      datos = new TextEncoder().encode(txt);
+    } else if (id === 'bmp' || id === 'jpg') {
+      v.innerHTML = ''; const copia = document.createElement('canvas'); copia.width = 320; copia.height = 200;
+      copia.getContext('2d').drawImage(lienzo, 0, 0); v.appendChild(copia);
+      datos = id === 'bmp' ? bmp() : jpg();
+    } else {
+      if (!$('propio')) { v.innerHTML = '<textarea id="propio" placeholder="Escribe aquí un texto, por ejemplo una canción con estribillo..."></textarea>'; $('propio').oninput = () => { clearTimeout(temporizador); temporizador = setTimeout(() => mostrar('propio'), 300); }; }
+      datos = new TextEncoder().encode($('propio').value);
+      if (!datos.length) { pintar(0, 0); $('ahorro').textContent = 'Escribe algo para comprimirlo.'; return; }
+    }
+    if (!soporta) return;
+    const z = await comprimir(datos);
+    if (actual !== id) return;
+    pintar(datos.length, z);
+    const m = MUESTRAS.find(x => x.id === id);
+    resultados[id] = [m.em + ' ' + m.t, datos.length, z];
+    pintarTabla();
+  }
+  function pintar(o, z) {
+    const max = Math.max(o, z, 1);
+    $('bOrig').style.width = (o / max * 100) + '%';
+    $('bZip').style.width = (z / max * 100) + '%';
+    $('nOrig').textContent = o ? kb(o) : '—';
+    $('nZip').textContent = o ? kb(z) : '—';
+    const ah = o ? Math.round((1 - z / o) * 100) : 0;
+    $('bZip').style.background = ah >= 30 ? 'var(--ok)' : 'var(--ambar)';
+    $('ahorro').innerHTML = !o ? '&nbsp;' : ah > 0 ? `Ahorro: <b>${ah} %</b>` : `Ahorro: <b>0 %</b> <small>(¡incluso ocupa un poco más!)</small>`;
+  }
+  function pintarTabla() {
+    const filas = Object.values(resultados);
+    $('tabla').classList.toggle('oculto', !filas.length);
+    $('tabla').querySelector('tbody').innerHTML = filas.map(([n, o, z]) =>
+      `<tr><td>${n}</td><td class="n">${kb(o)}</td><td class="n">${kb(z)}</td><td class="n"><b>${Math.max(0, Math.round((1 - z / o) * 100))} %</b></td></tr>`).join('');
+  }
+  $('muestras').innerHTML = MUESTRAS.map(m => `<button class="muestra" data-id="${m.id}"><span class="em">${m.em}</span><b>${m.t}</b><span>${m.d}</span></button>`).join('');
+  $('muestras').addEventListener('click', e => { const b = e.target.closest('.muestra'); if (b) mostrar(b.dataset.id); });
+})();
+</script>
+</body>
+</html>

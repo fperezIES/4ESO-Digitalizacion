@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caza de sensores</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --texto: #263238; --suave: #546E7A; --borde: #CFD8DC;
+    --acento: #E65100; --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE;
+    --azul: #1E88E5; --azul-fondo: #E3F2FD; --verde: #43A047; --rosa: #D81B60; --ambar: #FFB300;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 760px; margin: 0 auto; padding: 14px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: var(--suave); margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
+  .marcador { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--borde); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; }
+  .marcador .pts { font-size: 26px; font-weight: 700; color: var(--acento); min-width: 92px; }
+  .barra { flex: 1; height: 12px; background: #ECEFF1; border-radius: 6px; overflow: hidden; }
+  .barra div { height: 100%; width: 0; background: var(--acento); transition: width .4s; }
+  .medallas { font-size: 22px; letter-spacing: 2px; }
+  .aviso { border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 15px; line-height: 1.45; }
+  .aviso.info { background: var(--azul-fondo); border: 2px solid var(--azul); }
+  .aviso.mal { background: var(--mal-fondo); border: 2px solid var(--mal); }
+  .pestanas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+  .pestanas button { font: inherit; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 12px; padding: 8px 2px; font-size: 13px; font-weight: 700; color: var(--texto); }
+  .pestanas button .ico { display: block; font-size: 24px; }
+  .pestanas button.activa { border-color: var(--acento); background: #FFF3E0; }
+  .pestanas button.hecho { border-color: var(--ok); background: var(--ok-fondo); }
+  .tarjeta { background: #fff; border: 3px solid var(--ambar); border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .tarjeta h2 { font-size: 19px; margin: 0 0 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .chip { font-size: 12.5px; border-radius: 999px; padding: 3px 10px; background: #ECEFF1; color: #37474F; }
+  .chip.ai { background: #FFF8E1; color: #8D6E00; border: 1px solid var(--ambar); }
+  .chip.perm { background: #FCE4EC; color: #880E4F; border: 1px solid var(--rosa); }
+  .reto { background: #FFF3E0; border-left: 5px solid var(--acento); border-radius: 8px; padding: 8px 12px; font-size: 15px; margin-bottom: 12px; }
+  .zona { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .lectura { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .peq { font-size: 14px; color: var(--suave); text-align: center; line-height: 1.4; }
+  button.accion { font: inherit; cursor: pointer; border: none; border-radius: 12px; padding: 12px 22px; font-weight: 700; font-size: 17px; background: var(--acento); color: #fff; }
+  button.accion:disabled { opacity: .45; cursor: default; }
+  button.sec { font: inherit; cursor: pointer; border: 2px solid var(--borde); border-radius: 10px; padding: 6px 12px; background: #fff; font-size: 14px; }
+  .estado { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 15px; line-height: 1.4; display: none; }
+  .estado.ok { display: block; background: var(--ok-fondo); border: 2px solid var(--ok); }
+  .estado.mal { display: block; background: var(--mal-fondo); border: 2px solid var(--mal); }
+  /* nivel */
+  .nivel { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, #F1F8E9 0 60%, #DCEDC8 100%); border: 4px solid var(--verde); position: relative; }
+  .nivel::before, .nivel::after { content: ""; position: absolute; background: #A5D6A7; }
+  .nivel::before { left: 50%; top: 8px; bottom: 8px; width: 2px; margin-left: -1px; }
+  .nivel::after { top: 50%; left: 8px; right: 8px; height: 2px; margin-top: -1px; }
+  .nivel .diana { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border: 3px dashed var(--ok); border-radius: 50%; }
+  .burbuja { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #AED581 60%, #7CB342); box-shadow: 0 2px 6px rgba(0,0,0,.25); z-index: 2; }
+  /* brújula */
+  .brujula { width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--azul); background: #F5FAFF; position: relative; }
+  .rosa { position: absolute; inset: 0; transition: transform .15s linear; }
+  .rosa span { position: absolute; left: 50%; top: 50%; font-weight: 700; font-size: 18px; width: 30px; margin-left: -15px; text-align: center; }
+  .aguja { position: absolute; left: 50%; top: 14px; width: 0; height: 0; margin-left: -10px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 34px solid var(--acento); z-index: 2; }
+  /* agitómetro, sonómetro */
+  .contador { font-size: 64px; font-weight: 700; color: var(--acento); line-height: 1; }
+  .vumetro { width: 100%; max-width: 420px; height: 34px; border-radius: 10px; background: linear-gradient(90deg, #66BB6A 0 35%, #FFEE58 35% 65%, #EF5350 65%); position: relative; overflow: hidden; border: 2px solid #90A4AE; }
+  .vumetro .tapa { position: absolute; top: 0; right: 0; bottom: 0; background: #ECEFF1; transition: width .08s; }
+  .vumetro .umbral { position: absolute; top: -2px; bottom: -2px; width: 3px; background: #263238; left: 35%; }
+  /* gps */
+  .radar { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, #FCE4EC 0 30%, #F8BBD0 30% 31%, #FCE4EC 31% 60%, #F8BBD0 60% 61%, #FCE4EC 61%); border: 4px solid var(--rosa); position: relative; overflow: hidden; }
+  .radar .circulo { position: absolute; left: 50%; top: 50%; border-radius: 50%; background: rgba(216,27,96,.25); border: 2px solid var(--rosa); transform: translate(-50%, -50%); transition: width .5s, height .5s; }
+  .radar .yo { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--rosa); border: 3px solid #fff; }
+  .demo { width: 100%; max-width: 420px; background: #F5F5F5; border: 2px dashed #90A4AE; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+  .demo label { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .demo input { flex: 1; }
+  .final { text-align: center; }
+  .final .medalla { font-size: 64px; }
+  .oculto { display: none !important; }
+  @media (max-width: 480px) { .pestanas button { font-size: 0; padding: 6px 0; } .pestanas button .ico { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>🕵️ Caza de sensores</h1>
+  <p class="sub">Abre esta página <b>en el móvil</b>. Supera los 5 retos: cada uno usa un sensor distinto. Ningún dato sale de tu móvil.</p>
+
+  <div class="marcador">
+    <div class="pts"><span id="puntos">0</span> pts</div>
+    <div class="barra"><div id="progreso"></div></div>
+    <div class="medallas" id="medallas" aria-label="Retos conseguidos"></div>
+  </div>
+
+  <div id="avisoSeguro" class="aviso mal oculto">⚠️ Esta página no se ha abierto con una dirección segura (<b>https</b>). Los sensores no funcionarán. Ábrela desde la web de los apuntes.</div>
+
+  <div id="inicio" class="tarjeta final">
+    <div class="medalla">📱</div>
+    <p style="font-size:16px;line-height:1.5">Tu móvil tiene sensores que «notan» el movimiento, el sonido o dónde estás.<br>Pulsa el botón para empezar. Si el móvil te pide permiso para usar el <b>movimiento</b>, acéptalo.</p>
+    <button class="accion" id="empezar">🚀 Empezar</button>
+  </div>
+
+  <div id="juego" class="oculto">
+    <div id="avisoDemo" class="aviso info oculto">🖥️ No detecto sensores de movimiento: seguramente estás en un ordenador. Puedes probar con los <b>deslizadores de demostración</b>, pero los puntos de los retos de movimiento solo cuentan en un móvil.</div>
+    <div class="pestanas" id="pestanas"></div>
+    <div class="tarjeta" id="panel"></div>
+  </div>
+
+  <div id="fin" class="tarjeta final oculto" style="margin-top:12px">
+    <div class="medalla">🏅</div>
+    <h2>¡Logro conseguido: Cazador/a de sensores!</h2>
+    <p class="peq">Has hecho funcionar los 5 sensores. En App Inventor podrás usar estos mismos sensores en tus propias apps.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PUNTOS_RETO = 20;
+
+  const RETOS = [
+    { id: 'nivel', ico: '🫧', nombre: 'Nivel', titulo: 'Nivel de burbuja', sensor: 'Acelerómetro', ai: 'SensorDeOrientación', perm: 'Solo en iPhone',
+      reto: 'Deja el móvil <b>totalmente horizontal</b> (la burbuja dentro del círculo) durante <b>3 segundos</b>. Pista: busca la superficie más plana del aula.' },
+    { id: 'brujula', ico: '🧭', nombre: 'Brújula', titulo: 'Brújula', sensor: 'Magnetómetro', ai: 'SensorDeOrientación', perm: 'Solo en iPhone',
+      reto: 'Apunta con la parte de arriba del móvil hacia el <b>norte</b> y mantenlo <b>2 segundos</b>. Aléjate de objetos metálicos: confunden la brújula.' },
+    { id: 'agitar', ico: '💥', nombre: 'Agitar', titulo: 'Agitómetro', sensor: 'Acelerómetro', ai: 'SensorAcelerómetro (evento Agitar)', perm: 'Solo en iPhone',
+      reto: 'Agita el móvil <b>20 veces en 10 segundos</b>. ⚠️ Sujétalo con fuerza con toda la mano y aléjate de los demás.' },
+    { id: 'sonido', ico: '🔊', nombre: 'Sonido', titulo: 'Sonómetro', sensor: 'Micrófono', ai: 'ReconocimientoDeVoz (usa el micrófono)', perm: 'Pide permiso',
+      reto: 'Reto de toda la clase: <b>silencio de biblioteca</b>. Mantened el nivel por debajo de la raya negra durante <b>5 segundos</b>. No se graba nada.' },
+    { id: 'gps', ico: '📍', nombre: 'GPS', titulo: '¿Dónde estoy?', sensor: 'GPS y Wi-Fi', ai: 'SensorDeUbicación', perm: 'Pide permiso',
+      reto: 'Consigue que el móvil sepa dónde estás con un error de <b>20 metros o menos</b>. Pista: acércate a una ventana. Por privacidad, aquí no se muestran tus coordenadas.' }
+  ];
+
+  // ---------- estado guardado
+  let hechos = {};
+  try { hechos = JSON.parse(localStorage.getItem('ud02-sensores') || '{}') || {}; } catch (e) { hechos = {}; }
+  function guardar() { try { localStorage.setItem('ud02-sensores', JSON.stringify(hechos)); } catch (e) {} }
+
+  function actualizarMarcador() {
+    const n = RETOS.filter(r => hechos[r.id]).length;
+    $('puntos').textContent = n * PUNTOS_RETO;
+    $('progreso').style.width = (n / RETOS.length * 100) + '%';
+    $('medallas').textContent = RETOS.filter(r => hechos[r.id]).map(r => r.ico).join('');
+    document.querySelectorAll('.pestanas button').forEach(b => b.classList.toggle('hecho', !!hechos[b.dataset.id]));
+    $('fin').classList.toggle('oculto', n < RETOS.length);
+  }
+
+  function conseguir(id, texto) {
+    const est = $('estado');
+    if (!hechos[id]) {
+      hechos[id] = true; guardar(); actualizarMarcador();
+      if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+    }
+    if (est) { est.className = 'estado ok'; est.innerHTML = '✅ ¡Reto conseguido! +' + PUNTOS_RETO + ' puntos. ' + (texto || ''); }
+  }
+  function error(texto) { const est = $('estado'); if (est) { est.className = 'estado mal'; est.innerHTML = texto; } }
+
+  // ---------- sensores de movimiento (compartidos)
+  const mov = { beta: 0, gamma: 0, rumbo: null, acel: 0, real: false };
+  let modoDemo = false;
+  const oyentes = new Set();
+  function avisar() { oyentes.forEach(f => f()); }
+
+  function alOrientar(e) {
+    if (e.beta == null && e.gamma == null) return;
+    mov.real = true;
+    mov.beta = e.beta || 0; mov.gamma = e.gamma || 0;
+    if (typeof e.webkitCompassHeading === 'number') mov.rumbo = e.webkitCompassHeading;
+    avisar();
+  }
+  function alOrientarAbs(e) {
+    if (e.alpha == null) return;
+    mov.real = true;
+    mov.rumbo = (360 - e.alpha) % 360;
+    avisar();
+  }
+  let ultimoGolpe = 0;
+  let golpes = 0;
+  function alMover(e) {
+    let m = 0;
+    const a = e.acceleration;
+    if (a && a.x != null) m = Math.hypot(a.x, a.y, a.z);
+    else if (e.accelerationIncludingGravity && e.accelerationIncludingGravity.x != null) {
+      const g = e.accelerationIncludingGravity; m = Math.abs(Math.hypot(g.x, g.y, g.z) - 9.81);
+    } else return;
+    mov.real = true;
+    mov.acel = m;
+    const ahora = performance.now();
+    if (m > 13 && ahora - ultimoGolpe > 220) { ultimoGolpe = ahora; golpes++; avisar(); }
+  }
+
+  async function pedirMovimiento() {
+    try {
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        await DeviceMotionEvent.requestPermission();
+      }
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        await DeviceOrientationEvent.requestPermission();
+      }
+    } catch (e) { /* denegado: se verá en modo demo */ }
+    window.addEventListener('deviceorientation', alOrientar);
+    window.addEventListener('deviceorientationabsolute', alOrientarAbs);
+    window.addEventListener('devicemotion', alMover);
+  }
+
+  // ---------- paneles
+  let limpiar = null;
+  let actual = null;
+
+  function cabecera(r) {
+    return '<h2>' + r.ico + ' ' + r.titulo + '</h2>' +
+      '<div class="chips"><span class="chip">Sensor: ' + r.sensor + '</span>' +
+      '<span class="chip ai">En App Inventor: ' + r.ai + '</span>' +
+      '<span class="chip perm">🔐 ' + r.perm + '</span></div>' +
+      '<div class="reto">🎯 ' + r.reto + '</div>';
+  }
+
+  function abrir(id) {
+    if (limpiar) { limpiar(); limpiar = null; }
+    oyentes.clear();
+    actual = id;
+    const r = RETOS.find(x => x.id === id);
+    document.querySelectorAll('.pestanas button').forEach(b => b.classList.toggle('activa', b.dataset.id === id));
+    $('panel').innerHTML = cabecera(r) + '<div class="zona" id="zona"></div><div id="estado" class="estado"></div>';
+    PANELES[id]();
+    if (hechos[id]) { const est = $('estado'); est.className = 'estado ok'; est.innerHTML = '✅ Ya conseguiste este reto. Puedes repetirlo si quieres.'; }
+  }
+
+  function demoDeslizadores(campos) {
+    if (!modoDemo) return '';
+    return '<div class="demo"><b>Demostración</b>' + campos.map(c =>
+      '<label>' + c.et + ' <input type="range" id="' + c.id + '" min="' + c.min + '" max="' + c.max + '" value="0" step="1"></label>').join('') + '</div>';
+  }
+
+  const PANELES = {
+    nivel() {
+      $('zona').innerHTML = '<div class="nivel"><div class="diana"></div><div class="burbuja" id="burbuja"></div></div>' +
+        '<div class="lectura" id="angulo">—</div><div class="peq" id="pista">Inclinación respecto a la horizontal</div>' +
+        demoDeslizadores([{ id: 'dX', et: 'Izquierda/derecha', min: -30, max: 30 }, { id: 'dY', et: 'Arriba/abajo', min: -30, max: 30 }]);
+      let desde = 0;
+      function pintar() {
+        let b = mov.beta, g = mov.gamma;
+        if (modoDemo && $('dX')) { g = +$('dX').value; b = +$('dY').value; }
+        const lim = v => Math.max(-90, Math.min(90, v));
+        const x = Math.max(-1, Math.min(1, -lim(g) / 20)), y = Math.max(-1, Math.min(1, -lim(b) / 20));
+        $('burbuja').style.transform = 'translate(' + (x * 90) + 'px,' + (y * 90) + 'px)';
+        const inc = Math.hypot(b, g);
+        $('angulo').textContent = inc.toFixed(1) + '°';
+        if (inc < 2 && (mov.real || modoDemo)) {
+          if (!desde) desde = performance.now();
+          const s = (performance.now() - desde) / 1000;
+          $('pista').textContent = s < 3 ? '¡Así! Aguanta… ' + (3 - s).toFixed(1) + ' s' : '¡Perfectamente horizontal!';
+          if (s >= 3 && mov.real) conseguir('nivel', 'Has usado el acelerómetro como un nivel de albañil.');
+        } else { desde = 0; $('pista').textContent = 'Inclinación respecto a la horizontal'; }
+      }
+      oyentes.add(pintar);
+      const t = setInterval(pintar, 100);
+      limpiar = () => clearInterval(t);
+    },
+
+    brujula() {
+      const puntos = [['N', 0], ['E', 90], ['S', 180], ['O', 270]];
+      $('zona').innerHTML = '<div class="brujula"><div class="aguja"></div><div class="rosa" id="rosa">' +
+        puntos.map(p => '<span style="transform:rotate(' + p[1] + 'deg) translateY(-88px) rotate(' + (-p[1]) + 'deg);margin-top:-12px;color:' + (p[0] === 'N' ? '#C62828' : '#263238') + '">' + p[0] + '</span>').join('') +
+        '</div></div><div class="lectura" id="rumbo">—</div><div class="peq" id="pista">La flecha naranja es la parte de arriba de tu móvil</div>' +
+        demoDeslizadores([{ id: 'dR', et: 'Girar', min: 0, max: 359 }]);
+      let desde = 0;
+      function pintar() {
+        let r = mov.rumbo;
+        if (modoDemo && $('dR')) r = +$('dR').value;
+        if (r == null) {
+          $('rumbo').textContent = '—';
+          $('pista').innerHTML = mov.real ? 'Este navegador no da la brújula. Prueba con Chrome (Android) o Safari (iPhone).' : 'Esperando al sensor…';
+          return;
+        }
+        $('rosa').style.transform = 'rotate(' + (-r) + 'deg)';
+        const nombres = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+        $('rumbo').textContent = Math.round(r) + '° ' + nombres[Math.round(r / 45) % 8];
+        const desvio = Math.min(r, 360 - r);
+        if (desvio <= 10) {
+          if (!desde) desde = performance.now();
+          const s = (performance.now() - desde) / 1000;
+          $('pista').textContent = s < 2 ? '¡Norte! Aguanta… ' + (2 - s).toFixed(1) + ' s' : '¡Apuntas al norte!';
+          if (s >= 2 && mov.real) conseguir('brujula', 'El magnetómetro detecta el campo magnético de la Tierra.');
+        } else { desde = 0; $('pista').textContent = 'Gira hasta que la N quede arriba, bajo la flecha'; }
+      }
+      oyentes.add(pintar);
+      const t = setInterval(pintar, 120);
+      limpiar = () => clearInterval(t);
+    },
+
+    agitar() {
+      $('zona').innerHTML = '<div class="contador" id="cuenta">0</div><div class="peq" id="pista">sacudidas</div>' +
+        '<div class="lectura" id="tiempo">10,0 s</div><button class="accion" id="ya">¡Preparados, listos… ya!</button>' +
+        (modoDemo ? '<div class="demo"><b>Demostración</b><br><button class="sec" id="dGolpe">Simular una sacudida</button></div>' : '') +
+        '<div class="peq" id="record"></div>';
+      let t = null, inicio = 0, base = 0, mejor = 0;
+      function fin() {
+        clearInterval(t); t = null;
+        const n = golpes - base;
+        mejor = Math.max(mejor, n);
+        $('ya').disabled = false; $('ya').textContent = 'Otra vez';
+        $('record').textContent = 'Tu mejor marca: ' + mejor + ' sacudidas';
+        if (n >= 20 && mov.real) conseguir('agitar', 'App Inventor tiene un evento que detecta esto mismo: «cuando SensorAcelerómetro1.Agitar».');
+        else if (n >= 20) error('En modo demostración no cuenta. ¡Pruébalo en un móvil!');
+        else error('Has hecho ' + n + '. ¡Necesitas 20! Haz movimientos cortos y rápidos.');
+      }
+      $('ya').onclick = () => {
+        base = golpes; inicio = performance.now(); $('ya').disabled = true;
+        const est = $('estado'); est.className = 'estado';
+        t = setInterval(() => {
+          const s = Math.max(0, 10 - (performance.now() - inicio) / 1000);
+          $('tiempo').textContent = s.toFixed(1).replace('.', ',') + ' s';
+          $('cuenta').textContent = golpes - base;
+          if (s <= 0) fin();
+        }, 50);
+      };
+      if ($('dGolpe')) $('dGolpe').onclick = () => { golpes++; };
+      limpiar = () => { if (t) clearInterval(t); };
+    },
+
+    sonido() {
+      $('zona').innerHTML = '<div class="vumetro"><div class="tapa" id="tapa" style="width:100%"></div><div class="umbral"></div></div>' +
+        '<div class="lectura" id="nivelSonido">—</div><div class="peq" id="pista">Nivel de sonido (escala de 0 a 100, aproximada)</div>' +
+        '<button class="accion" id="activar">🎤 Activar el micrófono</button><div class="peq" id="record"></div>';
+      let ctx = null, flujo = null, raf = 0, desde = 0, max = 0;
+      const UMBRAL = 35;
+      function etiqueta(v) { return v < 35 ? '🤫 Silencio' : v < 55 ? '🗣️ Conversación' : v < 70 ? '📢 Mucho ruido' : '🙉 ¡Griterío!'; }
+      $('activar').onclick = async () => {
+        try {
+          flujo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        } catch (e) { error('🔐 No hay permiso para usar el micrófono. Puedes darlo en los ajustes del navegador. ¡Fíjate: el sistema protege tu micrófono!'); return; }
+        $('activar').classList.add('oculto');
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const fuente = ctx.createMediaStreamSource(flujo);
+        const an = ctx.createAnalyser(); an.fftSize = 2048; fuente.connect(an);
+        const datos = new Float32Array(an.fftSize);
+        let suave = 0;
+        function bucle() {
+          an.getFloatTimeDomainData(datos);
+          let s = 0; for (let i = 0; i < datos.length; i++) s += datos[i] * datos[i];
+          const rms = Math.sqrt(s / datos.length) || 1e-8;
+          const v = Math.max(0, Math.min(100, 20 * Math.log10(rms) + 90));
+          suave = suave * 0.8 + v * 0.2;
+          max = Math.max(max, suave);
+          $('tapa').style.width = (100 - suave) + '%';
+          $('nivelSonido').textContent = Math.round(suave) + ' · ' + etiqueta(suave);
+          $('record').textContent = 'Récord de ruido de esta sesión: ' + Math.round(max);
+          if (suave < UMBRAL) {
+            if (!desde) desde = performance.now();
+            const t = (performance.now() - desde) / 1000;
+            $('pista').textContent = t < 5 ? 'Shhh… ' + (5 - t).toFixed(1) + ' s' : '¡Silencio de biblioteca!';
+            if (t >= 5) conseguir('sonido', 'El micrófono mide la intensidad del sonido. Las apps de mensajería lo usan para los audios.');
+          } else { desde = 0; $('pista').textContent = 'Nivel de sonido (escala de 0 a 100, aproximada)'; }
+          raf = requestAnimationFrame(bucle);
+        }
+        bucle();
+      };
+      limpiar = () => { cancelAnimationFrame(raf); if (flujo) flujo.getTracks().forEach(t => t.stop()); if (ctx) ctx.close(); };
+    },
+
+    gps() {
+      $('zona').innerHTML = '<div class="radar"><div class="circulo" id="circulo" style="width:200px;height:200px"></div><div class="yo"></div></div>' +
+        '<div class="lectura" id="precision">—</div><div class="peq" id="pista">Error de la posición: cuanto más pequeño, mejor</div>' +
+        '<button class="accion" id="buscar">📍 Buscar mi posición</button><div class="peq" id="record"></div>';
+      let vigia = null, mejor = Infinity, lecturas = 0;
+      $('buscar').onclick = () => {
+        if (!navigator.geolocation) { error('Este navegador no permite usar la ubicación.'); return; }
+        $('buscar').classList.add('oculto');
+        $('pista').textContent = 'Buscando… puede tardar un poco la primera vez';
+        vigia = navigator.geolocation.watchPosition(p => {
+          lecturas++;
+          const m = p.coords.accuracy;
+          mejor = Math.min(mejor, m);
+          $('precision').textContent = '± ' + Math.round(m) + ' m';
+          const px = Math.max(16, Math.min(210, 16 + Math.sqrt(m) * 12));
+          $('circulo').style.width = $('circulo').style.height = px + 'px';
+          $('pista').textContent = m <= 20 ? '¡Te tiene localizado/a!' : m <= 100 ? 'Casi: acércate a una ventana o sal al patio' : 'Muy impreciso: dentro del edificio usa la Wi-Fi, no los satélites';
+          $('record').textContent = 'Mejor precisión: ± ' + Math.round(mejor) + ' m · lecturas: ' + lecturas;
+          if (m <= 20) conseguir('gps', 'El GPS recibe señales de satélites. Dentro de un edificio el móvil se ayuda de las redes Wi-Fi cercanas.');
+        }, e => {
+          error(e.code === 1 ? '🔐 Has denegado el permiso de ubicación. ¡Bien visto si no te fiabas! Para este reto tienes que permitirlo (puedes quitarlo después).' : 'No se ha podido obtener la posición. Comprueba que la ubicación del móvil está activada.');
+          $('buscar').classList.remove('oculto');
+        }, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+      };
+      limpiar = () => { if (vigia != null) navigator.geolocation.clearWatch(vigia); };
+    }
+  };
+
+  // ---------- arranque
+  if (!window.isSecureContext) $('avisoSeguro').classList.remove('oculto');
+
+  $('pestanas').innerHTML = RETOS.map(r => '<button data-id="' + r.id + '"><span class="ico">' + r.ico + '</span>' + r.nombre + '</button>').join('');
+  $('pestanas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) abrir(b.dataset.id); });
+
+  $('empezar').onclick = async () => {
+    await pedirMovimiento();
+    $('inicio').classList.add('oculto');
+    $('juego').classList.remove('oculto');
+    abrir('nivel');
+    setTimeout(() => {
+      if (!mov.real) { modoDemo = true; $('avisoDemo').classList.remove('oculto'); if (actual === 'nivel' || actual === 'brujula' || actual === 'agitar') abrir(actual); }
+    }, 1500);
+  };
+  actualizarMarcador();
+})();
+</script>
+</body>
+</html>
