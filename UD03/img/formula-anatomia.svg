@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="360" viewBox="0 0 950 360" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Las partes de una fórmula</title>
+  <rect width="950" height="360" rx="16" fill="#FFFDF7"/>
+
+  <!-- Barra de fórmulas -->
+  <rect x="30" y="30" width="600" height="56" rx="8" fill="#ECEFF1"/>
+  <rect x="42" y="42" width="70" height="32" rx="4" fill="#FFFFFF" stroke="#B0BEC5"/>
+  <text x="77" y="64" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">D5</text>
+  <text x="125" y="64" font-size="17" font-style="italic" fill="#546E7A">fx</text>
+  <rect x="155" y="42" width="465" height="32" rx="4" fill="#FFFFFF" stroke="#B0BEC5"/>
+  <g font-size="26" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">
+    <text x="170" y="68" fill="#E65100">=</text>
+    <text x="196" y="68" fill="#1E88E5">B5</text>
+    <text x="236" y="68" fill="#263238">*</text>
+    <text x="260" y="68" fill="#2E7D32">C5</text>
+  </g>
+
+  <!-- Hoja -->
+  <g transform="translate(30 130)">
+    <rect width="600" height="120" fill="#FFFFFF" stroke="#90A4AE"/>
+    <rect width="40" height="120" fill="#ECEFF1"/>
+    <rect width="600" height="36" fill="#ECEFF1"/>
+    <g font-size="15" font-weight="700" fill="#546E7A" text-anchor="middle">
+      <text x="135" y="24">A</text><text x="295" y="24">B</text><text x="420" y="24">C</text><text x="540" y="24">D</text>
+      <text x="20" y="64">4</text><text x="20" y="106">5</text>
+    </g>
+    <path d="M40 36 V120 M230 36 V120 M360 36 V120 M480 36 V120 M0 78 H600" stroke="#CFD8DC"/>
+    <g font-size="16" fill="#263238">
+      <text x="50" y="64" font-weight="700">Producto</text><text x="350" y="64" font-weight="700" text-anchor="end">Precio</text>
+      <text x="470" y="64" font-weight="700" text-anchor="end">Cantidad</text><text x="590" y="64" font-weight="700" text-anchor="end">Total</text>
+      <text x="50" y="106">Pan de barra</text><text x="350" y="106" text-anchor="end">0,95</text><text x="470" y="106" text-anchor="end">2</text>
+      <text x="590" y="106" text-anchor="end" font-weight="700">1,90</text>
+    </g>
+    <rect x="230" y="78" width="130" height="42" fill="#1E88E5" fill-opacity="0.12" stroke="#1E88E5" stroke-width="3"/>
+    <rect x="360" y="78" width="120" height="42" fill="#2E7D32" fill-opacity="0.12" stroke="#2E7D32" stroke-width="3"/>
+    <rect x="480" y="78" width="120" height="42" fill="none" stroke="#E65100" stroke-width="3"/>
+  </g>
+  <!-- flechas de las referencias -->
+  <path d="M215 76 C 215 120, 290 120, 290 205" stroke="#1E88E5" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+  <path d="M278 76 C 278 110, 420 110, 420 205" stroke="#2E7D32" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+
+  <text x="330" y="290" font-size="16" fill="#263238" text-anchor="middle">En la <tspan font-weight="700">celda</tspan> ves el resultado. En la <tspan font-weight="700">barra</tspan>, la fórmula.</text>
+  <text x="330" y="318" font-size="16" fill="#263238" text-anchor="middle">Si cambias el precio, el total <tspan font-weight="700">cambia solo</tspan>.</text>
+
+  <!-- Leyenda -->
+  <g font-size="16" fill="#263238">
+    <circle cx="680" cy="70" r="16" fill="#E65100"/><text x="680" y="77" font-size="20" font-weight="700" fill="#FFF" text-anchor="middle">=</text>
+    <text x="708" y="66" font-weight="700">Empieza siempre por =</text>
+    <text x="708" y="86" font-size="14" fill="#546E7A">Así sabe que tiene que calcular</text>
+
+    <rect x="664" y="125" width="32" height="32" rx="6" fill="#1E88E5"/>
+    <text x="680" y="147" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">B5</text>
+    <text x="708" y="138" font-weight="700">Referencias: B5 y C5</text>
+    <text x="708" y="158" font-size="14" fill="#546E7A">La dirección de la celda con el dato</text>
+
+    <circle cx="680" cy="210" r="16" fill="#263238"/><text x="680" y="218" font-size="22" font-weight="700" fill="#FFF" text-anchor="middle">*</text>
+    <text x="708" y="206" font-weight="700">Operador</text>
+    <text x="708" y="226" font-size="14" fill="#546E7A">* multiplica · / divide</text>
+  </g>
+</svg>

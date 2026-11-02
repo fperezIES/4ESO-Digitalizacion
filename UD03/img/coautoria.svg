@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="360" viewBox="0 0 950 360" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Trabajar en equipo con Excel en la web</title>
+  <rect width="950" height="360" rx="16" fill="#FFFDF7"/>
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E65100"/></marker>
+  </defs>
+
+  <!-- 1 -->
+  <g transform="translate(25 30)">
+    <circle cx="20" cy="20" r="18" fill="#E65100"/><text x="20" y="27" font-size="18" font-weight="700" fill="#FFF" text-anchor="middle">1</text>
+    <text x="48" y="27" font-size="17" font-weight="700" fill="#263238">Súbelo</text>
+    <path d="M40 120 a30 30 0 0 1 10 -58 a40 40 0 0 1 76 8 a26 26 0 0 1 14 50 Z" fill="#1E88E5"/>
+    <path d="M92 132 V88 M78 102 L92 88 L106 102" stroke="#FFF" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="92" y="170" font-size="14" fill="#263238" text-anchor="middle">a tu <tspan font-weight="700">OneDrive</tspan></text>
+    <text x="92" y="190" font-size="13" fill="#546E7A" text-anchor="middle">(una sola persona)</text>
+  </g>
+  <path d="M200 120 H240" stroke="#E65100" stroke-width="3" marker-end="url(#fl)"/>
+
+  <!-- 2 -->
+  <g transform="translate(250 30)">
+    <circle cx="20" cy="20" r="18" fill="#E65100"/><text x="20" y="27" font-size="18" font-weight="700" fill="#FFF" text-anchor="middle">2</text>
+    <text x="48" y="27" font-size="17" font-weight="700" fill="#263238">Compártelo</text>
+    <rect x="20" y="60" width="160" height="40" rx="8" fill="#107C41"/>
+    <text x="100" y="86" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">Compartir</text>
+    <rect x="20" y="108" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#90A4AE"/>
+    <text x="30" y="130" font-size="13" fill="#263238">Puede editar ▾</text>
+    <text x="100" y="170" font-size="14" fill="#263238" text-anchor="middle">con tu <tspan font-weight="700">grupo</tspan></text>
+    <text x="100" y="190" font-size="13" fill="#546E7A" text-anchor="middle">cuentas del centro</text>
+  </g>
+  <path d="M440 120 H480" stroke="#E65100" stroke-width="3" marker-end="url(#fl)"/>
+
+  <!-- 3 -->
+  <g transform="translate(490 30)">
+    <circle cx="20" cy="20" r="18" fill="#E65100"/><text x="20" y="27" font-size="18" font-weight="700" fill="#FFF" text-anchor="middle">3</text>
+    <text x="48" y="27" font-size="17" font-weight="700" fill="#263238">Todos a la vez</text>
+    <rect x="10" y="55" width="190" height="95" fill="#FFFFFF" stroke="#CFD8DC"/>
+    <path d="M10 79 H200 M10 103 H200 M10 127 H200 M80 55 V150 M140 55 V150" stroke="#E0E0E0"/>
+    <rect x="10" y="79" width="70" height="24" fill="none" stroke="#8E24AA" stroke-width="2.5"/>
+    <rect x="80" y="103" width="60" height="24" fill="none" stroke="#1E88E5" stroke-width="2.5"/>
+    <rect x="140" y="127" width="60" height="23" fill="none" stroke="#43A047" stroke-width="2.5"/>
+    <g font-size="11" font-weight="700" fill="#FFF" text-anchor="middle">
+      <circle cx="40" cy="175" r="13" fill="#8E24AA"/><text x="40" y="179">LM</text>
+      <circle cx="75" cy="175" r="13" fill="#1E88E5"/><text x="75" y="179">PG</text>
+      <circle cx="110" cy="175" r="13" fill="#43A047"/><text x="110" y="179">AR</text>
+      <circle cx="145" cy="175" r="13" fill="#E65100"/><text x="145" y="179">TÚ</text>
+    </g>
+    <text x="105" y="208" font-size="13" fill="#546E7A" text-anchor="middle">cada uno en su hoja</text>
+  </g>
+  <path d="M700 120 H740" stroke="#E65100" stroke-width="3" marker-end="url(#fl)"/>
+
+  <!-- 4 -->
+  <g transform="translate(750 30)">
+    <circle cx="20" cy="20" r="18" fill="#E65100"/><text x="20" y="27" font-size="18" font-weight="700" fill="#FFF" text-anchor="middle">4</text>
+    <text x="48" y="27" font-size="17" font-weight="700" fill="#263238">Revisa</text>
+    <path d="M20 60 h120 a8 8 0 0 1 8 8 v40 a8 8 0 0 1 -8 8 h-80 l-18 16 v-16 h-22 a8 8 0 0 1 -8 -8 v-40 a8 8 0 0 1 8 -8 Z" fill="#FFF8E1" stroke="#FFB300"/>
+    <text x="30" y="84" font-size="13" fill="#263238">@Pablo, ¿el bus</text>
+    <text x="30" y="102" font-size="13" fill="#263238">incluye el peaje?</text>
+    <circle cx="40" cy="168" r="18" fill="none" stroke="#546E7A" stroke-width="3"/>
+    <path d="M40 156 V168 L49 174" stroke="#546E7A" stroke-width="3" fill="none"/>
+    <text x="68" y="166" font-size="13" fill="#263238">Historial</text>
+    <text x="68" y="182" font-size="13" fill="#263238">de versiones</text>
+  </g>
+
+  <!-- Pie -->
+  <rect x="25" y="268" width="900" height="70" rx="12" fill="#FFF3E0" stroke="#FFB300"/>
+  <text x="45" y="298" font-size="15" fill="#263238"><tspan font-weight="700">Comentarios</tspan>: clic derecho → <tspan font-style="italic">Nuevo comentario</tspan>. Con <tspan font-weight="700">@nombre</tspan>, a esa persona le llega un aviso.</text>
+  <text x="45" y="322" font-size="15" fill="#263238"><tspan font-weight="700">Historial</tspan>: <tspan font-style="italic">Archivo → Información → Historial de versiones</tspan>. Se ve quién cambió qué y se puede volver atrás.</text>
+</svg>

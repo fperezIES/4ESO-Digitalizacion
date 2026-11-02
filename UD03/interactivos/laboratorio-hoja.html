@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de la hoja de cálculo</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A;
+    --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE; --acento: #E65100;
+    --azul: #1E88E5; --morado: #6A1B9A; --rejilla: #CFD8DC; --cabecera: #ECEFF1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 920px; margin: 0 auto; padding: 14px 16px 24px; }
+  h1 { font-size: 21px; margin: 0 0 10px; }
+  .modos { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .modos a { text-decoration: none; border: 2px solid var(--borde); background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; color: var(--texto); }
+  .modos a[aria-current="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .marcador { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--suave); font-weight: 700; flex-wrap: wrap; }
+  .puntos span { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--cabecera); margin-left: 3px; vertical-align: middle; }
+  .puntos span.ok { background: var(--ok); } .puntos span.mal { background: var(--mal); } .puntos span.ya { outline: 2px solid var(--acento); }
+  .reto { background: #fff; border: 2px solid var(--borde); border-radius: 14px; padding: 12px 14px; font-size: 18px; line-height: 1.4; margin-bottom: 12px; }
+  .reto .pista { display: block; font-size: 14px; color: var(--suave); margin-top: 4px; }
+  code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  code { background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px; }
+  .tabla-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.hoja { border-collapse: collapse; background: #fff; font-size: 15px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  table.hoja th, table.hoja td { border: 1px solid var(--rejilla); height: 38px; padding: 0 8px; white-space: nowrap; }
+  table.hoja th { background: var(--cabecera); color: var(--suave); font-weight: 700; text-align: center; min-width: 34px; }
+  table.hoja td { min-width: 92px; }
+  table.hoja td.num { text-align: right; }
+  table.hoja td.cab { font-weight: 700; background: #FFE0B2; }
+  table.hoja td.sel { background: #FFE0B2 !important; box-shadow: inset 0 0 0 3px var(--acento); }
+  table.hoja td.marca { box-shadow: inset 0 0 0 3px var(--azul); background: #E3F2FD; }
+  table.hoja td.objetivo { box-shadow: inset 0 0 0 3px var(--acento); background: #FFF3E0; font-weight: 700; color: var(--acento); text-align: center; }
+  table.hoja td.bien { box-shadow: inset 0 0 0 3px var(--ok); background: var(--ok-fondo); }
+  table.hoja td.ref1 { box-shadow: inset 0 0 0 3px #1E88E5; } table.hoja td.ref2 { box-shadow: inset 0 0 0 3px #43A047; }
+  table.hoja td.ref3 { box-shadow: inset 0 0 0 3px #8E24AA; } table.hoja td.ref4 { box-shadow: inset 0 0 0 3px #F4511E; }
+  .modo-celdas table.hoja td { cursor: pointer; }
+  .barra { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--rejilla); border-radius: 10px; padding: 6px 10px; margin: 10px 0; flex-wrap: wrap; }
+  .barra .nombre { font-weight: 700; background: var(--cabecera); padding: 4px 10px; border-radius: 6px; }
+  .barra .fx { font-style: italic; color: var(--suave); }
+  .barra input { flex: 1; min-width: 150px; font: 18px ui-monospace, Menlo, Consolas, monospace; border: 0; outline: none; padding: 6px 4px; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; padding: 8px 16px; font-weight: 700; border: 2px solid var(--borde); background: #fff; color: var(--texto); }
+  button.principal { background: var(--acento); border-color: var(--acento); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .opciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .mensaje { margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-size: 16px; line-height: 1.45; background: var(--tarjeta); border: 2px solid var(--borde); min-height: 48px; }
+  .mensaje.ok { background: var(--ok-fondo); border-color: var(--ok); }
+  .mensaje.mal { background: var(--mal-fondo); border-color: var(--mal); }
+  .acciones { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tarjeta-oferta { display: flex; gap: 16px; align-items: stretch; flex-wrap: wrap; }
+  .etiqueta { background: #263238; color: #fff; border-radius: 14px; padding: 14px 18px; min-width: 210px; transform: rotate(-2deg); }
+  .etiqueta .producto { font-size: 15px; opacity: .85; }
+  .etiqueta .antes { text-decoration: line-through; opacity: .8; font-size: 18px; }
+  .etiqueta .dto { color: #FFD54F; font-size: 30px; font-weight: 800; }
+  .historial { background: #E3F2FD; border-radius: 14px; padding: 14px 18px; min-width: 200px; }
+  .historial b { font-size: 22px; color: #1565C0; }
+  .campo { margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 17px; }
+  .campo input { font: 18px ui-monospace, Menlo, Consolas, monospace; width: 130px; padding: 6px 8px; border: 2px solid var(--rejilla); border-radius: 8px; }
+  .final { text-align: center; padding: 26px 10px; background: #fff; border: 2px solid var(--borde); border-radius: 14px; }
+  .final .grande { font-size: 44px; font-weight: 800; color: var(--acento); }
+  @media (max-width: 520px) { .reto { font-size: 16px; } table.hoja td { min-width: 70px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Laboratorio de la hoja de cálculo</h1>
+  <nav class="modos" aria-label="Modo">
+    <a href="#celdas" data-m="celdas">1. Caza la celda</a>
+    <a href="#formulas" data-m="formulas">2. Escribe la fórmula</a>
+    <a href="#porcentajes" data-m="porcentajes">3. ¿Ganga o trampa?</a>
+    <a href="#funciones" data-m="funciones">4. Funciones</a>
+    <a href="#si" data-m="si">5. La función SI</a>
+    <a href="#graficos" data-m="graficos">6. ¿Qué gráfico?</a>
+  </nav>
+  <div class="marcador"><span id="progreso"></span><span class="puntos" id="puntos"></span></div>
+  <div id="zona"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  const zona = document.getElementById('zona');
+  const progreso = document.getElementById('progreso');
+  const puntosEl = document.getElementById('puntos');
+  const LETRAS = 'ABCDEFGHIJ';
+
+  // ---------- utilidades ----------
+  const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const barajar = (l) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = azar(0, i); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const num = (x, d) => {
+    if (d === undefined) d = Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 2;
+    return x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+  };
+  const eur = (x) => num(x, 2) + ' €';
+  const pct = (x) => num(x * 100, Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 ? 0 : 1) + ' %';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ref = (c, f) => LETRAS[c] + (f + 1);
+  const leerNum = (t) => { t = String(t).trim().replace(/\s|€/g, ''); if (!/^-?\d+([.,]\d+)?$/.test(t)) return NaN; return parseFloat(t.replace(',', '.')); };
+
+  let estado = null;  // { retos, i, resultados }
+
+  function marcador() {
+    progreso.textContent = estado.i < estado.retos.length ? `Reto ${estado.i + 1} de ${estado.retos.length}` : 'Terminado';
+    puntosEl.innerHTML = estado.retos.map((_, k) => {
+      const r = estado.resultados[k];
+      return `<span class="${r === true ? 'ok' : r === false ? 'mal' : ''}${k === estado.i ? ' ya' : ''}"></span>`;
+    }).join('');
+  }
+
+  function mensaje(html, tipo) {
+    const m = document.getElementById('mensaje');
+    m.className = 'mensaje' + (tipo ? ' ' + tipo : '');
+    m.innerHTML = html;
+  }
+
+  function botonSiguiente() {
+    const a = document.getElementById('acciones');
+    a.innerHTML = '';
+    const b = document.createElement('button');
+    b.className = 'principal';
+    b.textContent = estado.i + 1 < estado.retos.length ? 'Siguiente reto →' : 'Ver resultado';
+    b.onclick = () => { estado.i++; pintar(); };
+    a.appendChild(b);
+    b.focus();
+  }
+
+  function resultado(ok) {
+    if (estado.resultados[estado.i] === undefined) estado.resultados[estado.i] = ok;
+    marcador();
+  }
+
+  function pantallaFinal() {
+    const bien = estado.resultados.filter((r) => r === true).length;
+    const n = estado.retos.length;
+    const frase = bien === n ? '¡Perfecto!' : bien >= n * 0.7 ? '¡Muy bien!' : 'Repite para mejorar';
+    zona.innerHTML = `<div class="final"><div class="grande">${bien} de ${n}</div>
+      <p style="font-size:20px;font-weight:700">${frase}</p>
+      <p>Los retos cambian cada vez que juegas.</p>
+      <button class="principal" id="otra">Jugar otra vez</button></div>`;
+    document.getElementById('otra').onclick = () => iniciar(modoActual());
+  }
+
+  // ---------- tabla ----------
+  function tabla(datos, ncol, nfil, opts) {
+    opts = opts || {};
+    let h = '<div class="tabla-wrap"><table class="hoja"><tr><th></th>';
+    for (let c = 0; c < ncol; c++) h += `<th>${LETRAS[c]}</th>`;
+    h += '</tr>';
+    for (let f = 0; f < nfil; f++) {
+      h += `<tr><th>${f + 1}</th>`;
+      for (let c = 0; c < ncol; c++) {
+        const r = ref(c, f);
+        const d = datos[r];
+        let txt = '', cls = '';
+        if (d !== undefined) {
+          if (typeof d === 'object') {
+            txt = d.v === undefined ? '' : (d.fmt === 'eur' ? eur(d.v) : d.fmt === 'pct' ? pct(d.v) : typeof d.v === 'number' ? num(d.v) : esc(d.v));
+            if (typeof d.v === 'number') cls += ' num';
+            if (d.cab) cls += ' cab';
+          } else { txt = esc(d); }
+        }
+        if (opts.objetivo === r) { cls += ' objetivo'; txt = '?'; }
+        h += `<td data-r="${r}" data-c="${c}" data-f="${f}" class="${cls.trim()}">${txt}</td>`;
+      }
+      h += '</tr>';
+    }
+    return h + '</table></div>';
+  }
+
+  // ---------- 1. Caza la celda ----------
+  const HORARIO = {
+    cols: ['', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'],
+    horas: ['8:00', '8:55', '9:50', '11:15', '12:10', '13:05'],
+    clases: [
+      ['Lengua', 'Inglés', 'Historia', 'Matemáticas', 'Digitalización'],
+      ['Matemáticas', 'Lengua', 'Inglés', 'Historia', 'Ed. Física'],
+      ['Inglés', 'Digitalización', 'Lengua', 'Música', 'Matemáticas'],
+      ['Historia', 'Matemáticas', 'Ed. Física', 'Lengua', 'Inglés'],
+      ['Latín', 'Historia', 'Matemáticas', 'Inglés', 'Lengua'],
+      ['Tutoría', 'Latín', 'Digitalización', 'Latín', 'Historia'],
+    ],
+  };
+  function datosHorario() {
+    const d = {};
+    HORARIO.cols.forEach((t, c) => { d[ref(c, 0)] = { v: t || 'Hora', cab: true }; });
+    HORARIO.horas.forEach((t, f) => {
+      d[ref(0, f + 1)] = { v: t, cab: true };
+      HORARIO.clases[f].forEach((cl, c) => { d[ref(c + 1, f + 1)] = { v: cl }; });
+    });
+    return d;
+  }
+  function retosCeldas() {
+    const r = [];
+    const celdaAzar = () => ref(azar(1, 5), azar(1, 6));
+    for (let k = 0; k < 2; k++) {
+      const x = celdaAzar();
+      r.push({ tipo: 'celda', texto: `Haz clic en la celda <code>${x}</code>`, pista: 'Primero la letra (columna), después el número (fila).', sol: x + ':' + x });
+    }
+    for (let k = 0; k < 2; k++) {
+      const c1 = azar(1, 4), c2 = k === 0 ? c1 : azar(c1 + 1, 5), f1 = azar(1, 4), f2 = azar(f1 + 1, 6);
+      const a = ref(c1, f1), b = ref(c2, f2);
+      r.push({ tipo: 'rango', texto: `Selecciona el rango <code>${a}:${b}</code>`, pista: 'Pulsa en la primera celda y arrastra hasta la última sin soltar.', sol: a + ':' + b });
+    }
+    for (let k = 0; k < 2; k++) {
+      const c = azar(1, 5), f = azar(1, 6);
+      r.push({ tipo: 'buscar', texto: `¿En qué celda está la clase del <b>${HORARIO.cols[c].toLowerCase()}</b> a las <b>${HORARIO.horas[f - 1]}</b>? Haz clic en ella.`, pista: 'Busca la columna del día y la fila de la hora.', sol: ref(c, f) + ':' + ref(c, f) });
+    }
+    for (let k = 0; k < 2; k++) {
+      const x = celdaAzar();
+      const m = x.match(/([A-Z])(\d+)/);
+      const otros = barajar([`${m[2]}${m[1]}`, `${m[1]}${+m[2] + 1}`, `${LETRAS[(LETRAS.indexOf(m[1]) % 5) + 1]}${m[2]}`]).filter((o) => o !== x).slice(0, 2);
+      r.push({ tipo: 'nombre', texto: '¿Cómo se llama la celda marcada en azul?', marca: x, opciones: barajar([x].concat(otros)), sol: x });
+    }
+    return barajar(r);
+  }
+  function pintarCeldas(reto) {
+    zona.className = 'modo-celdas';
+    zona.innerHTML = `<div class="reto">${reto.texto}${reto.pista ? `<span class="pista">${reto.pista}</span>` : ''}</div>
+      ${tabla(datosHorario(), 6, 7)}
+      <div class="opciones" id="opciones"></div>
+      <div class="mensaje" id="mensaje" role="status" aria-live="polite">Selecciona en la hoja.</div>
+      <div class="acciones" id="acciones"></div>`;
+    const tab = zona.querySelector('table');
+    const celdas = [...tab.querySelectorAll('td')];
+    let ini = null, fin = null, pulsando = false, hecho = false;
+    const pintarSel = () => {
+      celdas.forEach((td) => {
+        const c = +td.dataset.c, f = +td.dataset.f;
+        const dentro = ini && c >= Math.min(ini.c, fin.c) && c <= Math.max(ini.c, fin.c) && f >= Math.min(ini.f, fin.f) && f <= Math.max(ini.f, fin.f);
+        td.classList.toggle('sel', !!dentro);
+      });
+    };
+    const evaluar = () => {
+      if (hecho) return;
+      const a = ref(Math.min(ini.c, fin.c), Math.min(ini.f, fin.f)), b = ref(Math.max(ini.c, fin.c), Math.max(ini.f, fin.f));
+      const elegido = a + ':' + b;
+      const nombre = a === b ? a : elegido;
+      if (elegido === reto.sol) {
+        hecho = true;
+        resultado(true);
+        mensaje(`✔ ¡Bien! Has seleccionado <code>${nombre}</code>.`, 'ok');
+        botonSiguiente();
+      } else {
+        resultado(false);
+        mensaje(`✘ Has seleccionado <code>${nombre}</code>. Inténtalo otra vez.`, 'mal');
+      }
+    };
+    if (reto.tipo === 'nombre') {
+      tab.querySelector(`td[data-r="${reto.marca}"]`).classList.add('marca');
+      mensaje('Elige una respuesta.');
+      const op = document.getElementById('opciones');
+      reto.opciones.forEach((o) => {
+        const b = document.createElement('button');
+        b.textContent = o;
+        b.className = 'mono';
+        b.onclick = () => {
+          if (hecho) return;
+          if (o === reto.sol) { hecho = true; resultado(true); mensaje(`✔ ¡Bien! Columna ${o[0]}, fila ${o.slice(1)}.`, 'ok'); botonSiguiente(); }
+          else { resultado(false); mensaje(`✘ No es ${o}. Recuerda: primero la letra de la columna y después el número de la fila.`, 'mal'); }
+        };
+        op.appendChild(b);
+      });
+      return;
+    }
+    const celdaDe = (e) => {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      return el && el.closest ? el.closest('td') : null;
+    };
+    tab.addEventListener('pointerdown', (e) => {
+      const td = celdaDe(e);
+      if (!td || hecho) return;
+      e.preventDefault();
+      if (e.shiftKey && ini) { fin = { c: +td.dataset.c, f: +td.dataset.f }; pintarSel(); evaluar(); return; }
+      pulsando = true;
+      ini = fin = { c: +td.dataset.c, f: +td.dataset.f };
+      pintarSel();
+    });
+    tab.addEventListener('pointermove', (e) => {
+      if (!pulsando) return;
+      const td = celdaDe(e);
+      if (td) { fin = { c: +td.dataset.c, f: +td.dataset.f }; pintarSel(); }
+    });
+    const soltar = () => { if (pulsando) { pulsando = false; evaluar(); } };
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+  }
+
+  // ---------- motor de fórmulas ----------
+  // Admite números, texto entre comillas, + - * / ^ %, & (unir), comparaciones y las funciones de la unidad.
+  const FUNCIONES = {
+    SUMA: 'SUMA', SUM: 'SUMA', PROMEDIO: 'PROMEDIO', AVERAGE: 'PROMEDIO', MAX: 'MAX', MIN: 'MIN', CONTAR: 'CONTAR', COUNT: 'CONTAR',
+    CONTARA: 'CONTARA', COUNTA: 'CONTARA', REDONDEAR: 'REDONDEAR', ROUND: 'REDONDEAR', SI: 'SI', IF: 'SI',
+    'CONTAR.SI': 'CONTAR.SI', COUNTIF: 'CONTAR.SI', 'SUMAR.SI': 'SUMAR.SI', SUMIF: 'SUMAR.SI',
+  };
+  const esTexto = (v) => typeof v === 'string';
+  function cumple(v, criterio) {
+    // Criterio de CONTAR.SI / SUMAR.SI: "Sí", ">4", 5...
+    if (typeof criterio === 'number') return v === criterio;
+    const m = String(criterio).match(/^(<=|>=|<>|<|>|=)?(.*)$/);
+    const op = m[1] || '=', dato = m[2];
+    const n = leerNum(dato);
+    if (!isNaN(n) && typeof v === 'number') {
+      return { '=': v === n, '<>': v !== n, '<': v < n, '>': v > n, '<=': v <= n, '>=': v >= n }[op];
+    }
+    const a = String(v === undefined ? '' : v).toLowerCase(), b = dato.toLowerCase();
+    return op === '<>' ? a !== b : op === '=' ? a === b : false;
+  }
+  function evaluarFormula(texto, valores) {
+    // Devuelve { v, refs } o lanza Error con un mensaje para el alumno.
+    let s = texto.trim();
+    if (!s.startsWith('=')) throw new Error('Una fórmula siempre empieza por <code>=</code>.');
+    s = s.slice(1);
+    if (/\d\.\d/.test(s.replace(/"[^"]*"/g, ''))) throw new Error('En español, los decimales llevan <b>coma</b>: <code>0,95</code>.');
+    const toks = [];
+    const re = /\s*(?:("[^"]*")|([A-Za-z]+\d+)(?::([A-Za-z]+\d+))?|(\d+(?:,\d+)?)|([A-Za-zÁÉÍÓÚáéíóúÑñ.]+)\s*\(|(<=|>=|<>|[-+*/^();%&<>=])|([A-Za-zÁÉÍÓÚáéíóúÑñ]+))/y;
+    let pos = 0;
+    while (pos < s.length) {
+      if (/^\s*$/.test(s.slice(pos))) break;
+      re.lastIndex = pos;
+      const m = re.exec(s);
+      if (!m && /^\s*,/.test(s.slice(pos))) throw new Error('Separa los datos de la función con <b>punto y coma</b> <code>;</code>. La coma es para los decimales.');
+      if (!m) throw new Error(`No entiendo <code>${esc(s.slice(pos))}</code>. Revisa lo que has escrito.`);
+      pos = re.lastIndex;
+      if (m[1]) toks.push({ t: 'txt', v: m[1].slice(1, -1) });
+      else if (m[2]) toks.push({ t: m[3] ? 'rango' : 'ref', a: m[2].toUpperCase(), b: m[3] && m[3].toUpperCase() });
+      else if (m[4]) toks.push({ t: 'num', v: parseFloat(m[4].replace(',', '.')) });
+      else if (m[5]) toks.push({ t: 'fun', n: m[5].toUpperCase() });
+      else if (m[6]) toks.push({ t: 'op', v: m[6] });
+      else throw new Error(`<code>${esc(m[7])}</code> no es una celda ni una función. Si es un texto, escríbelo entre comillas: <code>"${esc(m[7])}"</code> (la hoja mostraría <code>#¿NOMBRE?</code>).`);
+    }
+    if (/"/.test(s.replace(/"[^"]*"/g, ''))) throw new Error('Falta cerrar unas comillas <code>"</code>.');
+    let i = 0;
+    const refs = [];
+    const ver = () => toks[i];
+    const es = (v) => toks[i] && toks[i].t === 'op' && toks[i].v === v;
+    const leer = (r) => {
+      if (!refs.includes(r)) refs.push(r);
+      return valores[r];
+    };
+    const numero = (v, donde) => {
+      if (typeof v === 'number') return v;
+      if (v === undefined || v === '') throw new Error(`${donde ? `<code>${donde}</code>` : 'Una celda'} está vacía.`);
+      throw new Error(`Intentas calcular con un texto (<code>${esc(v)}</code>). Revisa las celdas que usas.`);
+    };
+    const celdasDe = (a, b) => {
+      const ca = LETRAS.indexOf(a[0]), fa = +a.slice(1), cb = LETRAS.indexOf(b[0]), fb = +b.slice(1);
+      const l = [];
+      for (let c = Math.min(ca, cb); c <= Math.max(ca, cb); c++) for (let f = Math.min(fa, fb); f <= Math.max(fa, fb); f++) l.push(LETRAS[c] + f);
+      return l;
+    };
+    function comparar() {
+      let v = unir();
+      while (['=', '<>', '<', '>', '<=', '>='].some(es)) {
+        const o = toks[i++].v, w = unir();
+        let a = v, b = w;
+        if (esTexto(a) || esTexto(b)) { a = String(a).toLowerCase(); b = String(b).toLowerCase(); }
+        v = { '=': a === b, '<>': a !== b, '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b }[o];
+      }
+      return v;
+    }
+    function unir() { let v = expr(); while (es('&')) { i++; v = String(v) + String(expr()); } return v; }
+    function expr() {
+      let v = term();
+      while (es('+') || es('-')) { const o = toks[i++].v; const w = numero(term()); v = numero(v); v = o === '+' ? v + w : v - w; }
+      return v;
+    }
+    function term() {
+      let v = pot();
+      while (es('*') || es('/')) {
+        const o = toks[i++].v; const w = numero(pot()); v = numero(v);
+        if (o === '/' && w === 0) throw new Error('Divides entre cero: la hoja mostraría <code>#DIV/0!</code>.');
+        v = o === '*' ? v * w : v / w;
+      }
+      return v;
+    }
+    function pot() { let v = unario(); if (es('^')) { i++; v = Math.pow(numero(v), numero(pot())); } return v; }
+    function unario() {
+      if (es('-')) { i++; return -numero(unario()); }
+      if (es('+')) { i++; return unario(); }
+      let v = prim();
+      while (es('%')) { i++; v = numero(v) / 100; }
+      return v;
+    }
+    function argumento() {
+      const a = ver(), b = toks[i + 1];
+      if (a && a.t === 'rango' && (!b || (b.t === 'op' && (b.v === ';' || b.v === ')')))) { i++; return { rango: celdasDe(a.a, a.b).map((r) => (leer(r), r)) }; }
+      return comparar();
+    }
+    function prim() {
+      const t = ver();
+      if (!t) throw new Error('A la fórmula le falta algo al final.');
+      i++;
+      if (t.t === 'num' || t.t === 'txt') return t.v;
+      if (t.t === 'ref') { const v = leer(t.a); return v === undefined ? 0 : v; }
+      if (t.t === 'rango') throw new Error('Un rango como <code>' + t.a + ':' + t.b + '</code> solo puede ir dentro de una función, como <code>SUMA(' + t.a + ':' + t.b + ')</code>.');
+      if (t.t === 'op' && t.v === '(') { const v = comparar(); if (!es(')')) throw new Error('Falta cerrar un paréntesis <code>)</code>.'); i++; return v; }
+      if (t.t === 'fun') {
+        const args = [];
+        if (!es(')')) {
+          do { if (args.length) i++; args.push(argumento()); } while (es(';'));
+        }
+        if (es(',')) throw new Error('Separa los datos de la función con <b>punto y coma</b> <code>;</code>.');
+        if (!es(')')) throw new Error('Falta cerrar el paréntesis de la función. Separa los datos con <code>;</code>.');
+        i++;
+        const f = FUNCIONES[t.n];
+        if (!f) throw new Error(`La hoja no conoce la función <code>${esc(t.n)}</code>: mostraría <code>#¿NOMBRE?</code>. ¿Está bien escrita?`);
+        const planos = () => args.flatMap((a) => (a && a.rango ? a.rango.map((r) => valores[r]) : [a]));
+        const nums = () => planos().filter((v) => typeof v === 'number');
+        const pide = (n) => { if (args.length !== n) throw new Error(`<code>${f}</code> necesita ${n} datos separados por <code>;</code>.`); };
+        const rango = (a) => { if (!a || !a.rango) throw new Error(`<code>${f}</code> necesita un rango, como <code>B2:B9</code>.`); return a.rango; };
+        switch (f) {
+          case 'SUMA': return nums().reduce((x, y) => x + y, 0);
+          case 'PROMEDIO': { const l = nums(); if (!l.length) throw new Error('No hay números para hacer la media: <code>#DIV/0!</code>.'); return l.reduce((x, y) => x + y, 0) / l.length; }
+          case 'MAX': return Math.max(...nums());
+          case 'MIN': return Math.min(...nums());
+          case 'CONTAR': return nums().length;
+          case 'CONTARA': return planos().filter((v) => v !== undefined && v !== '').length;
+          case 'REDONDEAR': { pide(2); const d = numero(args[1]); const k = Math.pow(10, d); return Math.round(numero(args[0]) * k + 1e-9 * Math.sign(numero(args[0]))) / k; }
+          case 'SI': if (args.length < 2 || args.length > 3) throw new Error('<code>SI</code> lleva 3 datos: <code>SI(condición; si se cumple; si no)</code>.'); return args[0] ? args[1] : (args.length === 3 ? args[2] : false);
+          case 'CONTAR.SI': { pide(2); return rango(args[0]).filter((r) => cumple(valores[r], args[1])).length; }
+          case 'SUMAR.SI': {
+            pide(3); const r1 = rango(args[0]), r2 = rango(args[2]);
+            return r1.reduce((acc, r, k) => acc + (cumple(valores[r], args[1]) && typeof valores[r2[k]] === 'number' ? valores[r2[k]] : 0), 0);
+          }
+        }
+      }
+      throw new Error(`Sobra o falta algo cerca de <code>${esc(t.v || '')}</code>.`);
+    }
+    const v = comparar();
+    if (i < toks.length) throw new Error(es(')') ? 'Sobra un paréntesis <code>)</code>.' : 'Hay algo de más en la fórmula. ¿Te falta un operador (+, -, *, /) o un <code>;</code>?');
+    return { v, refs };
+  }
+
+  const mostrar = (v) => (typeof v === 'number' ? num(v, 2) : typeof v === 'boolean' ? (v ? 'VERDADERO' : 'FALSO') : esc(v));
+  // Un reto de fórmula: datos, celda objetivo, función que calcula la solución y cómo variar los datos
+  // (varia: lista de celdas numéricas, o variar: función que cambia los datos a mano).
+  function comprobarFormula(reto, texto) {
+    let base;
+    try { base = evaluarFormula(texto, valoresDe(reto.datos)); } catch (e) { return { ok: false, msg: e.message }; }
+    const esperado = reto.calc(valoresDe(reto.datos));
+    const igual = (a, b) => (typeof b === 'number'
+      ? typeof a === 'number' && Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b))
+      : String(a).trim().toLowerCase() === String(b).trim().toLowerCase());
+    if (!igual(base.v, esperado)) {
+      return { ok: false, msg: `Tu fórmula da <b>${mostrar(base.v)}</b> y debería dar <b>${mostrar(esperado)}</b>. ${reto.ayuda || ''}` };
+    }
+    for (let k = 0; k < 6; k++) {
+      const vals = valoresDe(reto.datos);
+      if (reto.variar) reto.variar(vals);
+      else reto.varia.forEach((r) => { vals[r] = vals[r] * azar(2, 9) / azar(2, 5) + azar(1, 9); });
+      let v;
+      try { v = evaluarFormula(texto, vals).v; } catch (e) { return { ok: false, msg: e.message }; }
+      if (!igual(v, reto.calc(vals))) {
+        return { ok: false, msg: 'Ahora da bien, pero si cambiaran los datos ya no. <b>Usa las celdas</b> (por ejemplo <code>B2</code>), no los números ni los resultados. ' + (reto.ayuda || '') };
+      }
+    }
+    return { ok: true, v: base.v, refs: base.refs };
+  }
+  function valoresDe(datos) { const o = {}; for (const r in datos) { const d = datos[r]; o[r] = typeof d === 'object' ? d.v : d; } return o; }
+
+  // ---------- 2. Escribe la fórmula ----------
+  function retosFormulas() {
+    const p = azar(80, 250) / 100, q = azar(2, 6);
+    const formulas = [
+      { texto: 'Calcula el <b>total</b> del pan: precio por cantidad.', objetivo: 'D2', ncol: 4, nfil: 2,
+        datos: { A1: { v: 'Producto', cab: true }, B1: { v: 'Precio', cab: true }, C1: { v: 'Cantidad', cab: true }, D1: { v: 'Total', cab: true },
+                 A2: 'Pan de barra', B2: { v: p, fmt: 'eur' }, C2: { v: q } },
+        calc: (v) => v.B2 * v.C2, varia: ['B2', 'C2'], ayuda: 'Multiplica con <code>*</code>.' },
+      { texto: 'Calcula cuánto paga <b>cada persona</b>.', objetivo: 'B3', ncol: 2, nfil: 3,
+        datos: { A1: { v: 'Total de la cena', cab: true }, B1: { v: azar(150, 260) + 0.3, fmt: 'eur' }, A2: { v: 'Personas', cab: true }, B2: { v: azar(18, 30) }, A3: { v: 'Por persona', cab: true } },
+        calc: (v) => v.B1 / v.B2, varia: ['B1', 'B2'], ayuda: 'Divide con <code>/</code>.' },
+      { texto: 'Calcula la <b>media</b> de los dos exámenes.', objetivo: 'D2', ncol: 4, nfil: 2,
+        datos: { A1: { v: 'Alumno/a', cab: true }, B1: { v: 'Examen 1', cab: true }, C1: { v: 'Examen 2', cab: true }, D1: { v: 'Media', cab: true },
+                 A2: 'Lucía', B2: { v: azar(4, 7) }, C2: { v: azar(6, 10) } },
+        calc: (v) => (v.B2 + v.C2) / 2, varia: ['B2', 'C2'], ayuda: 'Ojo con el orden: primero se divide y después se suma. Usa <b>paréntesis</b>.' },
+      { texto: '¿Cuánto <b>sobra</b> del bote? Todos ponen lo mismo y se paga la cena.', objetivo: 'B4', ncol: 2, nfil: 4,
+        datos: { A1: { v: 'Personas', cab: true }, B1: { v: azar(20, 28) }, A2: { v: 'Cada uno pone', cab: true }, B2: { v: 10, fmt: 'eur' },
+                 A3: { v: 'Total de la cena', cab: true }, B3: { v: azar(150, 195) + 0.3, fmt: 'eur' }, A4: { v: 'Sobra', cab: true } },
+        calc: (v) => v.B1 * v.B2 - v.B3, varia: ['B1', 'B2', 'B3'], ayuda: 'Bote = personas × lo que pone cada uno. Después resta la cena.' },
+      { texto: 'Suma los <b>gastos</b> de la semana.', objetivo: 'B6', ncol: 2, nfil: 6,
+        datos: { A1: { v: 'Gasto', cab: true }, B1: { v: 'Euros', cab: true }, A2: 'Bus', B2: { v: azar(5, 12), fmt: 'eur' }, A3: 'Merienda', B3: { v: azar(3, 9), fmt: 'eur' },
+                 A4: 'Cine', B4: { v: azar(6, 9), fmt: 'eur' }, A5: 'Libreta', B5: { v: azar(2, 5), fmt: 'eur' }, A6: { v: 'TOTAL', cab: true } },
+        calc: (v) => v.B2 + v.B3 + v.B4 + v.B5, varia: ['B2', 'B3', 'B4', 'B5'], ayuda: 'Suma las cuatro celdas con <code>+</code> (o usa <code>SUMA</code>).' },
+      { texto: '¿Cuántas <b>pizzas</b> hacen falta?', objetivo: 'B4', ncol: 2, nfil: 4,
+        datos: { A1: { v: 'Personas', cab: true }, B1: { v: azar(16, 30) }, A2: { v: 'Porciones por persona', cab: true }, B2: { v: azar(2, 4) },
+                 A3: { v: 'Porciones por pizza', cab: true }, B3: { v: 8 }, A4: { v: 'Pizzas', cab: true } },
+        calc: (v) => v.B1 * v.B2 / v.B3, varia: ['B1', 'B2', 'B3'], ayuda: 'Porciones totales = personas × porciones por persona. Después divide entre las porciones de una pizza.' },
+    ].map((r) => Object.assign({ tipo: 'formula' }, r));
+    const detective = barajar([
+      { tipo: 'test', texto: 'En la celda aparece <code>########</code>. ¿Qué pasa?', opciones: ['La columna es demasiado estrecha', 'La fórmula está mal', 'Has borrado el dato'], sol: 0,
+        exp: 'El número no cabe. Haz doble clic en el borde de la letra de la columna y se ensancha.' },
+      { tipo: 'test', texto: 'En la celda aparece <code>#DIV/0!</code>. ¿Qué pasa?', opciones: ['Divides entre una celda vacía o con un 0', 'Falta el signo =', 'El número es demasiado grande'], sol: 0,
+        exp: 'No se puede dividir entre cero. Revisa la celda que va después de <code>/</code>.' },
+      { tipo: 'test', texto: 'Has escrito <code>B2*C2</code> y en la celda se ve tal cual, <code>B2*C2</code>. ¿Por qué?', opciones: ['Falta el = al principio', 'Hay que usar x para multiplicar', 'Las celdas están vacías'], sol: 0,
+        exp: 'Sin <code>=</code>, la hoja cree que es texto.' },
+      { tipo: 'test', texto: 'En la celda aparece <code>#¿NOMBRE?</code>. ¿Qué pasa?', opciones: ['Hay una palabra que la hoja no entiende', 'La columna es estrecha', 'Divides entre cero'], sol: 0,
+        exp: 'Suele ser una función mal escrita (<code>=SUMMA(...)</code>) o un texto sin comillas.' },
+    ]).slice(0, 3);
+    return barajar(formulas).slice(0, 6).concat(detective);
+  }
+
+  function pintarFormula(reto) {
+    zona.className = '';
+    zona.innerHTML = `<div class="reto">${reto.texto}<span class="pista">Escribe la fórmula de la celda naranja y pulsa Intro.</span></div>
+      ${tabla(reto.datos, reto.ncol, reto.nfil, { objetivo: reto.objetivo })}
+      <div class="barra"><span class="nombre">${reto.objetivo}</span><span class="fx">fx</span>
+        <input id="entrada" aria-label="Fórmula" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="=">
+        <button class="principal" id="probar">Comprobar</button></div>
+      <div class="mensaje" id="mensaje" role="status" aria-live="polite">Pista: usa las <b>celdas</b> (B2, C2…), no los números.</div>
+      <div class="acciones" id="acciones"></div>`;
+    const entrada = document.getElementById('entrada');
+    const tab = zona.querySelector('table');
+    entrada.focus();
+    let hecho = false;
+    const resaltar = () => {
+      tab.querySelectorAll('td').forEach((td) => td.classList.remove('ref1', 'ref2', 'ref3', 'ref4'));
+      const vistos = [];
+      (entrada.value.toUpperCase().match(/[A-J]\d+/g) || []).forEach((r) => { if (!vistos.includes(r)) vistos.push(r); });
+      vistos.slice(0, 4).forEach((r, k) => { const td = tab.querySelector(`td[data-r="${r}"]`); if (td && r !== reto.objetivo) td.classList.add('ref' + (k + 1)); });
+    };
+    entrada.addEventListener('input', resaltar);
+    const probar = () => {
+      if (hecho) return;
+      const r = comprobarFormula(reto, entrada.value);
+      if (r.ok) {
+        hecho = true;
+        resultado(true);
+        const td = tab.querySelector(`td[data-r="${reto.objetivo}"]`);
+        td.className = 'num bien';
+        td.textContent = typeof r.v === 'number' ? num(r.v, 2) : r.v;
+        if (typeof r.v !== 'number') td.className = 'bien';
+        entrada.disabled = true;
+        document.getElementById('probar').disabled = true;
+        mensaje(`✔ ¡Correcto! <code>${esc(entrada.value.trim())}</code> da <b>${mostrar(r.v)}</b>. Si cambias un dato, se recalcula sola.`, 'ok');
+        botonSiguiente();
+      } else {
+        resultado(false);
+        mensaje('✘ ' + r.msg, 'mal');
+      }
+    };
+    document.getElementById('probar').onclick = probar;
+    entrada.addEventListener('keydown', (e) => { if (e.key === 'Enter') probar(); });
+  }
+
+  function pintarTest(reto) {
+    zona.className = '';
+    zona.innerHTML = `<div class="reto">${reto.icono || '🔎'} ${reto.texto}</div>${reto.figura || ''}<div class="opciones" id="opciones"></div>
+      <div class="mensaje" id="mensaje" role="status" aria-live="polite">Elige una respuesta.</div><div class="acciones" id="acciones"></div>`;
+    const op = document.getElementById('opciones');
+    let hecho = false;
+    barajar(reto.opciones.map((t, k) => ({ t, k }))).forEach(({ t, k }) => {
+      const b = document.createElement('button');
+      b.innerHTML = (reto.etiquetas && reto.etiquetas[t] ? reto.etiquetas[t] + ' ' : '') + esc(t);
+      b.style.display = 'inline-flex'; b.style.alignItems = 'center'; b.style.gap = '6px';
+      b.onclick = () => {
+        if (hecho) return;
+        if (k === reto.sol) { hecho = true; resultado(true); mensaje('✔ ¡Bien! ' + reto.exp, 'ok'); botonSiguiente(); }
+        else { resultado(false); mensaje('✘ No es eso. Prueba otra vez.', 'mal'); }
+      };
+      op.appendChild(b);
+    });
+  }
+
+  // ---------- 3. ¿Ganga o trampa? ----------
+  const PRODUCTOS = [['🎧', 'Auriculares'], ['👟', 'Zapatillas'], ['🎮', 'Videojuego'], ['🧥', 'Sudadera'], ['📱', 'Funda de móvil'], ['🛴', 'Patinete'], ['📚', 'Novela'], ['⌚', 'Reloj deportivo']];
+  function retosPorcentajes() {
+    const precio = azar(20, 80), d = [10, 15, 20, 25, 30, 40][azar(0, 5)] / 100;
+    const formulas = [
+      { tipo: 'formula', texto: 'Calcula el <b>precio final</b> con el descuento.', objetivo: 'D2', ncol: 4, nfil: 2,
+        datos: { A1: { v: 'Producto', cab: true }, B1: { v: 'Precio', cab: true }, C1: { v: 'Descuento', cab: true }, D1: { v: 'Precio final', cab: true },
+                 A2: 'Sudadera', B2: { v: precio, fmt: 'eur' }, C2: { v: d, fmt: 'pct' } },
+        calc: (v) => v.B2 * (1 - v.C2), varia: ['B2', 'C2'], ayuda: 'Pagas el 100 % menos el descuento: <code>=B2*(1-C2)</code> es una forma.' },
+      { tipo: 'formula', texto: 'Calcula el <b>precio con IVA</b>.', objetivo: 'D2', ncol: 4, nfil: 2,
+        datos: { A1: { v: 'Producto', cab: true }, B1: { v: 'Sin IVA', cab: true }, C1: { v: 'IVA', cab: true }, D1: { v: 'Con IVA', cab: true },
+                 A2: 'Calculadora', B2: { v: azar(10, 40), fmt: 'eur' }, C2: { v: 0.21, fmt: 'pct' } },
+        calc: (v) => v.B2 * (1 + v.C2), varia: ['B2', 'C2'], ayuda: 'Pagas el precio más el IVA: multiplica por <code>(1+C2)</code>.' },
+      { tipo: 'formula', texto: '¿Qué <b>porcentaje</b> del total es el IVA? (luego le darías formato %)', objetivo: 'B3', ncol: 2, nfil: 3,
+        datos: { A1: { v: 'IVA pagado', cab: true }, B1: { v: azar(8, 20), fmt: 'eur' }, A2: { v: 'Total', cab: true }, B2: { v: azar(60, 120), fmt: 'eur' }, A3: { v: '% de IVA', cab: true } },
+        calc: (v) => v.B1 / v.B2, varia: ['B1', 'B2'], ayuda: 'Parte entre total: <code>=B1/B2</code>.' },
+    ];
+    const ofertas = barajar(PRODUCTOS).slice(0, 5).map(([icono, nombre], k) => {
+      const mes = azar(15, 120) - 0.01;
+      const dto = [20, 25, 30, 40, 50][azar(0, 4)] / 100;
+      // la mitad son trampas: el «antes» está inflado
+      const trampa = k % 2 === 0 ? Math.random() < 0.7 : Math.random() < 0.3;
+      const antes = trampa ? Math.round(mes / (1 - dto) * (azar(95, 110) / 100)) - 0.01 : mes;
+      return { tipo: 'oferta', icono, nombre, antes, dto, mes };
+    });
+    return formulas.concat(barajar(ofertas));
+  }
+  function pintarOferta(reto) {
+    zona.className = '';
+    const final = reto.antes * (1 - reto.dto);
+    const real = 1 - final / reto.mes;
+    const ganga = real >= 0.2 - 1e-9;
+    zona.innerHTML = `<div class="reto">¿Es una ganga de verdad?<span class="pista">Ganga = el precio final es, como mínimo, un 20 % más barato que hace un mes.</span></div>
+      <div class="tarjeta-oferta">
+        <div class="etiqueta"><div class="producto">${reto.icono} ${reto.nombre}</div><div class="antes">${eur(reto.antes)}</div><div class="dto">−${pct(reto.dto)}</div></div>
+        <div class="historial">Precio hace un mes<br><b>${eur(reto.mes)}</b></div>
+      </div>
+      <div class="campo"><label for="final">1. Precio final:</label><input id="final" inputmode="decimal" autocomplete="off"> €</div>
+      <div class="campo">2. ¿Qué es? <button id="si">✔ Ganga</button><button id="no">✘ Trampa</button></div>
+      <div class="mensaje" id="mensaje" role="status" aria-live="polite">Calcula el precio final (puedes usar la calculadora) y decide.</div>
+      <div class="acciones" id="acciones"></div>`;
+    let hecho = false;
+    const decidir = (dice) => {
+      if (hecho) return;
+      const v = leerNum(document.getElementById('final').value);
+      if (isNaN(v)) { mensaje('Escribe primero el precio final, con coma decimal. Por ejemplo: <code>23,99</code>.', 'mal'); return; }
+      if (Math.abs(v - final) > 0.011) {
+        resultado(false);
+        mensaje(`✘ El precio final no es ${eur(v)}. Pista: ${eur(reto.antes)} × (1 − ${pct(reto.dto)}).`, 'mal');
+        return;
+      }
+      const explicacion = `Precio final: ${eur(final)}. Hace un mes costaba ${eur(reto.mes)}: el descuento real es del <b>${pct(Math.round(real * 1000) / 1000)}</b>.`;
+      if (dice === ganga) {
+        hecho = true;
+        resultado(true);
+        mensaje(`✔ ¡Bien visto! ${explicacion}`, 'ok');
+        botonSiguiente();
+      } else {
+        resultado(false);
+        mensaje(`✘ Revisa. ${explicacion}`, 'mal');
+      }
+    };
+    document.getElementById('si').onclick = () => decidir(true);
+    document.getElementById('no').onclick = () => decidir(false);
+  }
+
+  // ---------- 4. Funciones ----------
+  const nota = () => azar(6, 40) / 4;  // de 1,5 a 10, de cuarto en cuarto
+  function retosFunciones() {
+    const examenes = (np) => {
+      const d = { A1: { v: 'Alumno/a', cab: true }, B1: { v: 'Ex. 1', cab: true }, C1: { v: 'Ex. 2', cab: true }, D1: { v: 'Ex. 3', cab: true },
+                  E1: { v: 'Ex. 4', cab: true }, F1: { v: '', cab: true }, A2: 'Lucía', B2: { v: nota() }, C2: { v: nota() }, D2: { v: nota() }, E2: { v: nota() } };
+      if (np) d.D2 = { v: 'NP' };
+      return d;
+    };
+    const variarNotas = (np) => (v) => { ['B2', 'C2', 'D2', 'E2'].forEach((r) => { v[r] = nota(); }); if (np) v[np] = 'NP'; };
+    const conTitulo = (d, t) => { d.F1 = { v: t, cab: true }; return d; };
+    const formulas = [
+      { texto: 'Calcula la <b>media</b> de Lucía.', objetivo: 'F2', ncol: 6, nfil: 2, datos: conTitulo(examenes(), 'Media'),
+        calc: (v) => (v.B2 + v.C2 + v.D2 + v.E2) / 4, variar: variarNotas(), ayuda: 'Usa <code>PROMEDIO</code> con el rango <code>B2:E2</code>.' },
+      { texto: 'Calcula la <b>mejor nota</b> de Lucía.', objetivo: 'F2', ncol: 6, nfil: 2, datos: conTitulo(examenes(), 'Mejor'),
+        calc: (v) => Math.max(v.B2, v.C2, v.D2, v.E2), variar: variarNotas(), ayuda: 'La función es <code>MAX</code>.' },
+      { texto: 'Calcula la <b>peor nota</b> de Lucía.', objetivo: 'F2', ncol: 6, nfil: 2, datos: conTitulo(examenes(), 'Peor'),
+        calc: (v) => Math.min(v.B2, v.C2, v.D2, v.E2), variar: variarNotas(), ayuda: 'La función es <code>MIN</code>.' },
+      { texto: '¿Cuántos exámenes ha <b>hecho</b> Lucía? (NP = no presentado)', objetivo: 'F2', ncol: 6, nfil: 2, datos: conTitulo(examenes(true), 'Hechos'),
+        calc: (v) => ['B2', 'C2', 'D2', 'E2'].filter((r) => typeof v[r] === 'number').length,
+        variar: (v) => { ['B2', 'C2', 'D2', 'E2'].forEach((r) => { v[r] = Math.random() < 0.3 ? 'NP' : nota(); }); },
+        ayuda: '<code>CONTAR</code> cuenta solo las celdas con números.' },
+      { texto: 'Calcula la media de Lucía <b>con un decimal</b>.', objetivo: 'F2', ncol: 6, nfil: 2, datos: conTitulo(examenes(), 'Media'),
+        calc: (v) => Math.round((v.B2 + v.C2 + v.D2 + v.E2) / 4 * 10 + 1e-9) / 10, variar: variarNotas(),
+        ayuda: 'Mete una función dentro de otra: <code>REDONDEAR(PROMEDIO(B2:E2);1)</code>.' },
+      (() => {
+        const dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+        const d = { A1: { v: 'Día', cab: true }, B1: { v: 'Gasto', cab: true }, A9: { v: 'TOTAL', cab: true } };
+        dias.forEach((x, k) => { d['A' + (k + 2)] = x; d['B' + (k + 2)] = { v: azar(0, 12), fmt: 'eur' }; });
+        const celdas = dias.map((_, k) => 'B' + (k + 2));
+        return { texto: '¿Cuánto has gastado en <b>toda la semana</b>?', objetivo: 'B9', ncol: 2, nfil: 9, datos: d,
+                 calc: (v) => celdas.reduce((x, r) => x + v[r], 0), varia: celdas, ayuda: 'Usa <code>SUMA</code> con el rango <code>B2:B8</code>.' };
+      })(),
+      (() => {
+        const nombres = barajar(['Aitana', 'Bruno', 'Carla', 'Darío', 'Elena', 'Fran', 'Gala', 'Hugo']).slice(0, azar(5, 8));
+        const d = { A1: { v: 'Lista de clase', cab: true }, B1: { v: '¿Cuántos?', cab: true } };
+        nombres.forEach((x, k) => { d['A' + (k + 2)] = x; });
+        return { texto: '¿Cuántas personas hay en la lista? Cuenta la columna A, de la fila 2 a la 9.', objetivo: 'B2', ncol: 2, nfil: 9, datos: d,
+                 calc: (v) => ['A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9'].filter((r) => v[r] !== undefined && v[r] !== '').length,
+                 variar: (v) => { const n = azar(3, 8); ['A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9'].forEach((r, k) => { v[r] = k < n ? 'Nombre' + k : undefined; }); },
+                 ayuda: 'Son textos, no números: usa <code>CONTARA</code>.' };
+      })(),
+    ].map((r) => Object.assign({ tipo: 'formula' }, r));
+    const tests = barajar([
+      { tipo: 'test', texto: '¿Cuánto da <code>=PROMEDIO(B2:D2)</code> si B2 = 6, C2 = 8 y D2 = NP?', opciones: ['7', '4,67', '#DIV/0!'], sol: 0,
+        exp: 'NP es texto: PROMEDIO no lo cuenta. Hace (6 + 8) ÷ 2.' },
+      { tipo: 'test', texto: '¿Qué diferencia hay entre <code>CONTAR</code> y <code>CONTARA</code>?', opciones: ['CONTAR solo cuenta números; CONTARA cuenta todo lo que no está vacío', 'Son iguales', 'CONTARA suma y CONTAR cuenta'], sol: 0,
+        exp: 'Para contar nombres de una lista, usa CONTARA.' },
+      { tipo: 'test', texto: '¿Qué se escribe entre los datos de una función?', opciones: ['Punto y coma: =REDONDEAR(B2;1)', 'Coma: =REDONDEAR(B2,1)', 'Un espacio: =REDONDEAR(B2 1)'], sol: 0,
+        exp: 'En español, la coma es para los decimales. Por eso los datos se separan con <code>;</code>.' },
+    ]).slice(0, 2);
+    return barajar(formulas).slice(0, 6).concat(tests);
+  }
+
+  // ---------- 5. La función SI ----------
+  function retosSi() {
+    const formulas = [
+      { texto: 'Escribe <b>Aprobado</b> si la nota es 5 o más, y <b>Suspenso</b> si no.', objetivo: 'C2', ncol: 3, nfil: 2,
+        datos: { A1: { v: 'Alumno/a', cab: true }, B1: { v: 'Nota', cab: true }, C1: { v: 'Resultado', cab: true }, A2: 'Marc', B2: { v: nota() } },
+        calc: (v) => (v.B2 >= 5 ? 'Aprobado' : 'Suspenso'), variar: (v) => { v.B2 = [4.75, 5, 5.25, nota()][azar(0, 3)]; },
+        ayuda: 'Estructura: <code>=SI(B2&gt;=5;"Aprobado";"Suspenso")</code>. Los textos van entre comillas.' },
+      { texto: 'Los menores de 14 pagan entrada <b>Reducida</b>; el resto, <b>Normal</b>.', objetivo: 'C2', ncol: 3, nfil: 2,
+        datos: { A1: { v: 'Persona', cab: true }, B1: { v: 'Edad', cab: true }, C1: { v: 'Entrada', cab: true }, A2: 'Pablo', B2: { v: azar(8, 20) } },
+        calc: (v) => (v.B2 < 14 ? 'Reducida' : 'Normal'), variar: (v) => { v.B2 = [13, 14, azar(5, 70)][azar(0, 2)]; },
+        ayuda: '«Menor de 14» se escribe <code>B2&lt;14</code>.' },
+      { texto: '¿Cuánto paga? Usa los precios de B1 y B2.', objetivo: 'B5', ncol: 2, nfil: 5,
+        datos: { A1: { v: 'Normal', cab: true }, B1: { v: 9, fmt: 'eur' }, A2: { v: 'Reducida (< 14)', cab: true }, B2: { v: 6, fmt: 'eur' },
+                 A4: { v: 'Edad', cab: true }, B4: { v: azar(8, 20) }, A5: { v: 'Paga', cab: true } },
+        calc: (v) => (v.B4 < 14 ? v.B2 : v.B1), variar: (v) => { v.B4 = [13, 14, azar(5, 70)][azar(0, 2)]; v.B1 = azar(7, 12); v.B2 = azar(3, 6); },
+        ayuda: 'Lo que devuelve SI puede ser una celda: <code>=SI(B4&lt;14;B2;B1)</code>.' },
+      { texto: 'Calcula el <b>saldo</b>: si es una Entrada, se suma; si es una Salida, se resta.', objetivo: 'D3', ncol: 4, nfil: 3,
+        datos: { A1: { v: 'Concepto', cab: true }, B1: { v: 'Tipo', cab: true }, C1: { v: 'Importe', cab: true }, D1: { v: 'Saldo', cab: true },
+                 A2: 'Saldo anterior', D2: { v: 120, fmt: 'eur' }, A3: 'Rifa', B3: 'Entrada', C3: { v: 45, fmt: 'eur' } },
+        calc: (v) => (String(v.B3).toLowerCase() === 'entrada' ? v.D2 + v.C3 : v.D2 - v.C3),
+        variar: (v) => { v.B3 = ['Entrada', 'Salida'][azar(0, 1)]; v.C3 = azar(5, 90); v.D2 = azar(50, 200); },
+        ayuda: 'Compara con un texto: <code>B3="Entrada"</code>. Después: <code>D2+C3</code> o <code>D2-C3</code>.' },
+    ];
+    const respuestas = () => {
+      const d = { A1: { v: 'Nombre', cab: true }, B1: { v: '¿Lee?', cab: true }, C1: { v: 'Horas de móvil', cab: true }, D1: { v: 'Curso', cab: true }, E1: { v: 'Libros', cab: true } };
+      ALUMNOS_SI.forEach((n, k) => { const f = k + 2; d['A' + f] = n; d['B' + f] = Math.random() < 0.5 ? 'Sí' : 'No'; d['C' + f] = { v: azar(1, 7) }; d['D' + f] = Math.random() < 0.5 ? '4A' : '4B'; d['E' + f] = { v: azar(0, 6) }; });
+      return d;
+    };
+    const variarResp = (v) => { for (let f = 2; f <= 7; f++) { v['B' + f] = Math.random() < 0.5 ? 'Sí' : 'No'; v['C' + f] = azar(1, 7); v['D' + f] = Math.random() < 0.5 ? '4A' : '4B'; v['E' + f] = azar(0, 6); } };
+    const filas = [2, 3, 4, 5, 6, 7];
+    const contar = [
+      { texto: '¿Cuántas personas <b>leen</b> por placer? (las que tienen «Sí»)', objetivo: 'B9', ncol: 5, nfil: 9,
+        calc: (v) => filas.filter((f) => v['B' + f] === 'Sí').length, ayuda: '<code>=CONTAR.SI(B2:B7;"Sí")</code>' },
+      { texto: '¿Cuántas personas usan el móvil <b>más de 4 horas</b>?', objetivo: 'C9', ncol: 5, nfil: 9,
+        calc: (v) => filas.filter((f) => v['C' + f] > 4).length, ayuda: 'El criterio va entre comillas: <code>"&gt;4"</code>.' },
+      { texto: '¿Cuántos libros han leído en total las personas de <b>4A</b>?', objetivo: 'E9', ncol: 5, nfil: 9,
+        calc: (v) => filas.reduce((x, f) => x + (v['D' + f] === '4A' ? v['E' + f] : 0), 0), ayuda: '<code>=SUMAR.SI(D2:D7;"4A";E2:E7)</code>: dónde miro, qué busco, qué sumo.' },
+    ].map((r) => Object.assign(r, { datos: Object.assign(respuestas(), { A9: { v: 'Resultado', cab: true } }), variar: variarResp }));
+    const tests = barajar([
+      { tipo: 'test', texto: 'Has escrito <code>=SI(B2&gt;=5;Aprobado;Suspenso)</code> y sale <code>#¿NOMBRE?</code>. ¿Por qué?', opciones: ['Faltan las comillas en los textos', 'Falta un paréntesis', 'B2 está vacía'], sol: 0,
+        exp: 'Los textos van entre comillas: <code>"Aprobado"</code>.' },
+      { tipo: 'test', texto: '¿Qué hace <code>=CONTAR.SI(C2:C30;"&gt;4")</code>?', opciones: ['Cuenta las celdas con un número mayor que 4', 'Suma los números mayores que 4', 'Cuenta 4 celdas'], sol: 0,
+        exp: 'CONTAR.SI cuenta. Para sumar con condición, SUMAR.SI.' },
+    ]);
+    return formulas.map((r) => Object.assign({ tipo: 'formula' }, r)).concat(barajar(contar).map((r) => Object.assign({ tipo: 'formula' }, r)), tests);
+  }
+  const ALUMNOS_SI = ['Aitana', 'Bruno', 'Carla', 'Darío', 'Elena', 'Fran'];
+
+  // ---------- 6. ¿Qué gráfico? ----------
+  const ICONOS = {
+    Columnas: '<svg width="34" height="26" viewBox="0 0 34 26"><rect x="2" y="10" width="7" height="14" fill="#1E88E5"/><rect x="13" y="3" width="7" height="21" fill="#1E88E5"/><rect x="24" y="14" width="7" height="10" fill="#1E88E5"/></svg>',
+    Circular: '<svg width="34" height="26" viewBox="0 0 34 26"><circle cx="17" cy="13" r="11" fill="#FFB74D"/><path d="M17 13 L17 2 A11 11 0 0 1 27.5 16 Z" fill="#E65100"/></svg>',
+    Líneas: '<svg width="34" height="26" viewBox="0 0 34 26"><polyline points="2,20 10,15 17,17 24,8 32,4" fill="none" stroke="#43A047" stroke-width="3"/></svg>',
+  };
+  function miniBarras(valores, min, etiquetas) {
+    const w = 260, h = 150, max = Math.max(...valores);
+    const esc_ = (v) => (v - min) / (max - min || 1) * 110;
+    let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:#fff;border-radius:10px;border:1px solid #CFD8DC"><path d="M40 130 H250 M40 130 V10" stroke="#90A4AE"/>`;
+    s += `<text x="34" y="134" font-size="11" text-anchor="end" fill="#546E7A">${min}</text><text x="34" y="24" font-size="11" text-anchor="end" fill="#546E7A">${max}</text>`;
+    valores.forEach((v, k) => { const x = 60 + k * 90, bh = Math.max(4, esc_(v)); s += `<rect x="${x}" y="${130 - bh}" width="50" height="${bh}" fill="#E53935"/><text x="${x + 25}" y="146" font-size="11" text-anchor="middle" fill="#263238">${etiquetas[k]}</text>`; });
+    return s + '</svg>';
+  }
+  function miniCircular(partes) {
+    let s = '<svg width="300" height="150" viewBox="0 0 300 150" style="background:#fff;border-radius:10px;border:1px solid #CFD8DC">';
+    const total = partes.reduce((a, p) => a + p[1], 0);
+    let ang = -Math.PI / 2;
+    const col = ['#E65100', '#FB8C00', '#FFB74D', '#FFE0B2'];
+    partes.forEach((p, k) => {
+      const a2 = ang + p[1] / total * 2 * Math.PI;
+      const x1 = 75 + 60 * Math.cos(ang), y1 = 75 + 60 * Math.sin(ang), x2 = 75 + 60 * Math.cos(a2), y2 = 75 + 60 * Math.sin(a2);
+      s += `<path d="M75 75 L${x1} ${y1} A60 60 0 ${a2 - ang > Math.PI ? 1 : 0} 1 ${x2} ${y2} Z" fill="${col[k]}"/>`;
+      s += `<rect x="160" y="${28 + k * 26}" width="12" height="12" fill="${col[k]}"/><text x="178" y="${38 + k * 26}" font-size="12" fill="#263238">${p[0]}: ${p[1]} %</text>`;
+      ang = a2;
+    });
+    return s + '</svg>';
+  }
+  function retosGraficos() {
+    const elegir = [
+      ['cuántos votos tiene cada app en la encuesta de clase', 'Columnas'], ['qué parte de tu paga va a ocio, comida y transporte', 'Circular'],
+      ['cómo cambia la temperatura de Alicante mes a mes', 'Líneas'], ['la comparación de la nota media de cinco asignaturas', 'Columnas'],
+      ['cómo crecen tus ahorros de enero a junio', 'Líneas'], ['el reparto de votos entre tres candidaturas a delegado', 'Circular'],
+      ['cuántos libros se prestaron de cada género', 'Columnas'], ['el número de visitas a la web del instituto cada semana del curso', 'Líneas'],
+    ].map(([t, sol]) => ({ tipo: 'test', icono: '📊', texto: `¿Qué gráfico usarías para mostrar <b>${t}</b>?`,
+      opciones: ['Columnas', 'Circular', 'Líneas'], etiquetas: ICONOS, sol: ['Columnas', 'Circular', 'Líneas'].indexOf(sol),
+      exp: { Columnas: 'Las columnas comparan cantidades.', Circular: 'El circular muestra las partes de un total (que suman 100 %).', Líneas: 'Las líneas muestran cómo cambia algo en el tiempo.' }[sol] }));
+    const trucos = [
+      { tipo: 'test', icono: '🕵️', texto: '«¡Las ventas se disparan!» ¿Qué truco tiene este gráfico?', figura: miniBarras([1012, 1040], 1000, ['Septiembre', 'Diciembre']),
+        opciones: ['El eje no empieza en 0', 'Los porcentajes no suman 100 %', 'No tiene ningún truco'], sol: 0,
+        exp: 'El eje empieza en 1000: una subida de menos del 3 % parece enorme.' },
+      { tipo: 'test', icono: '🕵️', texto: 'Encuesta sobre el uso del móvil. ¿Qué falla en este gráfico?', figura: miniCircular([['Mucho', 45], ['Bastante', 35], ['Poco', 30]]),
+        opciones: ['Los porcentajes suman más de 100 %', 'El eje no empieza en 0', 'No tiene ningún truco'], sol: 0,
+        exp: '45 + 35 + 30 = 110 %. Un circular siempre suma 100 %.' },
+      { tipo: 'test', icono: '🕵️', texto: '¿Tiene algún truco este gráfico?', figura: miniBarras([24, 18, 10], 0, ['Comida', 'Ocio', 'Bus']),
+        opciones: ['No tiene ningún truco', 'El eje no empieza en 0', 'Los porcentajes no suman 100 %'], sol: 0,
+        exp: 'Eje desde 0 y barras proporcionales: es un gráfico honrado.' },
+    ];
+    return barajar(elegir).slice(0, 6).concat(barajar(trucos));
+  }
+
+  // ---------- navegación ----------
+  const MODOS = { celdas: retosCeldas, formulas: retosFormulas, porcentajes: retosPorcentajes, funciones: retosFunciones, si: retosSi, graficos: retosGraficos };
+  function modoActual() { const m = location.hash.slice(1); return MODOS[m] ? m : 'celdas'; }
+  function pintar() {
+    marcador();
+    if (estado.i >= estado.retos.length) { pantallaFinal(); return; }
+    const r = estado.retos[estado.i];
+    if (r.tipo === 'formula') pintarFormula(r);
+    else if (r.tipo === 'test') pintarTest(r);
+    else if (r.tipo === 'oferta') pintarOferta(r);
+    else pintarCeldas(r);
+  }
+  function iniciar(m) {
+    document.querySelectorAll('.modos a').forEach((a) => a.setAttribute('aria-current', a.dataset.m === m ? 'true' : 'false'));
+    estado = { retos: MODOS[m](), i: 0, resultados: [] };
+    pintar();
+  }
+  window.addEventListener('hashchange', () => iniciar(modoActual()));
+  iniciar(modoActual());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Los mismos datos con un eje recortado y con el eje desde cero</title>
+  <rect width="900" height="380" rx="16" fill="#FFFDF7"/>
+
+  <!-- Engañoso -->
+  <text x="225" y="36" font-size="18" font-weight="700" fill="#C62828" text-anchor="middle">«¡Las ventas se disparan!»</text>
+  <rect x="25" y="55" width="400" height="300" rx="14" fill="#FFFFFF" stroke="#B0BEC5"/>
+  <g font-size="12" fill="#546E7A" text-anchor="end">
+    <text x="85" y="104">104</text><text x="85" y="164">103</text><text x="85" y="224">102</text><text x="85" y="284">101</text>
+  </g>
+  <g stroke="#ECEFF1"><path d="M95 100 H400 M95 160 H400 M95 220 H400 M95 280 H400"/></g>
+  <line x1="95" y1="280" x2="400" y2="280" stroke="#90A4AE" stroke-width="2"/>
+  <line x1="95" y1="90" x2="95" y2="280" stroke="#90A4AE" stroke-width="2"/>
+  <rect x="140" y="250" width="70" height="30" fill="#E53935"/>
+  <rect x="290" y="130" width="70" height="150" fill="#E53935"/>
+  <g font-size="13" fill="#263238" text-anchor="middle"><text x="175" y="300">2026</text><text x="325" y="300">2027</text></g>
+  <text x="225" y="330" font-size="13" fill="#C62828" text-anchor="middle" font-weight="700">El eje empieza en 101: parece 5 veces más</text>
+
+  <!-- Honesto -->
+  <text x="675" y="36" font-size="18" font-weight="700" fill="#2E7D32" text-anchor="middle">Los mismos datos, eje desde 0</text>
+  <rect x="475" y="55" width="400" height="300" rx="14" fill="#FFFFFF" stroke="#B0BEC5"/>
+  <g font-size="12" fill="#546E7A" text-anchor="end">
+    <text x="535" y="104">100</text><text x="535" y="158">70</text><text x="535" y="212">40</text><text x="535" y="284">0</text>
+  </g>
+  <g stroke="#ECEFF1"><path d="M545 100 H850 M545 154 H850 M545 208 H850"/></g>
+  <line x1="545" y1="280" x2="850" y2="280" stroke="#90A4AE" stroke-width="2"/>
+  <line x1="545" y1="90" x2="545" y2="280" stroke="#90A4AE" stroke-width="2"/>
+  <rect x="590" y="97" width="70" height="183" fill="#43A047"/>
+  <rect x="740" y="94" width="70" height="186" fill="#43A047"/>
+  <g font-size="13" fill="#263238" text-anchor="middle"><text x="625" y="300">2026: 101,5</text><text x="775" y="300">2027: 103,5</text></g>
+  <text x="675" y="330" font-size="13" fill="#2E7D32" text-anchor="middle" font-weight="700">En realidad, solo un 2 % más</text>
+</svg>

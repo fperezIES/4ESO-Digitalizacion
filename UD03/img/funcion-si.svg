@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="380" viewBox="0 0 950 380" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>La función SI</title>
+  <rect width="950" height="380" rx="16" fill="#FFFDF7"/>
+  <defs>
+    <marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2E7D32"/></marker>
+    <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C62828"/></marker>
+  </defs>
+
+  <!-- Fórmula -->
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="28">
+    <text x="60" y="60" fill="#263238">=SI(</text>
+    <text x="130" y="60" fill="#1E88E5">B2&gt;=5</text>
+    <text x="216" y="60" fill="#263238">;</text>
+    <text x="236" y="60" fill="#2E7D32">"Aprobado"</text>
+    <text x="406" y="60" fill="#263238">;</text>
+    <text x="426" y="60" fill="#C62828">"Suspenso"</text>
+    <text x="596" y="60" fill="#263238">)</text>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <text x="172" y="90" fill="#1E88E5">1. la pregunta</text>
+    <text x="320" y="90" fill="#2E7D32">2. si se cumple</text>
+    <text x="510" y="90" fill="#C62828">3. si no se cumple</text>
+  </g>
+  <text x="700" y="45" font-size="14" fill="#546E7A">Los textos van</text>
+  <text x="700" y="64" font-size="14" fill="#546E7A">entre <tspan font-weight="700" fill="#263238">comillas</tspan>.</text>
+
+  <!-- Diagrama -->
+  <path d="M208 125 L288 175 L208 225 L128 175 Z" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2.5"/>
+  <text x="208" y="170" font-size="15" font-weight="700" fill="#1E88E5" text-anchor="middle">¿Nota</text>
+  <text x="208" y="190" font-size="15" font-weight="700" fill="#1E88E5" text-anchor="middle">≥ 5?</text>
+  <path d="M288 175 H380" stroke="#2E7D32" stroke-width="3" marker-end="url(#fv)"/>
+  <text x="330" y="166" font-size="14" font-weight="700" fill="#2E7D32" text-anchor="middle">sí</text>
+  <rect x="390" y="150" width="140" height="50" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="460" y="181" font-size="17" font-weight="700" fill="#2E7D32" text-anchor="middle">Aprobado</text>
+  <path d="M208 225 V280 H380" stroke="#C62828" stroke-width="3" fill="none" marker-end="url(#fr)"/>
+  <text x="225" y="258" font-size="14" font-weight="700" fill="#C62828">no</text>
+  <rect x="390" y="255" width="140" height="50" rx="10" fill="#FFEBEE" stroke="#C62828" stroke-width="2"/>
+  <text x="460" y="286" font-size="17" font-weight="700" fill="#C62828" text-anchor="middle">Suspenso</text>
+
+  <!-- Comparadores -->
+  <rect x="590" y="120" width="330" height="230" rx="14" fill="#FFFFFF" stroke="#FFE0B2" stroke-width="2"/>
+  <text x="610" y="152" font-size="16" font-weight="700" fill="#263238">Para hacer la pregunta</text>
+  <g font-size="15" fill="#263238">
+    <text x="610" y="185" font-family="ui-monospace, Menlo, monospace" font-weight="700">=   &lt;&gt;</text><text x="720" y="185">igual · distinto</text>
+    <text x="610" y="215" font-family="ui-monospace, Menlo, monospace" font-weight="700">&gt;   &lt;</text><text x="720" y="215">mayor · menor</text>
+    <text x="610" y="245" font-family="ui-monospace, Menlo, monospace" font-weight="700">&gt;=  &lt;=</text><text x="720" y="245">mayor o igual · menor o igual</text>
+    <text x="610" y="285" fill="#546E7A">Con textos:</text>
+    <text x="610" y="310" font-family="ui-monospace, Menlo, monospace" font-weight="700" fill="#1E88E5">C2="Entrada"</text>
+    <text x="610" y="335" fill="#546E7A">(no distingue mayúsculas)</text>
+  </g>
+</svg>

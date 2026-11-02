@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="360" viewBox="0 0 950 360" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>El truco del precio inflado antes del Black Friday</title>
+  <rect width="950" height="360" rx="16" fill="#FFFDF7"/>
+  <text x="30" y="40" font-size="19" font-weight="700" fill="#263238">El precio de unas zapatillas</text>
+
+  <!-- ejes -->
+  <path d="M80 300 H640 M80 300 V70" stroke="#90A4AE" stroke-width="2"/>
+  <g font-size="13" fill="#546E7A" text-anchor="end">
+    <text x="72" y="304">0 €</text><text x="72" y="186">90 €</text><text x="72" y="126">120 €</text>
+  </g>
+  <path d="M80 182 H640 M80 122 H640" stroke="#ECEFF1"/>
+  <g font-size="13" fill="#546E7A" text-anchor="middle">
+    <text x="100" y="322">1 oct</text><text x="250" y="322">15 oct</text><text x="400" y="322">1 nov</text><text x="520" y="322">17 nov</text>
+    <text x="610" y="322" font-weight="700" fill="#263238">27 nov</text>
+  </g>
+
+  <!-- línea del precio -->
+  <path d="M100 182 H515 V122 H600 V182 H640" stroke="#1E88E5" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <circle cx="300" cy="182" r="6" fill="#1E88E5"/>
+  <circle cx="555" cy="122" r="6" fill="#C62828"/>
+  <circle cx="600" cy="182" r="7" fill="#263238"/>
+
+  <!-- etiquetas -->
+  <rect x="200" y="196" width="200" height="44" rx="8" fill="#E3F2FD"/>
+  <text x="300" y="214" font-size="14" fill="#1565C0" text-anchor="middle">En octubre costaban</text>
+  <text x="300" y="233" font-size="15" font-weight="700" fill="#1565C0" text-anchor="middle">89,90 €</text>
+  <rect x="390" y="66" width="170" height="44" rx="8" fill="#FFEBEE"/>
+  <text x="475" y="84" font-size="14" fill="#C62828" text-anchor="middle">Lo suben antes</text>
+  <text x="475" y="103" font-size="15" font-weight="700" fill="#C62828" text-anchor="middle">120 €</text>
+
+  <!-- etiqueta de oferta -->
+  <g transform="translate(470 205) rotate(-6)">
+    <rect width="150" height="70" rx="10" fill="#263238"/>
+    <text x="75" y="28" font-size="15" fill="#FFFFFF" text-anchor="middle" text-decoration="line-through">120 €</text>
+    <text x="75" y="55" font-size="20" font-weight="700" fill="#FFD54F" text-anchor="middle">90 € · −25 %</text>
+  </g>
+
+  <!-- conclusión -->
+  <rect x="690" y="70" width="235" height="230" rx="14" fill="#FFFFFF" stroke="#FFB300" stroke-width="2"/>
+  <text x="807" y="105" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">Descuento real</text>
+  <text x="807" y="160" font-size="44" font-weight="700" fill="#C62828" text-anchor="middle">0 %</text>
+  <text x="807" y="200" font-size="14" fill="#263238" text-anchor="middle">Compara siempre con el</text>
+  <text x="807" y="219" font-size="14" fill="#263238" text-anchor="middle"><tspan font-weight="700">precio de hace un mes</tspan>,</text>
+  <text x="807" y="238" font-size="14" fill="#263238" text-anchor="middle">no con el «antes»</text>
+  <text x="807" y="270" font-size="12" fill="#546E7A" text-anchor="middle">Precio de ejemplo, inventado</text>
+</svg>

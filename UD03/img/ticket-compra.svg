@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="450" viewBox="0 0 950 450" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Copia las tres últimas líneas del ticket en las filas 12, 13 y 14 de tu hoja</title>
+  <rect width="950" height="450" rx="16" fill="#FFFDF7"/>
+
+  <!-- Ticket -->
+  <path d="M30 20 H360 V410 l-11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 -11 -12 -11 12 Z"
+        fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.5"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#263238">
+    <text x="195" y="50" font-size="16" font-weight="700" text-anchor="middle">SUPERMERCADO LA PLAZA</text>
+    <text x="195" y="70" font-size="12" text-anchor="middle" fill="#546E7A">San Vicente del Raspeig · 31/10/2026</text>
+    <path d="M45 85 H345" stroke="#90A4AE" stroke-dasharray="4 4"/>
+    <g font-size="13" fill="#90A4AE">
+      <text x="45" y="108">Pan de barra</text><text x="270" y="108" text-anchor="end">2 x 0,95</text><text x="345" y="108" text-anchor="end">1,90</text>
+      <text x="45" y="132">Leche (1 l)</text><text x="270" y="132" text-anchor="end">6 x 1,05</text><text x="345" y="132" text-anchor="end">6,30</text>
+      <text x="45" y="156">Huevos (docena)</text><text x="270" y="156" text-anchor="end">1 x 2,79</text><text x="345" y="156" text-anchor="end">2,79</text>
+      <text x="45" y="180">Manzanas (kg)</text><text x="270" y="180" text-anchor="end">2 x 2,20</text><text x="345" y="180" text-anchor="end">4,40</text>
+      <text x="45" y="204">Pasta (500 g)</text><text x="270" y="204" text-anchor="end">3 x 0,89</text><text x="345" y="204" text-anchor="end">2,67</text>
+      <text x="45" y="228">Tomate frito</text><text x="270" y="228" text-anchor="end">2 x 1,15</text><text x="345" y="228" text-anchor="end">2,30</text>
+      <text x="45" y="252">Yogures (pack 4)</text><text x="270" y="252" text-anchor="end">2 x 1,60</text><text x="345" y="252" text-anchor="end">3,20</text>
+    </g>
+    <rect x="38" y="263" width="314" height="78" rx="6" fill="#FFF3C4" stroke="#FB8C00" stroke-width="2"/>
+    <g font-size="13" font-weight="700">
+      <text x="45" y="284">Aceite oliva (1 l)</text><text x="270" y="284" text-anchor="end">1 x 8,95</text><text x="345" y="284" text-anchor="end">8,95</text>
+      <text x="45" y="308">Arroz (1 kg)</text><text x="270" y="308" text-anchor="end">2 x 1,35</text><text x="345" y="308" text-anchor="end">2,70</text>
+      <text x="45" y="332">Papel higiénico</text><text x="270" y="332" text-anchor="end">1 x 4,50</text><text x="345" y="332" text-anchor="end">4,50</text>
+    </g>
+    <path d="M45 355 H345" stroke="#90A4AE" stroke-dasharray="4 4"/>
+    <text x="45" y="385" font-size="16" font-weight="700">TOTAL</text>
+    <text x="345" y="385" font-size="16" font-weight="700" text-anchor="end">39,71 €</text>
+  </g>
+  <text x="195" y="444" font-size="13" fill="#546E7A" text-anchor="middle">Las líneas grises ya están en tu hoja</text>
+
+  <!-- Flecha -->
+  <path d="M362 302 C 400 302, 400 230, 430 230" stroke="#E65100" stroke-width="4" fill="none"/>
+  <path d="M428 220 L446 230 L428 240 Z" fill="#E65100"/>
+
+  <!-- Hoja -->
+  <text x="455" y="45" font-size="18" font-weight="700" fill="#263238">Tu hoja: escríbelas en las filas 12, 13 y 14</text>
+  <g transform="translate(455 70)">
+    <rect width="470" height="200" rx="6" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.5"/>
+    <rect width="40" height="200" fill="#ECEFF1"/>
+    <rect width="470" height="32" fill="#ECEFF1"/>
+    <g font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">
+      <text x="140" y="21">A</text><text x="300" y="21">B</text><text x="415" y="21">C</text>
+      <text x="20" y="58">11</text><text x="20" y="100">12</text><text x="20" y="142">13</text><text x="20" y="184">14</text>
+    </g>
+    <path d="M40 32 V200 M240 32 V200 M360 32 V200 M0 74 H470 M0 116 H470 M0 158 H470" stroke="#CFD8DC"/>
+    <g font-size="14" fill="#90A4AE">
+      <text x="50" y="58">Yogures (pack de 4)</text><text x="350" y="58" text-anchor="end">1,6</text><text x="460" y="58" text-anchor="end">2</text>
+    </g>
+    <rect x="40" y="74" width="430" height="126" fill="#FFF8E1"/>
+    <path d="M40 116 H470 M40 158 H470 M240 74 V200 M360 74 V200" stroke="#FFCC80"/>
+    <g font-size="15" font-weight="700" fill="#1565C0">
+      <text x="50" y="100">Aceite de oliva (1 l)</text><text x="350" y="100" text-anchor="end">8,95</text><text x="460" y="100" text-anchor="end">1</text>
+      <text x="50" y="142">Arroz (1 kg)</text><text x="350" y="142" text-anchor="end">1,35</text><text x="460" y="142" text-anchor="end">2</text>
+      <text x="50" y="184">Papel higiénico</text><text x="350" y="184" text-anchor="end">4,5</text><text x="460" y="184" text-anchor="end">1</text>
+    </g>
+  </g>
+
+  <!-- Consejos -->
+  <g font-size="15" fill="#263238">
+    <circle cx="468" cy="315" r="12" fill="#2E7D32"/><path d="M462 315 l4 4 l8 -8" stroke="#FFF" stroke-width="2.5" fill="none"/>
+    <text x="490" y="320"><tspan font-weight="700">8,95</tspan> · solo el número, con coma</text>
+    <circle cx="468" cy="352" r="12" fill="#C62828"/><path d="M463 347 l10 10 M473 347 l-10 10" stroke="#FFF" stroke-width="2.5"/>
+    <text x="490" y="357"><tspan font-weight="700">8.95</tspan> · con punto no es un número</text>
+    <circle cx="468" cy="389" r="12" fill="#C62828"/><path d="M463 384 l10 10 M473 384 l-10 10" stroke="#FFF" stroke-width="2.5"/>
+    <text x="490" y="394"><tspan font-weight="700">2 x 1,35</tspan> · precio y cantidad van en columnas distintas</text>
+  </g>
+</svg>

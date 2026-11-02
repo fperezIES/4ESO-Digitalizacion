@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Referencias relativas y absolutas al copiar una fórmula</title>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#455A64"/>
+    </marker>
+  </defs>
+  <rect width="900" height="400" rx="16" fill="#FFFDF7"/>
+
+  <!-- Relativa -->
+  <text x="225" y="36" font-size="18" font-weight="700" fill="#C62828" text-anchor="middle">❌ Referencia relativa: E2</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15">
+    <rect x="40" y="60" width="160" height="50" fill="#FFF3E0" stroke="#FB8C00" stroke-width="2"/>
+    <text x="120" y="91" text-anchor="middle" fill="#263238">=B2*(1+E2)</text>
+    <rect x="40" y="110" width="160" height="50" fill="#FFFFFF" stroke="#CFD8DC"/>
+    <text x="120" y="141" text-anchor="middle" fill="#263238">=B3*(1+<tspan fill="#C62828" font-weight="700">E3</tspan>)</text>
+    <rect x="40" y="160" width="160" height="50" fill="#FFFFFF" stroke="#CFD8DC"/>
+    <text x="120" y="191" text-anchor="middle" fill="#263238">=B4*(1+<tspan fill="#C62828" font-weight="700">E4</tspan>)</text>
+  </g>
+  <rect x="290" y="60" width="90" height="50" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+  <text x="335" y="91" font-size="15" font-weight="700" fill="#0D47A1" text-anchor="middle">E2: 21 %</text>
+  <rect x="290" y="110" width="90" height="50" fill="#FFEBEE" stroke="#E53935" stroke-dasharray="4 3"/>
+  <text x="335" y="141" font-size="13" fill="#C62828" text-anchor="middle">E3: vacía</text>
+  <rect x="290" y="160" width="90" height="50" fill="#FFEBEE" stroke="#E53935" stroke-dasharray="4 3"/>
+  <text x="335" y="191" font-size="13" fill="#C62828" text-anchor="middle">E4: vacía</text>
+  <line x1="202" y1="85" x2="286" y2="85" stroke="#1E88E5" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="202" y1="135" x2="286" y2="135" stroke="#E53935" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="202" y1="185" x2="286" y2="185" stroke="#E53935" stroke-width="2" marker-end="url(#f)"/>
+  <text x="225" y="245" font-size="14" fill="#263238" text-anchor="middle">Al copiar hacia abajo, <tspan font-weight="700">todas</tspan> las filas se mueven:</text>
+  <text x="225" y="265" font-size="14" fill="#263238" text-anchor="middle">el IVA se busca en celdas vacías.</text>
+
+  <!-- Absoluta -->
+  <text x="675" y="36" font-size="18" font-weight="700" fill="#2E7D32" text-anchor="middle">✅ Referencia absoluta: $E$2</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15">
+    <rect x="480" y="60" width="180" height="50" fill="#FFF3E0" stroke="#FB8C00" stroke-width="2"/>
+    <text x="570" y="91" text-anchor="middle" fill="#263238">=B2*(1+$E$2)</text>
+    <rect x="480" y="110" width="180" height="50" fill="#FFFFFF" stroke="#CFD8DC"/>
+    <text x="570" y="141" text-anchor="middle" fill="#263238">=B3*(1+<tspan fill="#2E7D32" font-weight="700">$E$2</tspan>)</text>
+    <rect x="480" y="160" width="180" height="50" fill="#FFFFFF" stroke="#CFD8DC"/>
+    <text x="570" y="191" text-anchor="middle" fill="#263238">=B4*(1+<tspan fill="#2E7D32" font-weight="700">$E$2</tspan>)</text>
+  </g>
+  <rect x="760" y="110" width="100" height="50" fill="#E8F5E9" stroke="#43A047" stroke-width="2"/>
+  <text x="810" y="141" font-size="15" font-weight="700" fill="#1B5E20" text-anchor="middle">E2: 21 %</text>
+  <path d="M662 85 C 720 85, 730 120, 756 128" stroke="#43A047" stroke-width="2" fill="none" marker-end="url(#f)"/>
+  <line x1="662" y1="135" x2="756" y2="135" stroke="#43A047" stroke-width="2" marker-end="url(#f)"/>
+  <path d="M662 185 C 720 185, 730 150, 756 142" stroke="#43A047" stroke-width="2" fill="none" marker-end="url(#f)"/>
+  <text x="675" y="245" font-size="14" fill="#263238" text-anchor="middle">El <tspan font-weight="700">$</tspan> «ancla» la columna y la fila:</text>
+  <text x="675" y="265" font-size="14" fill="#263238" text-anchor="middle">todas las copias usan E2.</text>
+
+  <rect x="40" y="300" width="820" height="80" rx="12" fill="#FFF8E1" stroke="#FFB300" stroke-width="2"/>
+  <text x="450" y="330" font-size="15" fill="#263238" text-anchor="middle"><tspan font-weight="700">Truco:</tspan> escribe la referencia y pulsa <tspan font-weight="700">Mayús + F4</tspan> en LibreOffice (<tspan font-weight="700">F4</tspan> en Excel).</text>
+  <text x="450" y="356" font-size="15" fill="#263238" text-anchor="middle">Cada pulsación cambia entre <tspan font-family="ui-monospace, Menlo, monospace">E2 → $E$2 → E$2 → $E2</tspan>.</text>
+</svg>

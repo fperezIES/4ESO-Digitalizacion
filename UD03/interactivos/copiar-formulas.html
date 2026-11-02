@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copia la fórmula</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A;
+    --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE; --acento: #E65100;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 900px; margin: 0 auto; padding: 14px 16px 20px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--suave); margin: 0 0 12px; font-size: 15px; }
+  .escenarios { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .escenarios button, .accion { font: inherit; cursor: pointer; border: 2px solid var(--borde); background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; color: var(--texto); }
+  .escenarios button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .barra { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid #CFD8DC; border-radius: 10px; padding: 6px 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .barra .nombre { font-weight: 700; background: #ECEFF1; padding: 4px 10px; border-radius: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .barra .fx { font-style: italic; color: var(--suave); }
+  .barra input { flex: 1; min-width: 160px; font: 16px ui-monospace, Menlo, Consolas, monospace; border: 0; outline: none; padding: 4px; }
+  .accion.principal { background: var(--acento); border-color: var(--acento); color: #fff; border-radius: 10px; }
+  .accion { border-radius: 10px; }
+  .tabla-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; background: #fff; font-size: 15px; min-width: 100%; }
+  th, td { border: 1px solid #CFD8DC; padding: 0; text-align: center; }
+  th { background: #ECEFF1; color: var(--suave); font-weight: 700; padding: 4px 8px; }
+  td { min-width: 120px; height: 52px; position: relative; cursor: pointer; }
+  td .v { font-weight: 700; }
+  td .f { display: block; font: 11px ui-monospace, Menlo, Consolas, monospace; color: #6A1B9A; margin-top: 2px; }
+  td.texto .v { font-weight: 700; color: var(--texto); }
+  td.origen { background: #FFF3E0; }
+  td.copiada { background: #F3E5F5; }
+  td.sel { outline: 3px solid var(--acento); outline-offset: -3px; }
+  td.ref1 { box-shadow: inset 0 0 0 3px #1E88E5; }
+  td.ref2 { box-shadow: inset 0 0 0 3px #43A047; }
+  td.ref3 { box-shadow: inset 0 0 0 3px #8E24AA; }
+  td.vacia-ref { background: var(--mal-fondo); }
+  .mensaje { margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-size: 15px; line-height: 1.45; background: var(--tarjeta); border: 2px solid var(--borde); min-height: 48px; }
+  .mensaje.ok { background: var(--ok-fondo); border-color: var(--ok); }
+  .mensaje.mal { background: var(--mal-fondo); border-color: var(--mal); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; background: rgba(0,0,0,.06); padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Copia la fórmula</h1>
+  <p class="sub">Escribe la fórmula de la celda naranja y cópiala hacia abajo. Toca cualquier celda para ver qué celdas usa su fórmula.</p>
+
+  <div class="escenarios" role="group" aria-label="Ejercicio">
+    <button data-e="0" aria-pressed="true">1. Precio × cantidad</button>
+    <button data-e="1" aria-pressed="false">2. IVA en una celda fija</button>
+    <button data-e="2" aria-pressed="false">3. Porcentaje del total</button>
+  </div>
+
+  <div class="barra">
+    <span class="nombre" id="nombre">C2</span><span class="fx">fx</span>
+    <input id="formula" aria-label="Fórmula" spellcheck="false">
+    <button class="accion principal" id="copiar">⬇ Copiar hacia abajo</button>
+    <button class="accion" id="borrar">↺ Borrar copias</button>
+  </div>
+
+  <div class="tabla-wrap"><table id="tabla"></table></div>
+  <div class="mensaje" id="mensaje" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function () {
+  const COLS = ['A', 'B', 'C', 'D', 'E'];
+  const FILAS = 8;
+  const ESCENARIOS = [
+    { titulo: 'Total = precio × cantidad',
+      datos: { A1: 'Producto', B1: 'Precio', C1: 'Cantidad', D1: 'Total',
+               A2: 'Pan', B2: 0.95, C2: 2, A3: 'Leche', B3: 1.05, C3: 6, A4: 'Huevos', B4: 2.79, C4: 1, A5: 'Pasta', B5: 0.89, C5: 3, A6: 'Arroz', B6: 1.35, C6: 1 },
+      origen: 'D2', hasta: 6, propuesta: '=B2*C2',
+      pista: 'Escribe <code>=B2*C2</code> y pulsa «Copiar hacia abajo». Después toca D4: ¿qué celdas usa?' },
+    { titulo: 'Precio con IVA, con el IVA en E2',
+      datos: { A1: 'Artículo', B1: 'Precio', C1: 'Con IVA', E1: 'IVA', E2: 0.21,
+               A2: 'Zapatillas', B2: 59.5, A3: 'Camiseta', B3: 14.9, A4: 'Balón', B4: 18.2, A5: 'Mochila', B5: 24.75, A6: 'Botella', B6: 6.6 },
+      origen: 'C2', hasta: 6, propuesta: '=B2*(1+E2)',
+      pista: 'Prueba primero <code>=B2*(1+E2)</code> y cópiala. ¿Qué pasa en C3? Después prueba <code>=B2*(1+$E$2)</code>.' },
+    { titulo: 'Qué parte del total supone cada gasto',
+      datos: { A1: 'Gasto', B1: 'Importe', C1: '% del total',
+               A2: 'Comida', B2: 31.8, A3: 'Ocio', B3: 52.98, A4: 'Transporte', B4: 30, A5: 'Ropa', B5: 12.95, A6: 'Móvil', B6: 10,
+               A7: 'TOTAL', B7: '=SUMA(B2:B6)' },
+      origen: 'C2', hasta: 6, propuesta: '=B2/B7',
+      pista: 'El total está en B7. Prueba <code>=B2/B7</code>, cópiala y mira C3. ¿Cómo lo arreglas con <code>$</code>?' }
+  ];
+  const $ = id => document.getElementById(id);
+  let esc, celdas, sel = null;
+
+  const num = n => (Math.round(n * 100) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2 });
+  const partir = ref => { const m = /^(\$?)([A-Z])(\$?)(\d+)$/.exec(ref); return m && { ac: !!m[1], c: m[2], af: !!m[3], f: +m[4] }; };
+
+  // Desplaza las referencias de una fórmula: las que llevan $ no cambian.
+  function desplazar(formula, df) {
+    return formula.replace(/(\$?)([A-Z])(\$?)(\d+)/g, (t, ac, c, af, f) => ac + c + af + (af ? f : (+f + df)));
+  }
+  function refsDe(formula) {
+    const out = [];
+    formula.replace(/(\$?[A-Z]\$?\d+)(?::(\$?[A-Z]\$?\d+))?/g, (t, a, b) => {
+      const p = partir(a);
+      if (!b) { out.push(p.c + p.f); return t; }
+      const q = partir(b);
+      for (let ci = COLS.indexOf(p.c); ci <= COLS.indexOf(q.c); ci++)
+        for (let f = p.f; f <= q.f; f++) out.push(COLS[ci] + f);
+      return t;
+    });
+    return out;
+  }
+  function valor(id, pila = []) {
+    const v = celdas[id];
+    if (v === undefined || v === '') return { n: 0, vacia: true };
+    if (typeof v === 'number') return { n: v };
+    if (typeof v === 'string' && v.startsWith('=')) {
+      if (pila.includes(id)) return { error: 'Referencia circular' };
+      return evaluar(v, pila.concat(id));
+    }
+    return { texto: v };
+  }
+  function evaluar(formula, pila = []) {
+    let vacias = [];
+    let expr = formula.slice(1).toUpperCase();
+    expr = expr.replace(/(SUMA|PROMEDIO|MAX|MIN)\(([^)]*)\)/g, (t, fn, arg) => {
+      const nums = refsDe(arg).map(r => valor(r, pila)).filter(x => x.n !== undefined && !x.vacia).map(x => x.n);
+      if (!nums.length) return '0';
+      if (fn === 'SUMA') return String(nums.reduce((a, b) => a + b, 0));
+      if (fn === 'PROMEDIO') return String(nums.reduce((a, b) => a + b, 0) / nums.length);
+      return String(fn === 'MAX' ? Math.max(...nums) : Math.min(...nums));
+    });
+    let error = null;
+    expr = expr.replace(/\$?([A-Z])\$?(\d+)/g, (t, c, f) => {
+      const v = valor(c + f, pila);
+      if (v.error) error = v.error;
+      if (v.texto !== undefined) error = 'La fórmula usa una celda con texto (' + c + f + ')';
+      if (v.vacia) vacias.push(c + f);
+      return '(' + (v.n || 0) + ')';
+    });
+    if (error) return { error };
+    expr = expr.replace(/,/g, '.');
+    if (!/^[0-9+\-*/().\s]*$/.test(expr)) return { error: 'No entiendo la fórmula' };
+    try {
+      const n = Function('"use strict";return (' + expr + ')')();
+      if (!isFinite(n)) return { error: '#DIV/0! (división entre cero)', vacias };
+      return { n, vacias };
+    } catch (e) { return { error: 'Fórmula incompleta' }; }
+  }
+
+  function pintar() {
+    const t = $('tabla');
+    let h = '<tr><th></th>' + COLS.map(c => `<th>${c}</th>`).join('') + '</tr>';
+    const refs = sel && typeof celdas[sel] === 'string' && celdas[sel].startsWith('=') ? refsDe(celdas[sel]) : [];
+    for (let f = 1; f <= FILAS; f++) {
+      h += `<tr><th>${f}</th>`;
+      for (const c of COLS) {
+        const id = c + f;
+        const v = celdas[id];
+        const cls = [];
+        let contenido = '';
+        if (id === esc.origen) cls.push('origen');
+        else if (esc.copiadas.includes(id)) cls.push('copiada');
+        if (sel === id) cls.push('sel');
+        const k = refs.indexOf(id);
+        if (k >= 0) { cls.push('ref' + (k % 3 + 1)); if (v === undefined || v === '') cls.push('vacia-ref'); }
+        if (typeof v === 'string' && v.startsWith('=')) {
+          const r = evaluar(v);
+          contenido = `<span class="v">${r.error ? '⚠️' : num(r.n)}</span><span class="f">${v}</span>`;
+        } else if (typeof v === 'number') {
+          contenido = `<span class="v">${num(v)}</span>`;
+        } else if (v) {
+          cls.push('texto');
+          contenido = `<span class="v">${v}</span>`;
+        }
+        h += `<td data-id="${id}" class="${cls.join(' ')}">${contenido}</td>`;
+      }
+      h += '</tr>';
+    }
+    t.innerHTML = h;
+  }
+
+  function mensaje(html, tipo) { const m = $('mensaje'); m.innerHTML = html; m.className = 'mensaje' + (tipo ? ' ' + tipo : ''); }
+
+  function explicar(id) {
+    const v = celdas[id];
+    if (!(typeof v === 'string' && v.startsWith('='))) return mensaje(`La celda <b>${id}</b> contiene un dato, no una fórmula.`);
+    const r = evaluar(v);
+    if (r.error && !(r.vacias && r.vacias.length)) return mensaje(`<b>${id}</b> contiene <code>${v}</code>: ⚠️ ${r.error}.`, 'mal');
+    const usa = [...new Set(refsDe(v))].join(', ');
+    if (r.vacias && r.vacias.length) {
+      return mensaje(`<b>${id}</b> contiene <code>${v}</code> y usa ${usa}. ❌ <b>${r.vacias.join(', ')}</b> está vacía, por eso el resultado no es correcto. ` +
+        `Al copiar, la referencia se ha movido. Pon <code>$</code> delante de la columna y de la fila para fijarla.`, 'mal');
+    }
+    mensaje(`<b>${id}</b> contiene <code>${v}</code>, que usa <b>${usa}</b> (con borde de color). Resultado: <b>${num(r.n)}</b>.`, 'ok');
+  }
+
+  function ponerOrigen() {
+    let f = $('formula').value.trim();
+    if (!f) { delete celdas[esc.origen]; return; }
+    if (!f.startsWith('=')) f = '=' + f;
+    celdas[esc.origen] = f.toUpperCase().replace(/\s+/g, '');
+  }
+
+  function copiar() {
+    ponerOrigen();
+    const f = celdas[esc.origen];
+    if (!f) return mensaje('Primero escribe una fórmula. Recuerda que empieza por <code>=</code>.', 'mal');
+    const o = partir(esc.origen);
+    esc.copiadas = [];
+    for (let fila = o.f + 1; fila <= esc.hasta; fila++) {
+      const id = o.c + fila;
+      celdas[id] = desplazar(f, fila - o.f);
+      esc.copiadas.push(id);
+    }
+    sel = esc.copiadas[1] || esc.copiadas[0];
+    pintar();
+    explicar(sel);
+  }
+
+  function iniciar(k) {
+    esc = JSON.parse(JSON.stringify(ESCENARIOS[k]));
+    esc.copiadas = [];
+    celdas = Object.assign({}, esc.datos);
+    sel = esc.origen;
+    $('nombre').textContent = esc.origen;
+    $('formula').value = esc.propuesta;
+    ponerOrigen();
+    document.querySelectorAll('.escenarios button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.e === k)));
+    pintar();
+    mensaje(`<b>${esc.titulo}.</b> ${esc.pista}`);
+  }
+
+  $('tabla').addEventListener('click', e => {
+    const td = e.target.closest('td');
+    if (!td) return;
+    sel = td.dataset.id;
+    pintar();
+    explicar(sel);
+  });
+  $('formula').addEventListener('input', () => {
+    ponerOrigen();
+    esc.copiadas.forEach(id => delete celdas[id]);
+    esc.copiadas = [];
+    sel = esc.origen;
+    pintar();
+  });
+  $('formula').addEventListener('keydown', e => { if (e.key === 'Enter') copiar(); });
+  $('copiar').addEventListener('click', copiar);
+  $('borrar').addEventListener('click', () => { esc.copiadas.forEach(id => delete celdas[id]); esc.copiadas = []; sel = esc.origen; pintar(); mensaje(esc.pista); });
+  document.querySelectorAll('.escenarios button').forEach(b => b.addEventListener('click', () => iniciar(+b.dataset.e)));
+  iniciar(0);
+})();
+</script>
+</body>
+</html>

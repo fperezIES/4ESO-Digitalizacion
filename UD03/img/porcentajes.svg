@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="450" viewBox="0 0 950 450" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Cuatro recetas con porcentajes</title>
+  <rect width="950" height="450" rx="16" fill="#FFFDF7"/>
+  <g font-size="14" font-weight="700" fill="#546E7A">
+    <text x="30" y="34">QUIERO SABER…</text><text x="320" y="34">CON 50 € Y UN 20 %</text><text x="720" y="34">FÓRMULA</text>
+  </g>
+
+  <!-- 1. El 20 % de 50 -->
+  <g transform="translate(0 50)">
+    <rect x="20" y="0" width="910" height="90" rx="12" fill="#FFFFFF" stroke="#FFE0B2"/>
+    <text x="35" y="40" font-size="17" font-weight="700" fill="#263238">¿Cuánto es</text>
+    <text x="35" y="62" font-size="17" font-weight="700" fill="#263238">el 20 % de 50 €?</text>
+    <rect x="320" y="25" width="300" height="38" rx="6" fill="#ECEFF1"/>
+    <rect x="320" y="25" width="60" height="38" rx="6" fill="#FB8C00"/>
+    <text x="350" y="50" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">10 €</text>
+    <text x="500" y="50" font-size="15" fill="#546E7A" text-anchor="middle">50 €</text>
+    <text x="720" y="42" font-size="20" font-weight="700" fill="#6A1B9A" font-family="ui-monospace, Menlo, monospace">=B2*C2</text>
+    <text x="720" y="66" font-size="14" fill="#546E7A">precio × porcentaje</text>
+  </g>
+
+  <!-- 2. Descuento -->
+  <g transform="translate(0 150)">
+    <rect x="20" y="0" width="910" height="90" rx="12" fill="#FFFFFF" stroke="#FFE0B2"/>
+    <text x="35" y="40" font-size="17" font-weight="700" fill="#263238">Precio con un</text>
+    <text x="35" y="62" font-size="17" font-weight="700" fill="#263238">20 % de descuento</text>
+    <rect x="320" y="25" width="240" height="38" rx="6" fill="#43A047"/>
+    <text x="440" y="50" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">40 €</text>
+    <rect x="560" y="25" width="60" height="38" rx="6" fill="#FFFFFF" stroke="#C62828" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M566 30 L614 58 M614 30 L566 58" stroke="#C62828" stroke-width="2"/>
+    <text x="590" y="82" font-size="13" fill="#C62828" text-anchor="middle">−10 €</text>
+    <text x="720" y="42" font-size="20" font-weight="700" fill="#6A1B9A" font-family="ui-monospace, Menlo, monospace">=B2*(1-C2)</text>
+    <text x="720" y="66" font-size="14" fill="#546E7A">pagas el 80 %</text>
+  </g>
+
+  <!-- 3. IVA -->
+  <g transform="translate(0 250)">
+    <rect x="20" y="0" width="910" height="90" rx="12" fill="#FFFFFF" stroke="#FFE0B2"/>
+    <text x="35" y="40" font-size="17" font-weight="700" fill="#263238">Precio con un</text>
+    <text x="35" y="62" font-size="17" font-weight="700" fill="#263238">21 % de IVA</text>
+    <rect x="320" y="25" width="300" height="38" rx="6" fill="#1E88E5"/>
+    <text x="470" y="50" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">50 €</text>
+    <rect x="620" y="25" width="63" height="38" rx="6" fill="#FB8C00"/>
+    <text x="651" y="82" font-size="13" fill="#E65100" text-anchor="middle">+10,50 €</text>
+    <text x="720" y="42" font-size="20" font-weight="700" fill="#6A1B9A" font-family="ui-monospace, Menlo, monospace">=B2*(1+C2)</text>
+    <text x="720" y="66" font-size="14" fill="#546E7A">pagas el 121 % → 60,50 €</text>
+  </g>
+
+  <!-- 4. Qué % es -->
+  <g transform="translate(0 350)">
+    <rect x="20" y="0" width="910" height="90" rx="12" fill="#FFFFFF" stroke="#FFE0B2"/>
+    <text x="35" y="40" font-size="17" font-weight="700" fill="#263238">¿Qué % son</text>
+    <text x="35" y="62" font-size="17" font-weight="700" fill="#263238">10 € de 50 €?</text>
+    <rect x="320" y="25" width="300" height="38" rx="6" fill="#ECEFF1"/>
+    <rect x="320" y="25" width="60" height="38" rx="6" fill="#8E24AA"/>
+    <text x="350" y="50" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">20 %</text>
+    <text x="720" y="42" font-size="20" font-weight="700" fill="#6A1B9A" font-family="ui-monospace, Menlo, monospace">=B2/C2</text>
+    <text x="720" y="66" font-size="14" fill="#546E7A">parte ÷ total, con formato %</text>
+  </g>
+</svg>

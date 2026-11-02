@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="380" viewBox="0 0 950 380" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Cuatro herramientas para listas largas</title>
+  <rect width="950" height="380" rx="16" fill="#FFFDF7"/>
+
+  <!-- 1 Inmovilizar -->
+  <g transform="translate(20 20)">
+    <rect width="215" height="340" rx="14" fill="#FFFFFF" stroke="#FFE0B2" stroke-width="2"/>
+    <text x="107" y="34" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">Inmovilizar</text>
+    <rect x="20" y="52" width="175" height="26" fill="#FFE0B2"/>
+    <text x="30" y="70" font-size="13" font-weight="700" fill="#263238">Título · Autor · Año</text>
+    <path d="M20 79 H195" stroke="#E65100" stroke-width="3"/>
+    <g fill="#ECEFF1"><rect x="20" y="86" width="175" height="18"/><rect x="20" y="110" width="175" height="18"/><rect x="20" y="134" width="175" height="18"/><rect x="20" y="158" width="175" height="18"/><rect x="20" y="182" width="175" height="18"/></g>
+    <path d="M205 100 V190" stroke="#90A4AE" stroke-width="3"/><path d="M199 180 L205 194 L211 180" fill="#90A4AE"/>
+    <text x="107" y="232" font-size="14" fill="#263238" text-anchor="middle">La cabecera se queda</text>
+    <text x="107" y="250" font-size="14" fill="#263238" text-anchor="middle">fija al bajar</text>
+    <text x="107" y="290" font-size="12" fill="#546E7A" text-anchor="middle">Calc: Ver → Inmovilizar celdas</text>
+    <text x="107" y="310" font-size="12" fill="#546E7A" text-anchor="middle">Excel: Vista → Inmovilizar</text>
+  </g>
+
+  <!-- 2 Ordenar -->
+  <g transform="translate(250 20)">
+    <rect width="215" height="340" rx="14" fill="#FFFFFF" stroke="#FFE0B2" stroke-width="2"/>
+    <text x="107" y="34" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">Ordenar</text>
+    <g font-size="14" fill="#263238">
+      <rect x="20" y="52" width="80" height="26" fill="#FFE0B2"/><text x="30" y="70" font-weight="700">Préstamos</text>
+      <text x="90" y="100" text-anchor="end">25</text><text x="90" y="124" text-anchor="end">19</text><text x="90" y="148" text-anchor="end">12</text>
+      <text x="90" y="172" text-anchor="end">7</text><text x="90" y="196" text-anchor="end">2</text>
+    </g>
+    <path d="M120 90 V190" stroke="#1E88E5" stroke-width="4"/><path d="M111 180 L120 198 L129 180" fill="#1E88E5"/>
+    <text x="140" y="130" font-size="14" fill="#1E88E5" font-weight="700">de mayor</text>
+    <text x="140" y="150" font-size="14" fill="#1E88E5" font-weight="700">a menor</text>
+    <text x="107" y="232" font-size="14" fill="#263238" text-anchor="middle">Las filas enteras</text>
+    <text x="107" y="250" font-size="14" fill="#263238" text-anchor="middle">se mueven juntas</text>
+    <text x="107" y="300" font-size="12" fill="#546E7A" text-anchor="middle">Datos → Ordenar</text>
+  </g>
+
+  <!-- 3 Filtrar -->
+  <g transform="translate(480 20)">
+    <rect width="215" height="340" rx="14" fill="#FFFFFF" stroke="#FFE0B2" stroke-width="2"/>
+    <text x="107" y="34" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">Filtrar</text>
+    <rect x="20" y="52" width="175" height="26" fill="#FFE0B2"/>
+    <text x="30" y="70" font-size="13" font-weight="700" fill="#263238">Género</text>
+    <rect x="170" y="56" width="20" height="18" rx="3" fill="#FFF" stroke="#90A4AE"/><path d="M174 61 h12 l-4.5 6 v4 l-3 -1.5 v-2.5 Z" fill="#546E7A"/>
+    <rect x="60" y="82" width="135" height="104" rx="6" fill="#FFFFFF" stroke="#90A4AE"/>
+    <g font-size="13" fill="#263238">
+      <rect x="70" y="92" width="12" height="12" fill="#FFF" stroke="#546E7A"/><text x="90" y="103">Novela</text>
+      <rect x="70" y="116" width="12" height="12" fill="#1E88E5"/><path d="M72 122 l3 3 l5 -6" stroke="#FFF" stroke-width="2" fill="none"/><text x="90" y="127" font-weight="700">Poesía</text>
+      <rect x="70" y="140" width="12" height="12" fill="#FFF" stroke="#546E7A"/><text x="90" y="151">Teatro</text>
+      <rect x="70" y="164" width="12" height="12" fill="#FFF" stroke="#546E7A"/><text x="90" y="175">Cómic</text>
+    </g>
+    <text x="107" y="232" font-size="14" fill="#263238" text-anchor="middle">Solo se ven las filas</text>
+    <text x="107" y="250" font-size="14" fill="#263238" text-anchor="middle">que cumplen</text>
+    <text x="107" y="290" font-size="12" fill="#546E7A" text-anchor="middle">Calc: Datos → Autofiltro</text>
+    <text x="107" y="310" font-size="12" fill="#546E7A" text-anchor="middle">Excel: Datos → Filtro</text>
+  </g>
+
+  <!-- 4 Validación -->
+  <g transform="translate(710 20)">
+    <rect width="220" height="340" rx="14" fill="#FFFFFF" stroke="#FFE0B2" stroke-width="2"/>
+    <text x="110" y="34" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">Lista desplegable</text>
+    <rect x="25" y="56" width="170" height="28" fill="#FFF" stroke="#E65100" stroke-width="2"/>
+    <text x="35" y="75" font-size="14" fill="#263238">Disponible</text>
+    <rect x="171" y="58" width="22" height="24" fill="#ECEFF1"/><path d="M176 67 h12 l-6 7 Z" fill="#546E7A"/>
+    <rect x="25" y="86" width="170" height="84" fill="#FFFFFF" stroke="#90A4AE"/>
+    <g font-size="14" fill="#263238">
+      <text x="35" y="106">Disponible</text>
+      <rect x="26" y="114" width="168" height="26" fill="#E3F2FD"/><text x="35" y="132" font-weight="700">Prestado</text>
+      <text x="35" y="160">Perdido</text>
+    </g>
+    <text x="110" y="232" font-size="14" fill="#263238" text-anchor="middle">Solo se puede elegir</text>
+    <text x="110" y="250" font-size="14" fill="#263238" text-anchor="middle">una opción: sin errores</text>
+    <text x="110" y="290" font-size="12" fill="#546E7A" text-anchor="middle">Calc: Datos → Validez</text>
+    <text x="110" y="310" font-size="12" fill="#546E7A" text-anchor="middle">Excel: Datos → Validación de datos</text>
+  </g>
+</svg>
