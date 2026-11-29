@@ -97,6 +97,26 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.75rem;
   line-height: 1.45;
 }
+/* Capturas de apps en el móvil (UD06): son verticales, así que necesitan más alto */
+.md-typeset .grid.cards.capturas-movil img {
+  height: 340px;
+}
+@media screen and (max-width: 600px) {
+  .md-typeset .grid.cards.capturas-movil img { height: 300px; }
+}
+/* Galerías con fotos grandes (UD04): dos columnas como mucho y fotos más altas */
+.md-typeset .grid.cards.fotos-grandes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.md-typeset .grid.cards.fotos-grandes img {
+  height: 300px;
+}
+.md-typeset .grid.cards.fotos-grandes p {
+  font-size: 0.8rem;
+}
+@media screen and (max-width: 600px) {
+  .md-typeset .grid.cards.fotos-grandes img { height: 220px; }
+}
 
 /* Interactivos propios incrustados (interactivos/ y simulador/): borde con el color de acento */
 .md-typeset iframe[src^="interactivos/"],
@@ -105,4 +125,42 @@ h1, h2, h3, h4, h5, h6 {
   border: 2px solid var(--md-accent-fg-color);
   box-shadow: 0 0 0 4px var(--md-accent-fg-color--transparent);
   margin: 1em 0;
+}
+
+/* Capturas de apps flotando a la derecha (UD06): en pantallas estrechas, centradas encima del texto */
+@media screen and (max-width: 600px) {
+  .md-typeset img[align=right] {
+    float: none;
+    display: block;
+    margin: 0 auto 1em;
+    max-width: 60%;
+  }
+}
+
+/* Ilustración de portada del curso y de cada unidad (docs/img/portadas) */
+.md-typeset img.portada {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1600 / 560;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    margin: 0.6rem 0 1.4rem;
+}
+
+/* Antes y después, uno al lado del otro (UD08, carteles): en pantallas estrechas, uno debajo del otro */
+.md-typeset .antes-despues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.md-typeset .antes-despues figure {
+  margin: 0;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+.md-typeset .antes-despues img {
+  width: 100%;
+  border: 1px solid #CFD8DC;
 }

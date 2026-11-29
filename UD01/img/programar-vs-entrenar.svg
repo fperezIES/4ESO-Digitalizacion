@@ -41,5 +41,5 @@
 
   <rect x="30" y="235" width="840" height="70" rx="12" fill="#FFF8E1" stroke="#FFB300" stroke-width="2"/>
   <text x="450" y="263" font-size="15" fill="#263238" text-anchor="middle">Al programar, una persona escribe las reglas. Al entrenar, la máquina las descubre</text>
-  <text x="450" y="287" font-size="15" fill="#263238" text-anchor="middle">a partir de muchos ejemplos. Lo verás en la <tspan font-weight="700">UD4</tspan> (programar) y en la <tspan font-weight="700">UD10</tspan> (IA).</text>
+  <text x="450" y="287" font-size="15" fill="#263238" text-anchor="middle">a partir de muchos ejemplos. Lo verás en la <tspan font-weight="700">UD6</tspan> (programar) y en la <tspan font-weight="700">UD9</tspan> (IA).</text>
 </svg>
