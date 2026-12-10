@@ -50,7 +50,7 @@
     </g>
     <text x="107" y="232" font-size="14" fill="#263238" text-anchor="middle">Solo se ven las filas</text>
     <text x="107" y="250" font-size="14" fill="#263238" text-anchor="middle">que cumplen</text>
-    <text x="107" y="290" font-size="12" fill="#546E7A" text-anchor="middle">Calc: Datos → Autofiltro</text>
+    <text x="107" y="290" font-size="12" fill="#546E7A" text-anchor="middle">Calc: Datos → Filtro automático</text>
     <text x="107" y="310" font-size="12" fill="#546E7A" text-anchor="middle">Excel: Datos → Filtro</text>
   </g>
 
