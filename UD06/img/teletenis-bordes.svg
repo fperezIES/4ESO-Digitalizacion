@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="345" viewBox="0 0 860 345" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Bordes de la pista, direcciones en grados y rebote en la pala</title>
+<rect width="860" height="345" rx="14" fill="#FFFDF7"/>
+<defs><marker id="ft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#263238"/></marker></defs>
+<rect x="40" y="40" width="200" height="270" fill="#1E88E5" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="100" y="52" width="80" height="12" rx="6" fill="#E53935"/>
+<rect x="100" y="286" width="80" height="12" rx="6" fill="#90CAF9"/>
+<text x="140" y="30" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">borde = 1 (arriba): punto AZUL</text>
+<text x="140" y="332" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">borde = −1 (abajo): punto ROJO</text>
+<text x="258" y="180" font-size="16" font-weight="800" fill="#263238" text-anchor="middle">3</text>
+<text x="24" y="180" font-size="16" font-weight="800" fill="#263238" text-anchor="middle">−3</text>
+<text x="140" y="200" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">¡Botar!</text>
+<circle cx="140" cy="175" r="8" fill="#FFEB3B"/>
+<circle cx="460" cy="175" r="80" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="2"/>
+<path d="M460 175 h70" stroke="#263238" stroke-width="3" marker-end="url(#ft)"/>
+<text x="560" y="180" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">0°</text>
+<path d="M460 175 v-70" stroke="#263238" stroke-width="3" marker-end="url(#ft)"/>
+<text x="460" y="85" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">90°</text>
+<path d="M460 175 h-70" stroke="#263238" stroke-width="3" marker-end="url(#ft)"/>
+<text x="360" y="180" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">180°</text>
+<path d="M460 175 v70" stroke="#263238" stroke-width="3" marker-end="url(#ft)"/>
+<text x="460" y="275" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">270°</text>
+<text x="460" y="312" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Dirección de la pelota</text>
+<rect x="640" y="230" width="160" height="14" rx="7" fill="#90CAF9" stroke="#1E88E5" stroke-width="2"/>
+<path d="M660 120 L718 226" stroke="#E53935" stroke-width="3" marker-end="url(#ft)"/>
+<text x="640" y="112" font-size="15" font-weight="700" fill="#E53935" text-anchor="middle">300°</text>
+<path d="M722 226 L780 120" stroke="#43A047" stroke-width="3" marker-end="url(#ft)"/>
+<text x="800" y="112" font-size="15" font-weight="700" fill="#43A047" text-anchor="middle">60°</text>
+<text x="720" y="280" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">nueva dirección = 360 − dirección</text>
+<text x="720" y="300" font-size="14" font-weight="400" fill="#546E7A" text-anchor="middle">360 − 300 = 60</text>
+</svg>

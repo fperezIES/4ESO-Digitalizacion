@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="150" viewBox="0 0 472 150" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Bloques de la app Botón que habla</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="472" height="150" rx="12" fill="#F5F5F5"/>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="14" width="438.1" height="118.0" rx="14" fill="none"/>
+</g>
+<rect x="14" y="14.0" width="438.1" height="30.5" fill="#B18E35"/>
+<rect x="14" y="44.0" width="82.8" height="72.5" fill="#B18E35"/>
+<rect x="14" y="116.0" width="438.1" height="16.5" fill="#B18E35"/>
+<rect x="14" y="14" width="438.1" height="118.0" rx="14" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="33.5" class="t">cuando</text>
+<rect x="76.6" y="19.0" width="70.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#6A551F" stroke-opacity="0.5"/>
+<text x="82.6" y="33.5" class="t">Botón1 ▾</text>
+<text x="153.2" y="33.5" class="t">.Clic</text>
+<text x="22" y="61.0" class="t">ejecutar</text>
+<rect x="96.8" y="44.0" width="355.3" height="72.0" fill="#FFFFFF"/>
+<path d="M96.8 44.0 v72.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 50 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h311.29999999999995 q4 0 4 4 v60 q0 4 -4 4 h-311.29999999999995 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#7C5385" stroke="#5D3E63" stroke-width="1.2"/>
+<text x="106.8" y="67.5" class="t">llamar</text>
+<rect x="161.4" y="53.0" width="103.0" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#4A314F" stroke-opacity="0.5"/>
+<text x="167.4" y="67.5" class="t">TextoAVoz1 ▾</text>
+<text x="270.4" y="67.5" class="t">.Hablar</text>
+<text x="106.8" y="99.5" class="t">        mensaje</text>
+<path d="M240.3 89.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="240.3" y="83.0" width="189.8" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="246.3" y="99.5" class="t">“</text>
+<rect x="256.3" y="86.0" width="155.8" height="18" rx="4" fill="#FFFFFF"/>
+<text x="261.3" y="99.5" class="tc">Hola, me llamo App</text>
+<text x="415.1" y="99.5" class="t">”</text>
+</svg>

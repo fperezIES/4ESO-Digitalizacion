@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1035" height="390" viewBox="0 0 1035 390" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Pasar a la siguiente pregunta</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="1035" height="390" rx="12" fill="#F5F5F5"/>
+<path d="M14 18 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h469.79999999999995 q4 0 4 4 v42 q0 4 -4 4 h-469.79999999999995 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#D05F2D" stroke="#9C4721" stroke-width="1.2"/>
+<text x="22.0" y="43.5" class="t">poner</text>
+<rect x="68.5" y="29.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="74.5" y="43.5" class="t">global número ▾</text>
+<text x="201.8" y="43.5" class="t">a</text>
+<path d="M221.9 27.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="221.9" y="21.0" width="281.9" height="36" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<path d="M235.9 31.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="235.9" y="25.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="243.9" y="43.5" class="t">tomar</text>
+<rect x="290.4" y="29.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="296.4" y="43.5" class="t">global número ▾</text>
+<text x="435.7" y="43.5" class="t">+</text>
+<path d="M455.8 33.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="455.8" y="27.0" width="36.0" height="24" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="461.8" y="30.0" width="20.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="466.8" y="43.5" class="tc">1</text>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="82" width="1001.7" height="290.0" rx="4" fill="none"/>
+</g>
+<rect x="14" y="82.0" width="1001.7" height="54.5" fill="#B18E35"/>
+<rect x="14" y="136.0" width="82.8" height="84.5" fill="#B18E35"/>
+<rect x="14" y="220.0" width="82.8" height="136.5" fill="#B18E35"/>
+<rect x="14" y="356.0" width="1001.7" height="16.5" fill="#B18E35"/>
+<rect x="14" y="82" width="1001.7" height="290.0" rx="4" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="113.5" class="t">si</text>
+<path d="M50.2 93.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="50.2" y="87.0" width="704.5" height="44" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<path d="M64.2 101.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="64.2" y="95.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="72.2" y="113.5" class="t">tomar</text>
+<rect x="118.7" y="99.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="124.7" y="113.5" class="t">global número ▾</text>
+<text x="264.0" y="113.5" class="t">&gt;</text>
+<path d="M284.1 97.0 h-5 v10 h5 z" fill="#49A6D4" stroke="#367C9F"/>
+<rect x="284.1" y="91.0" width="458.6" height="36" rx="5" fill="#49A6D4" stroke="#367C9F"/>
+<text x="292.1" y="113.5" class="t">longitud de la lista</text>
+<text x="460.1" y="113.5" class="t">lista</text>
+<path d="M512.6 101.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="512.6" y="95.0" width="218.1" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="520.6" y="113.5" class="t">tomar</text>
+<rect x="567.1" y="99.0" width="151.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="573.1" y="113.5" class="t">global preguntas ▾</text>
+<text x="22" y="153.0" class="t">entonces</text>
+<rect x="96.8" y="136.0" width="918.9" height="84.0" fill="#FFFFFF"/>
+<path d="M96.8 136.0 v84.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 142 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h532.9 q4 0 4 4 v72 q0 4 -4 4 h-532.9 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#7C5385" stroke="#5D3E63" stroke-width="1.2"/>
+<text x="106.8" y="159.5" class="t">llamar</text>
+<rect x="161.4" y="145.0" width="119.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#4A314F" stroke-opacity="0.5"/>
+<text x="167.4" y="159.5" class="t">Notificador1 ▾</text>
+<text x="286.6" y="159.5" class="t">.MostrarAlerta</text>
+<text x="106.8" y="197.5" class="t">        aviso</text>
+<path d="M224.1 181.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="224.1" y="175.0" width="427.6" height="36" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="232.1" y="197.5" class="t">unir</text>
+<path d="M276.5 187.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="276.5" y="181.0" width="157.4" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="282.5" y="197.5" class="t">“</text>
+<rect x="292.5" y="184.0" width="123.4" height="18" rx="4" fill="#FFFFFF"/>
+<text x="297.5" y="197.5" class="tc">¡Fin! Puntos: </text>
+<text x="418.9" y="197.5" class="t">”</text>
+<path d="M445.9 185.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="445.9" y="179.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="453.9" y="197.5" class="t">tomar</text>
+<rect x="500.4" y="183.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="506.4" y="197.5" class="t">global puntos ▾</text>
+<text x="22" y="237.0" class="t">si no</text>
+<rect x="96.8" y="220.0" width="918.9" height="136.0" fill="#FFFFFF"/>
+<path d="M96.8 220.0 v136.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 226 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h874.8999999999999 q4 0 4 4 v86 q0 4 -4 4 h-874.8999999999999 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="106.8" y="273.5" class="t">poner</text>
+<rect x="153.3" y="259.0" width="151.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="159.3" y="273.5" class="t">EtiquetaPregunta ▾</text>
+<text x="310.9" y="273.5" class="t">.</text>
+<rect x="325.0" y="259.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="331.0" y="273.5" class="t">Texto ▾</text>
+<text x="393.5" y="273.5" class="t">como</text>
+<path d="M437.9 235.0 h-5 v10 h5 z" fill="#49A6D4" stroke="#367C9F"/>
+<rect x="437.9" y="229.0" width="555.8" height="80" rx="5" fill="#49A6D4" stroke="#367C9F"/>
+<text x="445.9" y="254.5" class="t">seleccionar elemento de la lista</text>
+<text x="711.1" y="254.5" class="t">lista</text>
+<path d="M763.6 242.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="763.6" y="236.0" width="218.1" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="771.6" y="254.5" class="t">tomar</text>
+<rect x="818.1" y="240.0" width="151.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="824.1" y="254.5" class="t">global preguntas ▾</text>
+<text x="499.9" y="292.5" class="t">índice</text>
+<path d="M560.5 280.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="560.5" y="274.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="568.5" y="292.5" class="t">tomar</text>
+<rect x="615.0" y="278.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="621.0" y="292.5" class="t">global número ▾</text>
+<path d="M98.8 320 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h356.9 q4 0 4 4 v30 q0 4 -4 4 h-356.9 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="106.8" y="339.5" class="t">poner</text>
+<rect x="153.3" y="325.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="159.3" y="339.5" class="t">CampoRespuesta ▾</text>
+<text x="294.7" y="339.5" class="t">.</text>
+<rect x="308.8" y="325.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="314.8" y="339.5" class="t">Texto ▾</text>
+<text x="377.3" y="339.5" class="t">como</text>
+<path d="M421.7 329.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="421.7" y="323.0" width="54.0" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="427.7" y="339.5" class="t">“</text>
+<rect x="437.7" y="326.0" width="20.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="442.7" y="339.5" class="tc"></text>
+<text x="460.7" y="339.5" class="t">”</text>
+</svg>

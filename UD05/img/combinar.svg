@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="305" viewBox="0 0 950 305" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Combinar correspondencia: el modelo y la lista hacen los diplomas</title>
+  <rect width="950" height="305" rx="16" fill="#FFFDF7"/>
+  <defs>
+    <marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546E7A"/></marker>
+    <marker id="fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E65100"/></marker>
+    <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1E88E5"/></marker>
+    <marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2E7D32"/></marker>
+    <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C62828"/></marker>
+    <marker id="fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6A1B9A"/></marker>
+  </defs>
+  <text x="140" y="30" font-size="14" font-weight="700" fill="#2E7D32" text-anchor="middle">La lista (participantes.ods)</text>
+  <rect x="15" y="45" width="64" height="26" rx="0" fill="#E8F5E9" stroke="#90A4AE" stroke-width="1"/>
+  <text x="20" y="63" font-size="11" font-weight="700" fill="#263238" text-anchor="start">Nombre</text>
+  <rect x="79" y="45" width="104" height="26" rx="0" fill="#E8F5E9" stroke="#90A4AE" stroke-width="1"/>
+  <text x="84" y="63" font-size="11" font-weight="700" fill="#263238" text-anchor="start">Apellidos</text>
+  <rect x="183" y="45" width="82" height="26" rx="0" fill="#E8F5E9" stroke="#90A4AE" stroke-width="1"/>
+  <text x="188" y="63" font-size="11" font-weight="700" fill="#263238" text-anchor="start">Taller</text>
+  <rect x="15" y="71" width="64" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="20" y="89" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Aitana</text>
+  <rect x="79" y="71" width="104" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="84" y="89" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Pastor Ruiz</text>
+  <rect x="183" y="71" width="82" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="188" y="89" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Fotografía</text>
+  <rect x="15" y="97" width="64" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="20" y="115" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Hugo</text>
+  <rect x="79" y="97" width="104" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="84" y="115" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Sánchez Llorca</text>
+  <rect x="183" y="97" width="82" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="188" y="115" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Robótica</text>
+  <rect x="15" y="123" width="64" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="20" y="141" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Nerea</text>
+  <rect x="79" y="123" width="104" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="84" y="141" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Gómez Pérez</text>
+  <rect x="183" y="123" width="82" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="188" y="141" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Cómic</text>
+  <rect x="15" y="149" width="64" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="20" y="167" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Iker</text>
+  <rect x="79" y="149" width="104" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="84" y="167" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Martínez Soler</text>
+  <rect x="183" y="149" width="82" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="188" y="167" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Cocina</text>
+  <rect x="15" y="175" width="64" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="20" y="193" font-size="11" font-weight="400" fill="#263238" text-anchor="start">...</text>
+  <rect x="79" y="175" width="104" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="84" y="193" font-size="11" font-weight="400" fill="#263238" text-anchor="start">...</text>
+  <rect x="183" y="175" width="82" height="26" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1"/>
+  <text x="188" y="193" font-size="11" font-weight="400" fill="#263238" text-anchor="start">...</text>
+  <text x="140" y="220" font-size="11" font-weight="400" fill="#546E7A" text-anchor="middle">cada columna = un campo</text>
+  <text x="140" y="236" font-size="11" font-weight="400" fill="#546E7A" text-anchor="middle">cada fila = un diploma</text>
+  <text x="290" y="145" font-size="36" font-weight="700" fill="#E65100" text-anchor="middle">+</text>
+  <text x="450" y="30" font-size="14" font-weight="700" fill="#1E88E5" text-anchor="middle">El modelo (diploma.odt)</text>
+  <rect x="324" y="49" width="260" height="180" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="320" y="45" width="260" height="180" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="450" y="85" font-size="22" font-weight="700" fill="#263238" text-anchor="middle">DIPLOMA</text>
+  <text x="450" y="110" font-size="11" font-weight="400" fill="#263238" text-anchor="middle">La Semana Cultural reconoce a</text>
+  <rect x="368.0" y="124" width="164.0" height="22" rx="3" fill="#DADDE1" stroke="none" stroke-width="0"/>
+  <text x="450" y="140" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">&lt;Nombre&gt; &lt;Apellidos&gt;</text>
+  <rect x="417.2" y="174" width="65.6" height="22" rx="3" fill="#DADDE1" stroke="none" stroke-width="0"/>
+  <text x="450" y="190" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">&lt;Taller&gt;</text>
+  <text x="450" y="168" font-size="11" font-weight="400" fill="#263238" text-anchor="middle">por su participación en el taller de</text>
+  <text x="450" y="248" font-size="11" font-weight="400" fill="#546E7A" text-anchor="middle">Los campos tienen el fondo gris</text>
+  <path d="M590 135 L650 135" fill="none" stroke="#E65100" stroke-width="3" marker-end="url(#fn)"/>
+  <rect x="674" y="49" width="220" height="150" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="670" y="45" width="220" height="150" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <rect x="688" y="63" width="220" height="150" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="684" y="59" width="220" height="150" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <rect x="702" y="77" width="220" height="150" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="698" y="73" width="220" height="150" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <rect x="716" y="91" width="220" height="150" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="712" y="87" width="220" height="150" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="822" y="127" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">DIPLOMA</text>
+  <text x="822" y="162" font-size="14" font-weight="700" fill="#E65100" text-anchor="middle">Aitana Pastor Ruiz</text>
+  <text x="822" y="187" font-size="11" font-weight="400" fill="#263238" text-anchor="middle">taller de</text>
+  <text x="822" y="209" font-size="13" font-weight="700" fill="#E65100" text-anchor="middle">Fotografía con el móvil</text>
+  <text x="800" y="262" font-size="13" font-weight="700" fill="#E65100" text-anchor="middle">24 diplomas, uno por página</text>
+  <text x="475" y="285" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">Archivo → Imprimir → Salida: Archivo → Guardar como documento único</text>
+</svg>

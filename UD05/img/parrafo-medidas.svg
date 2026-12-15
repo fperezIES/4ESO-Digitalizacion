@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="360" viewBox="0 0 950 360" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Formato de párrafo: alineación, sangría, espacio e interlineado</title>
+  <rect width="950" height="360" rx="16" fill="#FFFDF7"/>
+  <defs>
+    <marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546E7A"/></marker>
+    <marker id="fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E65100"/></marker>
+    <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1E88E5"/></marker>
+    <marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2E7D32"/></marker>
+    <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C62828"/></marker>
+    <marker id="fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6A1B9A"/></marker>
+  </defs>
+  <text x="230" y="30" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">Alineación</text>
+  <rect x="30" y="50" width="190" height="100" rx="6" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <line x1="45" y1="70" x2="195" y2="70" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="45" y1="83" x2="165" y2="83" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="45" y1="96" x2="205" y2="96" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="45" y1="109" x2="135" y2="109" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <text x="125" y="135" font-size="13" font-weight="700" fill="#E65100" text-anchor="middle">Izquierda</text>
+  <text x="125" y="175" font-size="11" font-weight="400" fill="#546E7A" text-anchor="middle">Ctrl + L</text>
+  <rect x="235" y="50" width="190" height="100" rx="6" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <line x1="255.0" y1="70" x2="405.0" y2="70" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="270.0" y1="83" x2="390.0" y2="83" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="250.0" y1="96" x2="410.0" y2="96" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="285.0" y1="109" x2="375.0" y2="109" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <text x="330" y="135" font-size="13" font-weight="700" fill="#E65100" text-anchor="middle">Centrado</text>
+  <text x="330" y="175" font-size="11" font-weight="400" fill="#546E7A" text-anchor="middle">Ctrl + E</text>
+  <rect x="30" y="180" width="190" height="100" rx="6" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <line x1="55" y1="200" x2="205" y2="200" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="85" y1="213" x2="205" y2="213" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="45" y1="226" x2="205" y2="226" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="115" y1="239" x2="205" y2="239" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <text x="125" y="265" font-size="13" font-weight="700" fill="#E65100" text-anchor="middle">Derecha</text>
+  <text x="125" y="305" font-size="11" font-weight="400" fill="#546E7A" text-anchor="middle">Ctrl + R</text>
+  <rect x="235" y="180" width="190" height="100" rx="6" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <line x1="250" y1="200" x2="410" y2="200" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="250" y1="213" x2="410" y2="213" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="250" y1="226" x2="410" y2="226" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="250" y1="239" x2="340" y2="239" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <text x="330" y="265" font-size="13" font-weight="700" fill="#E65100" text-anchor="middle">Justificado</text>
+  <text x="330" y="305" font-size="11" font-weight="400" fill="#546E7A" text-anchor="middle">Ctrl + J</text>
+  <text x="700" y="30" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Formato → Párrafo… → Sangrías y espaciado</text>
+  <rect x="480" y="45" width="440" height="300" rx="6" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <line x1="520" y1="50" x2="520" y2="340" stroke="#1E88E5" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="524" y="62" font-size="10" font-weight="700" fill="#1E88E5" text-anchor="start">margen</text>
+  <line x1="560" y1="90" x2="890" y2="90" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="520" y1="108" x2="890" y2="108" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="520" y1="126" x2="890" y2="126" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="520" y1="144" x2="705.0" y2="144" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M522 76 L560 76" fill="none" stroke="#E65100" stroke-width="2" marker-end="url(#fn)"/>
+  <text x="570" y="80" font-size="12" font-weight="700" fill="#E65100" text-anchor="start">Primer renglón: 1 cm</text>
+  <rect x="520" y="150" width="370" height="26" fill="#E3F2FD"/>
+  <text x="705" y="167" font-size="12" font-weight="700" fill="#1E88E5" text-anchor="middle">Bajo el párrafo: 6 pt (el espacio entre párrafos)</text>
+  <line x1="560" y1="192" x2="890" y2="192" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="520" y1="210" x2="890" y2="210" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="520" y1="228" x2="890" y2="228" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="520" y1="246" x2="779.0" y2="246" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M898 192 L906 192 L906 210 L898 210" fill="none" stroke="#6A1B9A" stroke-width="2"/>
+  <text x="705" y="270" font-size="12" font-weight="700" fill="#6A1B9A" text-anchor="middle">Interlineado: el espacio entre las líneas (1, 1,15, 1,5...)</text>
+  <line x1="906" y1="201" x2="912" y2="201" stroke="#6A1B9A" stroke-width="2"/>
+  <text x="705" y="300" font-size="12" font-weight="700" fill="#1E88E5" text-anchor="middle">Antes del texto: mete todo el párrafo hacia dentro</text>
+  <text x="705" y="325" font-size="12" font-weight="400" fill="#546E7A" text-anchor="middle">Ponlo una vez: no uses Intro ni espacios</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="325" viewBox="0 0 950 325" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>El control de cambios y los comentarios</title>
+  <rect width="950" height="325" rx="16" fill="#FFFDF7"/>
+  <defs>
+    <marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546E7A"/></marker>
+    <marker id="fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E65100"/></marker>
+    <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1E88E5"/></marker>
+    <marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2E7D32"/></marker>
+    <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C62828"/></marker>
+    <marker id="fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6A1B9A"/></marker>
+  </defs>
+  <rect x="34" y="34" width="560" height="250" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="30" y="30" width="560" height="250" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <line x1="55" y1="60" x2="565" y2="60" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="55" y1="74" x2="565" y2="74" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <text x="55" y="110" font-size="15" fill="#263238" text-anchor="start" xml:space="preserve"><tspan>Era </tspan><tspan fill="#C62828" text-decoration="line-through">facil</tspan><tspan fill="#1E88E5" text-decoration="underline" font-weight="700">fácil</tspan><tspan> de aprender y muy práctico para el comercio, y por</tspan></text>
+  <text x="55" y="135" font-size="15" fill="#263238" text-anchor="start" xml:space="preserve"><tspan>eso </tspan><tspan fill="#C62828" text-decoration="line-through">tubo</tspan><tspan fill="#1E88E5" text-decoration="underline" font-weight="700">tuvo</tspan><tspan> mucho éxito. </tspan><tspan style="fill:#263238" font-weight="700">Los fenicios</tspan><tspan> eran un pueblo...</tspan></text>
+  <line x1="55" y1="170" x2="565" y2="170" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="55" y1="184" x2="565" y2="184" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="55" y1="198" x2="565" y2="198" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="55" y1="212" x2="565" y2="212" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="55" y1="226" x2="310.0" y2="226" stroke="#B0BEC5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="40" y1="100" x2="40" y2="140" stroke="#1E88E5" stroke-width="3"/>
+  <text x="48" y="260" font-size="11" font-weight="400" fill="#546E7A" text-anchor="start">La raya del margen marca las líneas con cambios</text>
+  <path d="M625 109 L611 117 L625 123" fill="#FFF8E1" stroke="#FFB300" stroke-width="1.5"/>
+  <rect x="625" y="95" width="300" height="90" rx="10" fill="#FFF8E1" stroke="#FFB300" stroke-width="1.5"/>
+  <circle cx="645" cy="117" r="11" fill="#6A1B9A"/>
+  <text x="645" y="121" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">MN</text>
+  <text x="663" y="121" font-size="13" font-weight="700" fill="#263238" text-anchor="start">Marc Navarro</text>
+  <text x="640" y="147" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">¿Podrías explicar con una frase</text>
+  <text x="640" y="166" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">quiénes eran los fenicios?</text>
+  <path d="M430 128 L611 120" stroke="#FFB300" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="625" y="205" width="14" height="14" rx="3" fill="#C62828"/>
+  <text x="647" y="217" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">Tachado: lo que se borra</text>
+  <rect x="625" y="229" width="14" height="14" rx="3" fill="#1E88E5"/>
+  <text x="647" y="241" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">Subrayado y en color: lo que se añade</text>
+  <rect x="625" y="253" width="14" height="14" rx="3" fill="#FFB300"/>
+  <text x="647" y="265" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">Comentario: una sugerencia, sin cambiar el texto</text>
+  <text x="310" y="305" font-size="14" font-weight="700" fill="#E65100" text-anchor="middle">Quien revisa propone (Grabar) · quien escribe decide (Aceptar o Rechazar)</text>
+</svg>

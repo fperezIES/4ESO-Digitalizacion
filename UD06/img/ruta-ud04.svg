@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Ruta de la unidad: de los eventos a guardar datos</title>
+<rect width="960" height="200" rx="14" fill="#FFFDF7"/>
+<path d="M55 95 H905" stroke="#FFE0B2" stroke-width="14" stroke-linecap="round"/>
+<circle cx="55" cy="95" r="34" fill="#FFFFFF" stroke="#FFB300" stroke-width="4"/>
+<text x="55" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">🐱</text>
+<rect x="29" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="55" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S1-3</text>
+<text x="55" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Eventos</text>
+<circle cx="161" cy="95" r="34" fill="#FFFFFF" stroke="#FFB300" stroke-width="4"/>
+<text x="161" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">🪢</text>
+<rect x="135" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="161" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S4</text>
+<text x="161" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Variables</text>
+<circle cx="267" cy="95" r="34" fill="#FFFFFF" stroke="#FFB300" stroke-width="4"/>
+<text x="267" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">⚡</text>
+<rect x="241" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="267" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S5</text>
+<text x="267" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Condiciones</text>
+<circle cx="373" cy="95" r="34" fill="#FFFFFF" stroke="#FFB300" stroke-width="4"/>
+<text x="373" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">🎲</text>
+<rect x="347" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="373" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S6</text>
+<text x="373" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Azar y</text>
+<text x="373" y="168" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">procedimientos</text>
+<circle cx="479" cy="95" r="34" fill="#FFFFFF" stroke="#FFB300" stroke-width="4"/>
+<text x="479" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">🐹</text>
+<rect x="453" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="479" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S7</text>
+<text x="479" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Sprites y</text>
+<text x="479" y="168" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">relojes</text>
+<circle cx="585" cy="95" r="34" fill="#FFFFFF" stroke="#FFB300" stroke-width="4"/>
+<text x="585" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">🏓</text>
+<rect x="559" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="585" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S8</text>
+<text x="585" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Choques</text>
+<circle cx="691" cy="95" r="34" fill="#FFFFFF" stroke="#FFB300" stroke-width="4"/>
+<text x="691" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">❓</text>
+<rect x="665" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="691" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S9</text>
+<text x="691" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Listas</text>
+<circle cx="797" cy="95" r="34" fill="#FFFFFF" stroke="#FFB300" stroke-width="4"/>
+<text x="797" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">📚</text>
+<rect x="771" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="797" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S10</text>
+<text x="797" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Guardar</text>
+<text x="797" y="168" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">datos</text>
+<circle cx="903" cy="95" r="34" fill="#FFFFFF" stroke="#E65100" stroke-width="4"/>
+<text x="903" y="107" font-size="32" font-weight="400" fill="#263238" text-anchor="middle">⭐</text>
+<rect x="877" y="40" width="52" height="20" rx="10" fill="#E65100"/>
+<text x="903" y="55" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">S11-12</text>
+<text x="903" y="150" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Tu app</text>
+</svg>

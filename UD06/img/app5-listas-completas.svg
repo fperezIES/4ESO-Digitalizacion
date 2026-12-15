@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="827" height="346" viewBox="0 0 827 346" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Listas de preguntas y respuestas</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="827" height="346" rx="12" fill="#F5F5F5"/>
+<path d="M14 18 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h759.1999999999999 q4 0 4 4 v112 q0 4 -4 4 h-759.1999999999999 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#D05F2D" stroke="#9C4721" stroke-width="1.2"/>
+<text x="22.0" y="78.5" class="t">inicializar global</text>
+<rect x="173.8" y="64.0" width="94.9" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="179.8" y="78.5" class="t">preguntas ▾</text>
+<text x="274.7" y="78.5" class="t">como</text>
+<path d="M319.1 27.0 h-5 v10 h5 z" fill="#49A6D4" stroke="#367C9F"/>
+<rect x="319.1" y="21.0" width="474.1" height="106" rx="5" fill="#49A6D4" stroke="#367C9F"/>
+<text x="327.1" y="44.5" class="t">construir una lista</text>
+<path d="M493.0 34.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="493.0" y="28.0" width="262.7" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="499.0" y="44.5" class="t">“</text>
+<rect x="509.0" y="31.0" width="228.7" height="18" rx="4" fill="#FFFFFF"/>
+<text x="514.0" y="44.5" class="tc">¿Quién escribió El Quijote?</text>
+<text x="740.7" y="44.5" class="t">”</text>
+<path d="M405.1 68.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="405.1" y="62.0" width="376.1" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="411.1" y="78.5" class="t">“</text>
+<rect x="421.1" y="65.0" width="342.1" height="18" rx="4" fill="#FFFFFF"/>
+<text x="426.1" y="78.5" class="tc">¿Quién escribió La casa de Bernarda Alba?</text>
+<text x="766.2" y="78.5" class="t">”</text>
+<path d="M405.1 102.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="405.1" y="96.0" width="278.9" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="411.1" y="112.5" class="t">“</text>
+<rect x="421.1" y="99.0" width="244.9" height="18" rx="4" fill="#FFFFFF"/>
+<text x="426.1" y="112.5" class="tc">¿Quién escribió Platero y yo?</text>
+<text x="669.0" y="112.5" class="t">”</text>
+<path d="M14 156 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h595.9999999999999 q4 0 4 4 v112 q0 4 -4 4 h-595.9999999999999 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#D05F2D" stroke="#9C4721" stroke-width="1.2"/>
+<text x="22.0" y="216.5" class="t">inicializar global</text>
+<rect x="173.8" y="202.0" width="103.0" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="179.8" y="216.5" class="t">respuestas ▾</text>
+<text x="282.8" y="216.5" class="t">como</text>
+<path d="M327.2 165.0 h-5 v10 h5 z" fill="#49A6D4" stroke="#367C9F"/>
+<rect x="327.2" y="159.0" width="302.8" height="106" rx="5" fill="#49A6D4" stroke="#367C9F"/>
+<text x="335.2" y="182.5" class="t">construir una lista</text>
+<path d="M501.1 172.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="501.1" y="166.0" width="116.9" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="507.1" y="182.5" class="t">“</text>
+<rect x="517.1" y="169.0" width="82.9" height="18" rx="4" fill="#FFFFFF"/>
+<text x="522.1" y="182.5" class="tc">cervantes</text>
+<text x="603.0" y="182.5" class="t">”</text>
+<path d="M413.2 206.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="413.2" y="200.0" width="84.5" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="419.2" y="216.5" class="t">“</text>
+<rect x="429.2" y="203.0" width="50.5" height="18" rx="4" fill="#FFFFFF"/>
+<text x="434.2" y="216.5" class="tc">lorca</text>
+<text x="482.7" y="216.5" class="t">”</text>
+<path d="M413.2 240.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="413.2" y="234.0" width="189.8" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="419.2" y="250.5" class="t">“</text>
+<rect x="429.2" y="237.0" width="155.8" height="18" rx="4" fill="#FFFFFF"/>
+<text x="434.2" y="250.5" class="tc">juan ramón jiménez</text>
+<text x="588.0" y="250.5" class="t">”</text>
+<path d="M14 294 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h296.79999999999995 q4 0 4 4 v30 q0 4 -4 4 h-296.79999999999995 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#D05F2D" stroke="#9C4721" stroke-width="1.2"/>
+<text x="22.0" y="313.5" class="t">inicializar global</text>
+<rect x="173.8" y="299.0" width="70.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="179.8" y="313.5" class="t">número ▾</text>
+<text x="250.4" y="313.5" class="t">como</text>
+<path d="M294.8 303.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="294.8" y="297.0" width="36.0" height="24" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="300.8" y="300.0" width="20.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="305.8" y="313.5" class="tc">1</text>
+</svg>

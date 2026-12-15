@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="226" viewBox="0 0 604 226" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Bloques de la versión 2 del Botón que habla</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="604" height="226" rx="12" fill="#F5F5F5"/>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="14" width="570.9" height="194.0" rx="14" fill="none"/>
+</g>
+<rect x="14" y="14.0" width="570.9" height="30.5" fill="#B18E35"/>
+<rect x="14" y="44.0" width="82.8" height="148.5" fill="#B18E35"/>
+<rect x="14" y="192.0" width="570.9" height="16.5" fill="#B18E35"/>
+<rect x="14" y="14" width="570.9" height="194.0" rx="14" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="33.5" class="t">cuando</text>
+<rect x="76.6" y="19.0" width="70.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#6A551F" stroke-opacity="0.5"/>
+<text x="82.6" y="33.5" class="t">Botón1 ▾</text>
+<text x="153.2" y="33.5" class="t">.Clic</text>
+<text x="22" y="61.0" class="t">ejecutar</text>
+<rect x="96.8" y="44.0" width="488.1" height="148.0" fill="#FFFFFF"/>
+<path d="M96.8 44.0 v148.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 50 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h444.09999999999997 q4 0 4 4 v30 q0 4 -4 4 h-444.09999999999997 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="106.8" y="69.5" class="t">poner</text>
+<rect x="153.3" y="55.0" width="94.9" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="159.3" y="69.5" class="t">Etiqueta1 ▾</text>
+<text x="254.2" y="69.5" class="t">.</text>
+<rect x="268.3" y="55.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="274.3" y="69.5" class="t">Texto ▾</text>
+<text x="336.8" y="69.5" class="t">como</text>
+<path d="M381.2 59.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="381.2" y="53.0" width="181.7" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="387.2" y="69.5" class="t">“</text>
+<rect x="397.2" y="56.0" width="147.7" height="18" rx="4" fill="#FFFFFF"/>
+<text x="402.2" y="69.5" class="tc">Estoy hablando...</text>
+<text x="547.9" y="69.5" class="t">”</text>
+<path d="M98.8 88 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h340.79999999999995 q4 0 4 4 v30 q0 4 -4 4 h-340.79999999999995 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="106.8" y="107.5" class="t">poner</text>
+<rect x="153.3" y="93.0" width="70.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="159.3" y="107.5" class="t">Botón1 ▾</text>
+<text x="229.9" y="107.5" class="t">.</text>
+<rect x="244.0" y="93.0" width="119.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="250.0" y="107.5" class="t">ColorDeFondo ▾</text>
+<text x="369.2" y="107.5" class="t">como</text>
+<path d="M413.6 97.0 h-5 v10 h5 z" fill="#7D7D7D" stroke="#5D5D5D"/>
+<rect x="413.6" y="91.0" width="46.0" height="24" rx="5" fill="#7D7D7D" stroke="#5D5D5D"/>
+<rect x="421.6" y="95.0" width="30" height="16" rx="3" fill="#4CAF50" stroke="#FFFFFF"/>
+<path d="M98.8 126 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h311.29999999999995 q4 0 4 4 v60 q0 4 -4 4 h-311.29999999999995 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#7C5385" stroke="#5D3E63" stroke-width="1.2"/>
+<text x="106.8" y="143.5" class="t">llamar</text>
+<rect x="161.4" y="129.0" width="103.0" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#4A314F" stroke-opacity="0.5"/>
+<text x="167.4" y="143.5" class="t">TextoAVoz1 ▾</text>
+<text x="270.4" y="143.5" class="t">.Hablar</text>
+<text x="106.8" y="175.5" class="t">        mensaje</text>
+<path d="M240.3 165.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="240.3" y="159.0" width="189.8" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="246.3" y="175.5" class="t">“</text>
+<rect x="256.3" y="162.0" width="155.8" height="18" rx="4" fill="#FFFFFF"/>
+<text x="261.3" y="175.5" class="tc">Hola, me llamo App</text>
+<text x="415.1" y="175.5" class="t">”</text>
+</svg>

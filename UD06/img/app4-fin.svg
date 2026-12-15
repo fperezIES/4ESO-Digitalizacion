@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="204" viewBox="0 0 564 204" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Fin del juego</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="564" height="204" rx="12" fill="#F5F5F5"/>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="14" width="530.7" height="172.0" rx="4" fill="none"/>
+</g>
+<rect x="14" y="14.0" width="530.7" height="46.5" fill="#B18E35"/>
+<rect x="14" y="60.0" width="82.8" height="110.5" fill="#B18E35"/>
+<rect x="14" y="170.0" width="530.7" height="16.5" fill="#B18E35"/>
+<rect x="14" y="14" width="530.7" height="172.0" rx="4" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="41.5" class="t">si</text>
+<path d="M50.2 25.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="50.2" y="19.0" width="273.8" height="36" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<path d="M64.2 29.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="64.2" y="23.0" width="185.7" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="72.2" y="41.5" class="t">tomar</text>
+<rect x="118.7" y="27.0" width="119.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="124.7" y="41.5" class="t">global vidas ▾</text>
+<text x="255.9" y="41.5" class="t">=</text>
+<path d="M276.0 31.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="276.0" y="25.0" width="36.0" height="24" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="282.0" y="28.0" width="20.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="287.0" y="41.5" class="tc">0</text>
+<text x="22" y="77.0" class="t">entonces</text>
+<rect x="96.8" y="60.0" width="447.9" height="110.0" fill="#FFFFFF"/>
+<path d="M96.8 60.0 v110.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 66 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h403.9 q4 0 4 4 v30 q0 4 -4 4 h-403.9 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="106.8" y="85.5" class="t">poner</text>
+<rect x="153.3" y="71.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="159.3" y="85.5" class="t">BotónComprobar ▾</text>
+<text x="294.7" y="85.5" class="t">.</text>
+<rect x="308.8" y="71.0" width="103.0" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="314.8" y="85.5" class="t">Habilitado ▾</text>
+<text x="417.8" y="85.5" class="t">como</text>
+<path d="M462.2 75.0 h-5 v10 h5 z" fill="#77AB41" stroke="#598030"/>
+<rect x="462.2" y="69.0" width="60.5" height="24" rx="5" fill="#77AB41" stroke="#598030"/>
+<text x="470.2" y="85.5" class="t">falso</text>
+<path d="M98.8 104 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h281.2 q4 0 4 4 v60 q0 4 -4 4 h-281.2 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#7C5385" stroke="#5D3E63" stroke-width="1.2"/>
+<text x="106.8" y="121.5" class="t">llamar</text>
+<rect x="161.4" y="107.0" width="119.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#4A314F" stroke-opacity="0.5"/>
+<text x="167.4" y="121.5" class="t">Notificador1 ▾</text>
+<text x="286.6" y="121.5" class="t">.MostrarAlerta</text>
+<text x="106.8" y="153.5" class="t">        aviso</text>
+<path d="M224.1 143.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="224.1" y="137.0" width="149.3" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="230.1" y="153.5" class="t">“</text>
+<rect x="240.1" y="140.0" width="115.3" height="18" rx="4" fill="#FFFFFF"/>
+<text x="245.1" y="153.5" class="tc">Fin del juego</text>
+<text x="358.4" y="153.5" class="t">”</text>
+</svg>

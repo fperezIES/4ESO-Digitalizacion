@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="942" height="126" viewBox="0 0 942 126" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Mostrar la pregunta actual</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="942" height="126" rx="12" fill="#F5F5F5"/>
+<path d="M14 18 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h874.8999999999999 q4 0 4 4 v86 q0 4 -4 4 h-874.8999999999999 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="22.0" y="65.5" class="t">poner</text>
+<rect x="68.5" y="51.0" width="151.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="74.5" y="65.5" class="t">EtiquetaPregunta ▾</text>
+<text x="226.1" y="65.5" class="t">.</text>
+<rect x="240.2" y="51.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="246.2" y="65.5" class="t">Texto ▾</text>
+<text x="308.7" y="65.5" class="t">como</text>
+<path d="M353.1 27.0 h-5 v10 h5 z" fill="#49A6D4" stroke="#367C9F"/>
+<rect x="353.1" y="21.0" width="555.8" height="80" rx="5" fill="#49A6D4" stroke="#367C9F"/>
+<text x="361.1" y="46.5" class="t">seleccionar elemento de la lista</text>
+<text x="626.3" y="46.5" class="t">lista</text>
+<path d="M678.8 34.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="678.8" y="28.0" width="218.1" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="686.8" y="46.5" class="t">tomar</text>
+<rect x="733.3" y="32.0" width="151.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="739.3" y="46.5" class="t">global preguntas ▾</text>
+<text x="415.1" y="84.5" class="t">índice</text>
+<path d="M475.7 72.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="475.7" y="66.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="483.7" y="84.5" class="t">tomar</text>
+<rect x="530.2" y="70.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="536.2" y="84.5" class="t">global número ▾</text>
+</svg>

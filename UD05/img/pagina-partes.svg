@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Partes de una página de un documento</title>
+  <rect width="860" height="520" rx="16" fill="#FFFDF7"/>
+  <!-- Página -->
+  <rect x="60" y="20" width="340" height="480" fill="#FFFFFF" stroke="#90A4AE" stroke-width="2"/>
+  <!-- Márgenes -->
+  <rect x="100" y="60" width="260" height="400" fill="none" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- Encabezado -->
+  <rect x="100" y="34" width="260" height="20" fill="#E3F2FD"/>
+  <text x="105" y="48" font-size="10" fill="#1565C0">Breve historia de la escritura</text>
+  <text x="355" y="48" font-size="10" fill="#1565C0" text-anchor="end">4.º ESO</text>
+  <!-- Título -->
+  <text x="105" y="88" font-size="16" font-weight="700" fill="#E65100">2. Los primeros sistemas</text>
+  <text x="105" y="110" font-size="12" font-weight="700" fill="#6A1B9A">2.1. Mesopotamia</text>
+  <g fill="#B0BEC5"><rect x="105" y="122" width="250" height="5"/><rect x="105" y="133" width="250" height="5"/><rect x="105" y="144" width="250" height="5"/><rect x="105" y="155" width="180" height="5"/></g>
+  <!-- Imagen con pie -->
+  <rect x="150" y="175" width="160" height="90" fill="#FFE0B2" stroke="#FB8C00"/>
+  <g transform="translate(212,206)"><rect width="36" height="28" rx="3" fill="#fff" stroke="#FB8C00" stroke-width="2"/><circle cx="10" cy="9" r="4" fill="#FFB300"/><path d="M3 25 L14 14 L21 20 L27 13 L34 25 Z" fill="#8D6E63"/></g>
+  <text x="230" y="282" font-size="9" fill="#546E7A" text-anchor="middle" font-style="italic">Ilustración 1: Tablilla cuneiforme</text>
+  <g fill="#B0BEC5"><rect x="105" y="298" width="250" height="5"/><rect x="105" y="309" width="250" height="5"/><rect x="105" y="320" width="210" height="5"/></g>
+  <!-- Tabla -->
+  <g stroke="#90A4AE" fill="#FFFFFF">
+    <rect x="105" y="338" width="250" height="18" fill="#FFF3E0"/><rect x="105" y="356" width="250" height="18"/><rect x="105" y="374" width="250" height="18"/>
+    <path d="M188 338 V392 M271 338 V392"/>
+  </g>
+  <g fill="#B0BEC5"><rect x="105" y="404" width="250" height="5"/><rect x="105" y="415" width="130" height="5"/></g>
+  <!-- Nota al pie -->
+  <line x1="105" y1="433" x2="190" y2="433" stroke="#90A4AE"/>
+  <text x="105" y="447" font-size="9" fill="#546E7A">¹ Tigris y Éufrates, en el actual Irak.</text>
+  <!-- Pie de página -->
+  <rect x="100" y="466" width="260" height="20" fill="#E8F5E9"/>
+  <text x="230" y="480" font-size="10" fill="#2E7D32" text-anchor="middle">— 3 —</text>
+
+  <!-- Leyenda -->
+  <g font-size="14" fill="#263238">
+    <g font-weight="700">
+      <circle cx="440" cy="44" r="7" fill="#1E88E5"/><text x="458" y="49">Cabecera</text>
+      <circle cx="440" cy="94" r="7" fill="#FB8C00"/><text x="458" y="99">Márgenes</text>
+      <circle cx="440" cy="144" r="7" fill="#E65100"/><text x="458" y="149">Títulos con estilos (Título 1, Título 2)</text>
+      <circle cx="440" cy="214" r="7" fill="#FFB74D"/><text x="458" y="219">Imagen con leyenda numerada</text>
+      <circle cx="440" cy="304" r="7" fill="#90A4AE"/><text x="458" y="309">Tabla</text>
+      <circle cx="440" cy="374" r="7" fill="#546E7A"/><text x="458" y="379">Nota al pie</text>
+      <circle cx="440" cy="444" r="7" fill="#43A047"/><text x="458" y="449">Pie de página con el número</text>
+    </g>
+    <g font-size="12" fill="#546E7A">
+      <text x="458" y="66">Se repite en todas las páginas: título, autor...</text>
+      <text x="458" y="116">Espacio en blanco alrededor del texto</text>
+      <text x="458" y="166">Permiten crear el sumario (índice) automático</text>
+      <text x="458" y="236">«Ilustración 1», «Ilustración 2»... se numeran solos</text>
+      <text x="458" y="326">Para datos ordenados en filas y columnas</text>
+      <text x="458" y="396">Aclaraciones al final de la página</text>
+      <text x="458" y="466">El número se actualiza solo</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Un cable submarino por dentro, capa a capa</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#546E7A"/></marker></defs>
+  <rect width="900" height="520" fill="#FFFFFF"/>
+  <defs><linearGradient id="gcub" gradientUnits="userSpaceOnUse" x1="220.9" y1="314.8" x2="278.9" y2="415.2"><stop offset="0" stop-color="#263238" stop-opacity=".75"/><stop offset=".35" stop-color="#455A64"/><stop offset="1" stop-color="#263238"/></linearGradient><linearGradient id="garm" gradientUnits="userSpaceOnUse" x1="311.5" y1="271.7" x2="361.5" y2="358.3"><stop offset="0" stop-color="#78909C" stop-opacity=".75"/><stop offset=".35" stop-color="#B0BEC5"/><stop offset="1" stop-color="#78909C"/></linearGradient><linearGradient id="gais" gradientUnits="userSpaceOnUse" x1="399.8" y1="234.6" x2="437.8" y2="300.4"><stop offset="0" stop-color="#E0E0E0" stop-opacity=".75"/><stop offset=".35" stop-color="#FAFAFA"/><stop offset="1" stop-color="#E0E0E0"/></linearGradient><linearGradient id="gcob" gradientUnits="userSpaceOnUse" x1="478.1" y1="210.2" x2="498.1" y2="244.8"><stop offset="0" stop-color="#C76B2B" stop-opacity=".75"/><stop offset=".35" stop-color="#F4B183"/><stop offset="1" stop-color="#C76B2B"/></linearGradient><linearGradient id="gace" gradientUnits="userSpaceOnUse" x1="532.5" y1="184.5" x2="547.5" y2="210.5"><stop offset="0" stop-color="#78909C" stop-opacity=".75"/><stop offset=".35" stop-color="#CFD8DC"/><stop offset="1" stop-color="#78909C"/></linearGradient><linearGradient id="ggel" gradientUnits="userSpaceOnUse" x1="584.2" y1="163.9" x2="591.2" y2="176.1"><stop offset="0" stop-color="#F9A825" stop-opacity=".75"/><stop offset=".35" stop-color="#FFF59D"/><stop offset="1" stop-color="#F9A825"/></linearGradient></defs>
+  <rect x="640" y="400" width="240" height="100" rx="12" fill="#FFF8E1" stroke="#FFB300" stroke-width="2"/>
+  <text x="760" y="426" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">¿Cuánto mide?</text>
+  <text x="760" y="448" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">En el fondo del océano: unos 2 cm,</text>
+  <text x="760" y="466" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">como una manguera, y sin armadura.</text>
+  <text x="760" y="486" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">Cerca de la costa: hasta 5 cm.</text>
+  <ellipse cx="120.0" cy="440.0" rx="58" ry="33.5" transform="rotate(60 120.0 440.0)" fill="url(#gcub)" stroke="#263238" stroke-width="1.2"/>
+  <path d="M91.0 389.8 L220.9 314.8 L278.9 415.2 L149.0 490.2 L145.0 492.0 L140.5 492.8 L135.7 492.8 L130.6 491.9 L125.4 490.0 L120.0 487.3 L114.7 483.9 L109.4 479.6 L104.3 474.7 L99.5 469.2 L95.1 463.1 L91.0 456.7 L87.5 450.0 L84.5 443.2 L82.1 436.2 L80.4 429.4 L79.4 422.7 L79.0 416.3 L79.3 410.3 L80.4 404.9 L82.1 400.0 L84.5 395.8 L87.5 392.4 Z" fill="url(#gcub)"/>
+  <path d="M220.9 314.8 L91.0 389.8 L87.5 392.4 L84.5 395.8 L82.1 400.0 L80.4 404.9 L79.3 410.3 L79.0 416.3 L79.4 422.7 L80.4 429.4 L82.1 436.2 L84.5 443.2 L87.5 450.0 L91.0 456.7 L95.1 463.1 L99.5 469.2 L104.3 474.7 L109.4 479.6 L114.7 483.9 L120.0 487.3 L125.4 490.0 L130.6 491.9 L135.7 492.8 L140.5 492.8 L145.0 492.0 L149.0 490.2 L278.9 415.2" fill="none" stroke="#263238" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="249.9" cy="365.0" rx="58" ry="33.5" transform="rotate(60 249.9 365.0)" fill="#455A64" stroke="#263238" stroke-width="1.2"/>
+  <path d="M224.9 321.7 L311.5 271.7 L361.5 358.3 L274.9 408.3 L271.4 409.8 L267.6 410.6 L263.4 410.5 L259.1 409.7 L254.5 408.1 L249.9 405.8 L245.3 402.8 L240.8 399.1 L236.4 394.9 L232.2 390.1 L228.4 385.0 L224.9 379.4 L221.9 373.6 L219.3 367.7 L217.3 361.8 L215.8 355.8 L214.9 350.1 L214.6 344.6 L214.9 339.4 L215.8 334.7 L217.2 330.5 L219.3 326.9 L221.9 324.0 Z" fill="url(#garm)"/>
+  <path d="M311.5 271.7 L224.9 321.7 L221.9 324.0 L219.3 326.9 L217.2 330.5 L215.8 334.7 L214.9 339.4 L214.6 344.6 L214.9 350.1 L215.8 355.8 L217.3 361.8 L219.3 367.7 L221.9 373.6 L224.9 379.4 L228.4 385.0 L232.2 390.1 L236.4 394.9 L240.8 399.1 L245.3 402.8 L249.9 405.8 L254.5 408.1 L259.1 409.7 L263.4 410.5 L267.6 410.6 L271.4 409.8 L274.9 408.3 L361.5 358.3" fill="none" stroke="#263238" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="215.3" y1="336.9" x2="315.7" y2="278.9" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="214.6" y1="346.9" x2="319.8" y2="286.1" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="215.8" y1="355.8" x2="324.0" y2="293.3" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="218.0" y1="364.2" x2="328.2" y2="300.6" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="221.1" y1="372.0" x2="332.3" y2="307.8" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="224.9" y1="379.4" x2="336.5" y2="315.0" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="229.4" y1="386.4" x2="340.7" y2="322.2" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="234.7" y1="393.0" x2="344.8" y2="329.4" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="240.8" y1="399.1" x2="349.0" y2="336.7" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="247.9" y1="404.6" x2="353.2" y2="343.9" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="256.9" y1="409.1" x2="357.3" y2="351.1" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <ellipse cx="336.5" cy="315.0" rx="50" ry="28.8" transform="rotate(60 336.5 315.0)" fill="#455A64" stroke="#263238" stroke-width="1.2"/>
+  <ellipse cx="358.5" cy="353.1" rx="5.7" ry="3.3" transform="rotate(60 358.5 353.1)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="363.4" cy="348.5" rx="5.7" ry="3.3" transform="rotate(60 363.4 348.5)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="366.6" cy="341.7" rx="5.7" ry="3.3" transform="rotate(60 366.6 341.7)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="367.6" cy="333.0" rx="5.7" ry="3.3" transform="rotate(60 367.6 333.0)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="366.5" cy="323.1" rx="5.7" ry="3.3" transform="rotate(60 366.5 323.1)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="363.4" cy="312.6" rx="5.7" ry="3.3" transform="rotate(60 363.4 312.6)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="358.5" cy="302.3" rx="5.7" ry="3.3" transform="rotate(60 358.5 302.3)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="352.0" cy="292.9" rx="5.7" ry="3.3" transform="rotate(60 352.0 292.9)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="344.5" cy="285.0" rx="5.7" ry="3.3" transform="rotate(60 344.5 285.0)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="336.5" cy="279.1" rx="5.7" ry="3.3" transform="rotate(60 336.5 279.1)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="328.4" cy="275.7" rx="5.7" ry="3.3" transform="rotate(60 328.4 275.7)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="320.9" cy="274.9" rx="5.7" ry="3.3" transform="rotate(60 320.9 274.9)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="314.5" cy="276.9" rx="5.7" ry="3.3" transform="rotate(60 314.5 276.9)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="309.6" cy="281.5" rx="5.7" ry="3.3" transform="rotate(60 309.6 281.5)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="306.5" cy="288.3" rx="5.7" ry="3.3" transform="rotate(60 306.5 288.3)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="305.4" cy="297.0" rx="5.7" ry="3.3" transform="rotate(60 305.4 297.0)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="306.5" cy="306.9" rx="5.7" ry="3.3" transform="rotate(60 306.5 306.9)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="309.6" cy="317.4" rx="5.7" ry="3.3" transform="rotate(60 309.6 317.4)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="314.5" cy="327.7" rx="5.7" ry="3.3" transform="rotate(60 314.5 327.7)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="321.0" cy="337.1" rx="5.7" ry="3.3" transform="rotate(60 321.0 337.1)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="328.5" cy="345.0" rx="5.7" ry="3.3" transform="rotate(60 328.5 345.0)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="336.5" cy="350.9" rx="5.7" ry="3.3" transform="rotate(60 336.5 350.9)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="344.6" cy="354.3" rx="5.7" ry="3.3" transform="rotate(60 344.6 354.3)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="352.1" cy="355.1" rx="5.7" ry="3.3" transform="rotate(60 352.1 355.1)" fill="#B0BEC5" stroke="#37474F" stroke-width=".8"/>
+  <path d="M317.5 282.1 L399.8 234.6 L437.8 300.4 L355.5 347.9 L352.9 349.1 L349.9 349.6 L346.8 349.6 L343.5 349.0 L340.0 347.8 L336.5 346.0 L333.0 343.7 L329.6 340.9 L326.2 337.7 L323.1 334.1 L320.2 330.2 L317.5 326.0 L315.2 321.6 L313.2 317.1 L311.7 312.5 L310.6 308.0 L309.9 303.7 L309.6 299.5 L309.9 295.6 L310.6 292.0 L311.7 288.8 L313.2 286.0 L315.2 283.8 Z" fill="url(#gais)"/>
+  <path d="M399.8 234.6 L317.5 282.1 L315.2 283.8 L313.2 286.0 L311.7 288.8 L310.6 292.0 L309.9 295.6 L309.6 299.5 L309.9 303.7 L310.6 308.0 L311.7 312.5 L313.2 317.1 L315.2 321.6 L317.5 326.0 L320.2 330.2 L323.1 334.1 L326.2 337.7 L329.6 340.9 L333.0 343.7 L336.5 346.0 L340.0 347.8 L343.5 349.0 L346.8 349.6 L349.9 349.6 L352.9 349.1 L355.5 347.9 L437.8 300.4" fill="none" stroke="#263238" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="418.8" cy="267.5" rx="38" ry="21.9" transform="rotate(60 418.8 267.5)" fill="#FAFAFA" stroke="#263238" stroke-width="1.2"/>
+  <path d="M408.8 250.2 L478.1 210.2 L498.1 244.8 L428.8 284.8 L427.4 285.4 L425.9 285.7 L424.2 285.7 L422.4 285.4 L420.6 284.8 L418.8 283.8 L416.9 282.6 L415.1 281.2 L413.4 279.5 L411.7 277.6 L410.2 275.5 L408.8 273.3 L407.6 271.0 L406.5 268.6 L405.7 266.2 L405.1 263.8 L404.8 261.5 L404.6 259.3 L404.8 257.3 L405.1 255.4 L405.7 253.7 L406.5 252.3 L407.6 251.1 Z" fill="url(#gcob)"/>
+  <path d="M478.1 210.2 L408.8 250.2 L407.6 251.1 L406.5 252.3 L405.7 253.7 L405.1 255.4 L404.8 257.3 L404.6 259.3 L404.8 261.5 L405.1 263.8 L405.7 266.2 L406.5 268.6 L407.6 271.0 L408.8 273.3 L410.2 275.5 L411.7 277.6 L413.4 279.5 L415.1 281.2 L416.9 282.6 L418.8 283.8 L420.6 284.8 L422.4 285.4 L424.2 285.7 L425.9 285.7 L427.4 285.4 L428.8 284.8 L498.1 244.8" fill="none" stroke="#263238" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="488.1" cy="227.5" rx="20" ry="11.5" transform="rotate(60 488.1 227.5)" fill="#F4B183" stroke="#263238" stroke-width="1.2"/>
+  <path d="M480.6 214.5 L532.5 184.5 L547.5 210.5 L495.6 240.5 L494.5 240.9 L493.4 241.2 L492.1 241.2 L490.8 240.9 L489.4 240.4 L488.1 239.7 L486.7 238.8 L485.3 237.7 L484.0 236.5 L482.8 235.0 L481.6 233.5 L480.6 231.8 L479.7 230.1 L478.9 228.3 L478.3 226.5 L477.8 224.8 L477.5 223.0 L477.5 221.4 L477.5 219.8 L477.8 218.4 L478.3 217.2 L478.9 216.1 L479.6 215.2 Z" fill="url(#gace)"/>
+  <path d="M532.5 184.5 L480.6 214.5 L479.6 215.2 L478.9 216.1 L478.3 217.2 L477.8 218.4 L477.5 219.8 L477.5 221.4 L477.5 223.0 L477.8 224.8 L478.3 226.5 L478.9 228.3 L479.7 230.1 L480.6 231.8 L481.6 233.5 L482.8 235.0 L484.0 236.5 L485.3 237.7 L486.7 238.8 L488.1 239.7 L489.4 240.4 L490.8 240.9 L492.1 241.2 L493.4 241.2 L494.5 240.9 L495.6 240.5 L547.5 210.5" fill="none" stroke="#263238" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="477.7" y1="219.1" x2="533.8" y2="186.7" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="477.5" y1="222.1" x2="535.0" y2="188.8" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="477.8" y1="224.8" x2="536.3" y2="191.0" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="478.5" y1="227.2" x2="537.5" y2="193.2" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="479.4" y1="229.6" x2="538.8" y2="195.3" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="480.6" y1="231.8" x2="540.0" y2="197.5" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="481.9" y1="233.9" x2="541.3" y2="199.7" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="483.5" y1="235.9" x2="542.5" y2="201.8" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="485.3" y1="237.7" x2="543.8" y2="204.0" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="487.5" y1="239.4" x2="545.0" y2="206.2" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <line x1="490.2" y1="240.7" x2="546.3" y2="208.3" stroke="#78909C" stroke-width="1.3" opacity=".8"/>
+  <ellipse cx="540.0" cy="197.5" rx="15" ry="8.7" transform="rotate(60 540.0 197.5)" fill="#455A64" stroke="#263238" stroke-width="1.2"/>
+  <ellipse cx="545.5" cy="207.0" rx="3.8" ry="2.2" transform="rotate(60 545.5 207.0)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="547.8" cy="202.8" rx="3.8" ry="2.2" transform="rotate(60 547.8 202.8)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="546.4" cy="196.0" rx="3.8" ry="2.2" transform="rotate(60 546.4 196.0)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="542.0" cy="190.0" rx="3.8" ry="2.2" transform="rotate(60 542.0 190.0)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="536.7" cy="187.5" rx="3.8" ry="2.2" transform="rotate(60 536.7 187.5)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="533.0" cy="189.6" rx="3.8" ry="2.2" transform="rotate(60 533.0 189.6)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="532.5" cy="195.5" rx="3.8" ry="2.2" transform="rotate(60 532.5 195.5)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="535.6" cy="202.3" rx="3.8" ry="2.2" transform="rotate(60 535.6 202.3)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <ellipse cx="540.7" cy="206.8" rx="3.8" ry="2.2" transform="rotate(60 540.7 206.8)" fill="#CFD8DC" stroke="#37474F" stroke-width=".8"/>
+  <path d="M536.5 191.4 L584.2 163.9 L591.2 176.1 L543.5 203.6 L543.0 203.8 L542.5 203.9 L541.9 203.9 L541.3 203.8 L540.7 203.5 L540.0 203.2 L539.4 202.8 L538.7 202.3 L538.1 201.7 L537.5 201.0 L537.0 200.3 L536.5 199.5 L536.1 198.7 L535.7 197.9 L535.5 197.0 L535.2 196.2 L535.1 195.4 L535.1 194.6 L535.1 193.9 L535.2 193.3 L535.5 192.7 L535.7 192.2 L536.1 191.8 Z" fill="url(#ggel)"/>
+  <path d="M584.2 163.9 L536.5 191.4 L536.1 191.8 L535.7 192.2 L535.5 192.7 L535.2 193.3 L535.1 193.9 L535.1 194.6 L535.1 195.4 L535.2 196.2 L535.5 197.0 L535.7 197.9 L536.1 198.7 L536.5 199.5 L537.0 200.3 L537.5 201.0 L538.1 201.7 L538.7 202.3 L539.4 202.8 L540.0 203.2 L540.7 203.5 L541.3 203.8 L541.9 203.9 L542.5 203.9 L543.0 203.8 L543.5 203.6 L591.2 176.1" fill="none" stroke="#263238" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="587.7" cy="170.0" rx="7" ry="4.0" transform="rotate(60 587.7 170.0)" fill="#FFF59D" stroke="#263238" stroke-width="1.2"/>
+  <path d="M589.4 173.0 Q635.3 160.7 673.3 148.3" fill="none" stroke="#546E7A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M589.4 173.0 Q635.3 160.7 673.3 148.3" fill="none" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="673.3" cy="148.3" r="4" fill="#FFF59D" opacity=".9"/><circle cx="673.3" cy="148.3" r="1.8" fill="#FFFFFF"/>
+  <path d="M590.1 171.4 Q638.9 154.0 679.6 136.5" fill="none" stroke="#546E7A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M590.1 171.4 Q638.9 154.0 679.6 136.5" fill="none" stroke="#FB8C00" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="679.6" cy="136.5" r="4" fill="#FFF59D" opacity=".9"/><circle cx="679.6" cy="136.5" r="1.8" fill="#FFFFFF"/>
+  <path d="M589.4 169.0 Q636.3 144.2 675.2 119.5" fill="none" stroke="#546E7A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M589.4 169.0 Q636.3 144.2 675.2 119.5" fill="none" stroke="#43A047" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="675.2" cy="119.5" r="4" fill="#FFF59D" opacity=".9"/><circle cx="675.2" cy="119.5" r="1.8" fill="#FFFFFF"/>
+  <path d="M587.7 167.1 Q629.1 137.1 662.6 107.1" fill="none" stroke="#546E7A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M587.7 167.1 Q629.1 137.1 662.6 107.1" fill="none" stroke="#795548" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="662.6" cy="107.1" r="4" fill="#FFF59D" opacity=".9"/><circle cx="662.6" cy="107.1" r="1.8" fill="#FFFFFF"/>
+  <path d="M585.9 167.0 Q621.6 136.8 649.3 106.7" fill="none" stroke="#546E7A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M585.9 167.0 Q621.6 136.8 649.3 106.7" fill="none" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="649.3" cy="106.7" r="4" fill="#FFF59D" opacity=".9"/><circle cx="649.3" cy="106.7" r="1.8" fill="#FFFFFF"/>
+  <path d="M585.2 168.6 Q618.1 143.5 642.9 118.5" fill="none" stroke="#546E7A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M585.2 168.6 Q618.1 143.5 642.9 118.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="642.9" cy="118.5" r="4" fill="#FFF59D" opacity=".9"/><circle cx="642.9" cy="118.5" r="1.8" fill="#FFFFFF"/>
+  <path d="M585.9 171.0 Q620.6 153.3 647.3 135.5" fill="none" stroke="#546E7A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M585.9 171.0 Q620.6 153.3 647.3 135.5" fill="none" stroke="#E53935" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="647.3" cy="135.5" r="4" fill="#FFF59D" opacity=".9"/><circle cx="647.3" cy="135.5" r="1.8" fill="#FFFFFF"/>
+  <path d="M587.7 172.9 Q627.8 160.4 659.9 147.9" fill="none" stroke="#546E7A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M587.7 172.9 Q627.8 160.4 659.9 147.9" fill="none" stroke="#263238" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="659.9" cy="147.9" r="4" fill="#FFF59D" opacity=".9"/><circle cx="659.9" cy="147.9" r="1.8" fill="#FFFFFF"/>
+  <line x1="244.3" y1="435.2" x2="259.3" y2="461.2" stroke="#546E7A" stroke-width="1.5"/>
+  <circle cx="244.3" cy="435.2" r="3.5" fill="#E65100" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="265" y="469" font-size="14.5" font-weight="700" fill="#263238" text-anchor="start">Cubierta de nailon y alquitrán</text>
+  <text x="265" y="486" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="start">aguanta el agua salada</text>
+  <line x1="268.2" y1="296.7" x2="227.2" y2="225.7" stroke="#546E7A" stroke-width="1.5"/>
+  <circle cx="268.2" cy="296.7" r="3.5" fill="#E65100" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="221" y="210" font-size="14.5" font-weight="700" fill="#263238" text-anchor="end">Armadura de hilos de acero</text>
+  <text x="221" y="227" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="end">solo cerca de la costa: anclas y redes</text>
+  <line x1="396.6" y1="324.2" x2="439.1" y2="397.8" stroke="#546E7A" stroke-width="1.5"/>
+  <circle cx="396.6" cy="324.2" r="3.5" fill="#E65100" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="445" y="406" font-size="14.5" font-weight="700" fill="#263238" text-anchor="start">Aislante de polietileno</text>
+  <text x="445" y="423" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="start">separa el cobre del agua</text>
+  <line x1="443.4" y1="230.2" x2="398.7" y2="152.7" stroke="#546E7A" stroke-width="1.5"/>
+  <circle cx="443.4" cy="230.2" r="3.5" fill="#E65100" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="393" y="137" font-size="14.5" font-weight="700" fill="#263238" text-anchor="end">Tubo de cobre</text>
+  <text x="393" y="154" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="end">lleva corriente a los repetidores</text>
+  <line x1="521.5" y1="225.5" x2="566.9" y2="304.1" stroke="#546E7A" stroke-width="1.5"/>
+  <circle cx="521.5" cy="225.5" r="3.5" fill="#E65100" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="573" y="312" font-size="14.5" font-weight="700" fill="#263238" text-anchor="start">Hilos de acero</text>
+  <text x="573" y="329" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="start">hacen el cable resistente</text>
+  <line x1="560.3" y1="177.7" x2="514.0" y2="97.4" stroke="#546E7A" stroke-width="1.5"/>
+  <circle cx="560.3" cy="177.7" r="3.5" fill="#E65100" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="508" y="81" font-size="14.5" font-weight="700" fill="#263238" text-anchor="end">Tubo con gel</text>
+  <text x="508" y="98" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="end">protege las fibras del agua</text>
+  <line x1="681" y1="124" x2="727" y2="124" stroke="#546E7A" stroke-width="1.5"/>
+  <text x="733" y="122" font-size="15.5" font-weight="700" fill="#F57F17" text-anchor="start">Fibras ópticas</text>
+  <text x="733" y="140" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="start">finas como un pelo: por ellas</text>
+  <text x="733" y="156" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="start">viaja la luz con los datos</text>
+</svg>

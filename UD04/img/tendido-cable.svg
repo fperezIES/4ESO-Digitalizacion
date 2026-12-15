@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Cómo se tiende un cable submarino</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#546E7A"/></marker></defs>
+  <rect width="900" height="470" fill="#FFFFFF"/>
+  <defs><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#81D4FA"/><stop offset="1" stop-color="#01579B"/></linearGradient></defs>
+  <rect width="900" height="132" fill="#E3F2FD"/>
+  <rect y="132" width="900" height="338" fill="url(#agua)"/>
+  <path d="M0 400 L520 400 L610 388 L680 330 L740 240 L790 160 L815 132 L900 132 L900 470 L0 470 Z" fill="#D7CCC8" stroke="#8D6E63" stroke-width="2"/>
+  <rect x="815" y="124" width="85" height="10" fill="#A5D6A7"/>
+  <g transform="translate(821.0 72.1) scale(0.740)"><path d="M66 14 V3" stroke="#78909C" stroke-width="2"/><path d="M58 6 Q66 13 74 6" fill="none" stroke="#78909C" stroke-width="2"/><circle cx="66" cy="3" r="2" fill="#EF5350"/> <rect x="18" y="14" width="64" height="52" fill="#CFD8DC" stroke="#78909C" stroke-width="2"/> <g fill="#81D4FA"><rect x="25" y="21" width="10" height="8"/><rect x="45" y="21" width="10" height="8"/><rect x="65" y="21" width="10" height="8"/><rect x="25" y="35" width="10" height="8"/><rect x="45" y="35" width="10" height="8"/><rect x="65" y="35" width="10" height="8"/></g> <rect x="43" y="50" width="14" height="16" fill="#607D8B"/></g>
+  <text x="858" y="22" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">Estación</text>
+  <text x="858" y="38" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">de amarre</text>
+  <path d="M515 396 L520 396 L610 384 L650 360" fill="none" stroke="#F9A825" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M650 360 L650 372 680 344 L740 254 L790 174 L815 146 L845 146 L850 122" fill="none" stroke="#F9A825" stroke-width="4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+  <g transform="rotate(-3 572 392)"><rect x="548" y="383" width="48" height="16" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="2"/><path d="M560 383 V399 M584 383 V399" stroke="#455A64" stroke-width="1.5"/></g>
+  <g transform="translate(662 336) rotate(-38)"><path d="M-22 6 L18 6 L26 -4 L-14 -4 Z" fill="#FFB300" stroke="#5D4037" stroke-width="2"/><path d="M-6 6 L-2 18 L4 6" fill="#5D4037"/><circle cx="-16" cy="8" r="4" fill="#455A64"/><circle cx="16" cy="8" r="4" fill="#455A64"/></g>
+  <path d="M405 110 C 470 192, 470 300, 515 396" fill="none" stroke="#F9A825" stroke-width="5"/>
+  <path d="M96 102 L420 104 L405 150 L140 150 Z" fill="#1565C0" stroke="#0D47A1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="140" y="52" width="76" height="50" fill="#FFFFFF" stroke="#78909C" stroke-width="2"/>
+  <rect x="150" y="62" width="56" height="10" fill="#81D4FA"/>
+  <path d="M178 52 V20" stroke="#78909C" stroke-width="3"/>
+  <rect x="168" y="28" width="20" height="5" rx="2" fill="#78909C"/>
+  <rect x="232" y="106" width="150" height="38" rx="4" fill="#0D47A1"/>
+  <circle cx="270" cy="125" r="6" fill="none" stroke="#F9A825" stroke-width="2.5"/>
+  <circle cx="270" cy="125" r="11" fill="none" stroke="#F9A825" stroke-width="2.5"/>
+  <circle cx="270" cy="125" r="16" fill="none" stroke="#F9A825" stroke-width="2.5"/>
+  <circle cx="344" cy="125" r="6" fill="none" stroke="#F9A825" stroke-width="2.5"/>
+  <circle cx="344" cy="125" r="11" fill="none" stroke="#F9A825" stroke-width="2.5"/>
+  <circle cx="344" cy="125" r="16" fill="none" stroke="#F9A825" stroke-width="2.5"/>
+  <path d="M392 104 L412 80 L420 104" fill="none" stroke="#ECEFF1" stroke-width="4"/>
+  <circle cx="412" cy="90" r="10" fill="#ECEFF1" stroke="#455A64" stroke-width="2.5"/>
+  <path d="M400 90 C 405 102, 406 106, 405 110" fill="none" stroke="#F9A825" stroke-width="4"/>
+  <path d="M0 132 H900" stroke="#FFFFFF" stroke-width="2" opacity=".7"/>
+  <path d="M80 116 H34" stroke="#263238" stroke-width="3" marker-end="url(#f)"/>
+  <text x="56" y="108" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">avanza</text>
+  <rect x="242" y="18" width="270" height="54" rx="10" fill="#FFFFFF" stroke="#90CAF9" stroke-width="1.5"/>
+  <circle cx="254" cy="35" r="11" fill="#E65100"/>
+  <text x="254" y="40" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="270" y="40" font-size="14" font-weight="700" fill="#263238" text-anchor="start">El barco lleva el cable enrollado</text>
+  <text x="270" y="58" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">en tanques: miles de kilómetros</text>
+  <rect x="536" y="32" width="262" height="70" rx="10" fill="#FFFFFF" stroke="#90CAF9" stroke-width="1.5"/>
+  <circle cx="548" cy="49" r="11" fill="#E65100"/>
+  <text x="548" y="54" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="564" y="54" font-size="14" font-weight="700" fill="#263238" text-anchor="start">Lo suelta por la popa</text>
+  <text x="564" y="72" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">mientras avanza despacio, y el cable</text>
+  <text x="564" y="88" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">baja hasta el fondo</text>
+  <text x="70" y="250" font-size="14" font-weight="700" fill="#FFFFFF">Hasta 8 km de profundidad</text>
+  <text x="70" y="268" font-size="12.5" fill="#E3F2FD">en medio del océano (dibujo sin escala)</text>
+  <path d="M50 144 V385" stroke="#E3F2FD" stroke-width="2" marker-end="url(#f)"/>
+  <circle cx="314" cy="431" r="11" fill="#E65100"/>
+  <text x="314" y="436" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="330" y="436" font-size="14" font-weight="700" fill="#263238" text-anchor="start">Cada 50–100 km, un repetidor</text>
+  <text x="330" y="454" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">refuerza la luz para que llegue lejos</text>
+  <rect x="560" y="188" width="160" height="74" rx="10" fill="#FFFFFF" stroke="#90CAF9" stroke-width="1.5"/>
+  <circle cx="572" cy="205" r="11" fill="#E65100"/>
+  <text x="572" y="210" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="588" y="210" font-size="14" font-weight="700" fill="#263238" text-anchor="start">Cerca de la costa,</text>
+  <text x="588" y="228" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">un arado lo entierra</text>
+  <text x="588" y="244" font-size="12.5" font-weight="400" fill="#263238" text-anchor="start">para protegerlo</text>
+  <line x1="700" y1="262" x2="672" y2="318" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="735" y="452" font-size="12.5" font-weight="700" fill="#263238" text-anchor="middle">En tierra, el cable llega a la estación de amarre</text>
+</svg>

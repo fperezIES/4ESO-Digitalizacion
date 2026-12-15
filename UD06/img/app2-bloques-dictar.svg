@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592" height="226" viewBox="0 0 592 226" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Bloques para dictar con la voz</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="592" height="226" rx="12" fill="#F5F5F5"/>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="14" width="464.7" height="84.0" rx="14" fill="none"/>
+</g>
+<rect x="14" y="14.0" width="464.7" height="30.5" fill="#B18E35"/>
+<rect x="14" y="44.0" width="82.8" height="38.5" fill="#B18E35"/>
+<rect x="14" y="82.0" width="464.7" height="16.5" fill="#B18E35"/>
+<rect x="14" y="14" width="464.7" height="84.0" rx="14" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="33.5" class="t">cuando</text>
+<rect x="76.6" y="19.0" width="111.1" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#6A551F" stroke-opacity="0.5"/>
+<text x="82.6" y="33.5" class="t">BotónDictar ▾</text>
+<text x="193.7" y="33.5" class="t">.Clic</text>
+<text x="22" y="61.0" class="t">ejecutar</text>
+<rect x="96.8" y="44.0" width="381.9" height="38.0" fill="#FFFFFF"/>
+<path d="M96.8 44.0 v38.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 50 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h337.9 q4 0 4 4 v26 q0 4 -4 4 h-337.9 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#7C5385" stroke="#5D3E63" stroke-width="1.2"/>
+<text x="106.8" y="67.5" class="t">llamar</text>
+<rect x="161.4" y="53.0" width="184.0" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#4A314F" stroke-opacity="0.5"/>
+<text x="167.4" y="67.5" class="t">ReconocimientoDeVoz1 ▾</text>
+<text x="351.4" y="67.5" class="t">.ObtenerTexto</text>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="116" width="558.7" height="92.0" rx="14" fill="none"/>
+</g>
+<rect x="14" y="116.0" width="558.7" height="30.5" fill="#B18E35"/>
+<rect x="14" y="146.0" width="82.8" height="46.5" fill="#B18E35"/>
+<rect x="14" y="192.0" width="558.7" height="16.5" fill="#B18E35"/>
+<rect x="14" y="116" width="558.7" height="92.0" rx="14" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="135.5" class="t">cuando</text>
+<rect x="76.6" y="121.0" width="184.0" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#6A551F" stroke-opacity="0.5"/>
+<text x="82.6" y="135.5" class="t">ReconocimientoDeVoz1 ▾</text>
+<text x="266.6" y="135.5" class="t">.DespuésDeObtenerTexto</text>
+<text x="450.8" y="135.5" class="t">Resultado</text>
+<text x="22" y="163.0" class="t">ejecutar</text>
+<rect x="96.8" y="146.0" width="475.9" height="46.0" fill="#FFFFFF"/>
+<path d="M96.8 146.0 v46.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 152 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h431.9 q4 0 4 4 v34 q0 4 -4 4 h-431.9 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="106.8" y="173.5" class="t">poner</text>
+<rect x="153.3" y="159.0" width="103.0" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="159.3" y="173.5" class="t">CampoFrase ▾</text>
+<text x="262.3" y="173.5" class="t">.</text>
+<rect x="276.4" y="159.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="282.4" y="173.5" class="t">Texto ▾</text>
+<text x="344.9" y="173.5" class="t">como</text>
+<path d="M389.3 161.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="389.3" y="155.0" width="161.4" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="397.3" y="173.5" class="t">tomar</text>
+<rect x="443.8" y="159.0" width="94.9" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="449.8" y="173.5" class="t">Resultado ▾</text>
+</svg>

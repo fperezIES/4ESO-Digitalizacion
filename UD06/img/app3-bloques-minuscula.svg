@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="479" height="76" viewBox="0 0 479 76" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Bloque para limpiar la respuesta</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="479" height="76" rx="12" fill="#F5F5F5"/>
+<path d="M20.0 20.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="20.0" y="14.0" width="439.7" height="44" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="28.0" y="40.5" class="t">minúscula</text>
+<path d="M112.9 24.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="112.9" y="18.0" width="334.8" height="36" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="120.9" y="40.5" class="t">recortar</text>
+<path d="M197.7 28.0 h-5 v10 h5 z" fill="#439970" stroke="#327254"/>
+<rect x="197.7" y="22.0" width="238.0" height="28" rx="5" fill="#439970" stroke="#327254"/>
+<rect x="205.7" y="26.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="211.7" y="40.5" class="t">CampoRespuesta ▾</text>
+<text x="347.1" y="40.5" class="t">.</text>
+<rect x="361.2" y="26.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="367.2" y="40.5" class="t">Texto ▾</text>
+</svg>

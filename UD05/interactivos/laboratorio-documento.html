@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio del documento</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A;
+    --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE; --acento: #E65100;
+    --azul: #1E88E5; --morado: #6A1B9A; --rejilla: #CFD8DC; --cabecera: #ECEFF1; --linea: #B0BEC5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 920px; margin: 0 auto; padding: 14px 16px 24px; }
+  h1 { font-size: 21px; margin: 0 0 10px; }
+  .modos { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .modos a { text-decoration: none; border: 2px solid var(--borde); background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; color: var(--texto); }
+  .modos a[aria-current="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .marcador { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--suave); font-weight: 700; flex-wrap: wrap; }
+  .puntos span { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--cabecera); margin-left: 3px; vertical-align: middle; }
+  .puntos span.ok { background: var(--ok); } .puntos span.mal { background: var(--mal); } .puntos span.ya { outline: 2px solid var(--acento); }
+  .reto { background: #fff; border: 2px solid var(--borde); border-radius: 14px; padding: 12px 14px; font-size: 18px; line-height: 1.4; margin-bottom: 12px; }
+  .reto .pista { display: block; font-size: 14px; color: var(--suave); margin-top: 4px; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; padding: 8px 16px; font-weight: 700; border: 2px solid var(--borde); background: #fff; color: var(--texto); }
+  button.principal { background: var(--acento); border-color: var(--acento); color: #fff; }
+  button.activo { background: var(--tarjeta); border-color: var(--acento); }
+  button:disabled { opacity: .5; cursor: default; }
+  .opciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .mensaje { margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-size: 16px; line-height: 1.45; background: var(--tarjeta); border: 2px solid var(--borde); min-height: 48px; }
+  .mensaje.ok { background: var(--ok-fondo); border-color: var(--ok); }
+  .mensaje.mal { background: var(--mal-fondo); border-color: var(--mal); }
+  .final { text-align: center; padding: 26px 10px; background: #fff; border: 2px solid var(--borde); border-radius: 14px; }
+  .final .grande { font-size: 44px; font-weight: 800; color: var(--acento); }
+
+  /* Páginas simuladas */
+  .hoja { background: #fff; border: 1px solid #90A4AE; box-shadow: 4px 4px 0 #CFD8DC; padding: 18px 22px; font-family: "Liberation Serif", "Times New Roman", serif; font-size: 16px; line-height: 1.5; }
+  .marca { color: var(--azul); font-family: Roboto, Arial, sans-serif; font-weight: 700; }
+  .hoja .linea { white-space: pre-wrap; min-height: 1.5em; }
+  .cazable, .normal { cursor: pointer; border-radius: 4px; }
+  .cazable:hover, .normal:hover { background: #FFF3E0; }
+  .cazado { background: var(--ok-fondo) !important; outline: 2px solid var(--ok); }
+  .fallado { animation: temblor .3s; background: var(--mal-fondo); }
+  @keyframes temblor { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
+  /* Párrafo */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .dos h3 { margin: 0 0 6px; font-size: 15px; color: var(--suave); }
+  .parr p { margin: 0; font-family: "Liberation Serif", "Times New Roman", serif; font-size: 14px; }
+  .controles { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; margin-top: 12px; background: #fff; border: 2px solid var(--rejilla); border-radius: 12px; padding: 12px; }
+  .controles label { font-weight: 700; font-size: 14px; }
+  .controles input[type=range] { width: 100%; }
+  .controles select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--rejilla); }
+  .grupo { display: flex; gap: 6px; flex-wrap: wrap; }
+  .grupo button { padding: 4px 10px; font-size: 14px; }
+
+  /* Estilos */
+  .estilos-doc { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+  .est-par { padding: 4px 8px; margin: 2px 0; border-radius: 6px; cursor: pointer; border: 2px solid transparent; font-family: "Liberation Serif", "Times New Roman", serif; }
+  .est-par.sel { border-color: var(--acento); background: #FFF3E0; }
+  .est-par .chip { font-family: Roboto, Arial, sans-serif; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-right: 6px; background: var(--cabecera); color: var(--suave); white-space: nowrap; }
+  .e-tg { font-size: 24px; font-weight: 700; text-align: center; } .e-tg .chip { background: #263238; color: #fff; }
+  .e-t1 { font-size: 20px; font-weight: 700; color: var(--acento); font-family: Roboto, Arial, sans-serif !important; } .e-t1 .chip { background: #FFE0B2; color: var(--acento); }
+  .e-t2 { font-size: 17px; font-weight: 700; color: var(--morado); font-family: Roboto, Arial, sans-serif !important; } .e-t2 .chip { background: #F3E5F5; color: var(--morado); }
+  .e-ct { font-size: 15px; } .e-ct .chip { background: var(--ok-fondo); color: var(--ok); }
+  .panel { background: #fff; border: 2px solid var(--rejilla); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; }
+  .panel h4 { margin: 0 0 6px; font-size: 14px; }
+  .panel .vacio { color: var(--suave); font-style: italic; }
+  .panel .n2 { padding-left: 16px; color: var(--morado); }
+  .barra-est { display: flex; gap: 6px; flex-wrap: wrap; position: sticky; top: 0; background: var(--fondo); padding: 6px 0; z-index: 2; }
+
+  /* Ajuste */
+  .mini { width: 100%; max-width: 280px; aspect-ratio: 210/170; background: #fff; border: 1px solid #90A4AE; box-shadow: 3px 3px 0 #CFD8DC; position: relative; overflow: hidden; padding: 10px; }
+  .mini .l { height: 6px; border-radius: 3px; background: var(--linea); margin: 0 0 6px; }
+  .mini .img { position: absolute; background: #FFE0B2; border: 2px solid #FB8C00; border-radius: 3px; }
+  .ajuste-fila { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* Citas */
+  .piezas { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; min-height: 44px; }
+  .pieza { background: #fff; border: 2px solid var(--azul); border-radius: 10px; padding: 6px 10px; cursor: pointer; font-family: "Liberation Serif", "Times New Roman", serif; font-size: 16px; }
+  .pieza.usada { visibility: hidden; }
+  .construida { background: #fff; border: 2px dashed var(--rejilla); border-radius: 12px; padding: 12px; min-height: 52px; font-family: "Liberation Serif", "Times New Roman", serif; font-size: 17px; line-height: 1.5; }
+  .construida span { cursor: pointer; }
+  .construida span:hover { text-decoration: line-through; color: var(--mal); }
+  @media (max-width: 640px) { .dos, .estilos-doc { grid-template-columns: 1fr; } .reto { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Laboratorio del documento</h1>
+  <nav class="modos" aria-label="Modo">
+    <a href="#marcas" data-m="marcas">1. Caza los errores</a>
+    <a href="#parrafo" data-m="parrafo">2. Ajusta el párrafo</a>
+    <a href="#estilos" data-m="estilos">3. Ponle estilo</a>
+    <a href="#ajuste" data-m="ajuste">4. ¿Cómo la coloco?</a>
+    <a href="#citas" data-m="citas">5. Ordena la referencia</a>
+  </nav>
+  <div class="marcador"><span id="progreso"></span><span class="puntos" id="puntos"></span></div>
+  <div id="zona"></div>
+</div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const barajar = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const zona = () => $('#zona');
+function puntos(estados, actual) {
+  $('#puntos').innerHTML = estados.map((e, i) => `<span class="${e || ''} ${i === actual ? 'ya' : ''}"></span>`).join('');
+}
+function mensaje(html, tipo) { const m = $('#msg'); m.className = 'mensaje ' + (tipo || ''); m.innerHTML = html; }
+function finalizar(texto, nota) {
+  zona().innerHTML = `<div class="final"><div class="grande">${nota}</div><p>${texto}</p><button class="principal" id="otra">Otra vez</button></div>`;
+  $('#otra').onclick = () => iniciar(modoActual);
+}
+
+/* =====================================================================
+   1. CAZA LOS ERRORES (marcas de formato)
+   ===================================================================== */
+const ERRORES = {
+  centrar: 'Espacios para centrar el título. Usa el botón Centrar (Ctrl + E).',
+  intros: 'Muchos Intro para bajar a la página siguiente. Usa un salto de página (Ctrl + Intro).',
+  sangria: 'Tabuladores para meter la línea. Usa la sangría de Formato → Párrafo….',
+  guion: 'Guion escrito a mano. Usa el botón Lista no ordenada.',
+  doble: 'Dos espacios seguidos entre palabras. Bórralo (Buscar y reemplazar).',
+  columnas: 'Columnas hechas con tabuladores. Usa una tabla (Tabla → Convertir → Texto en tabla).',
+  renglon: 'Salto de línea (Mayús + Intro) para cortar la línea: si cambias la letra, queda descolocado. Deja que el texto siga solo.',
+  pagina: '«Página 2» escrito a mano. El número se pone con un campo en el pie de página.',
+};
+const S = n => '·'.repeat(n);
+// Cada línea: lista de [texto, idError?]. Las marcas ¶ · → ↵ se pintan en azul.
+const DOC_MARCAS = [
+  [[S(18), 'centrar'], ['LAS FIESTAS DE MI PUEBLO'], ['¶']],
+  [['Lucía·Martínez·Soler¶']],
+  [['¶', 'intros']], [['¶', 'intros']], [['¶', 'intros']], [['¶', 'intros']], [['¶', 'intros']],
+  [['1.·Introducción¶']],
+  [['→→', 'sangria'], ['Las·fiestas·se·celebran·en·verano.·Duran·cinco¶']],
+  [['días·y·hay·actividades·para·todas·las·edades:·', null], ['↵', 'renglon']],
+  [['música,·deporte·y·comida·popular.¶']],
+  [['-·', 'guion'], ['Concierto·de·la·banda¶']],
+  [['-·', 'guion'], ['Concurso·de·paellas¶']],
+  [['El·desfile·es·el·acto·más·esperado·y·el', null], ['··', 'doble'], ['que·más·gente·reúne.¶']],
+  [['Día', null], ['→→', 'columnas'], ['Acto', null], ['→', 'columnas'], ['Hora¶']],
+  [['Lunes', null], ['→→', 'columnas'], ['Pregón', null], ['→', 'columnas'], ['20:00¶']],
+  [[S(30), 'pagina'], ['Página·2¶', 'pagina']],
+];
+function pintarMarcas(t) { return esc(t).replace(/([·¶→↵])/g, '<span class="marca">$1</span>'); }
+function modoMarcas() {
+  const tipos = Object.keys(ERRORES);
+  const encontrados = new Set();
+  let fallos = 0;
+  zona().innerHTML = `
+    <div class="reto">Estas son las marcas de formato de un documento mal hecho. <b>Haz clic en los 8 errores.</b>
+      <span class="pista">¶ = Intro · · = espacio · → = tabulador · ↵ = salto de línea (Mayús + Intro)</span></div>
+    <div class="hoja" id="hoja">${DOC_MARCAS.map(l => `<div class="linea">${l.map(([t, e]) => e
+      ? `<span class="cazable" data-e="${e}">${pintarMarcas(t)}</span>`
+      : `<span class="normal">${pintarMarcas(t)}</span>`).join('')}</div>`).join('')}</div>
+    <div class="mensaje" id="msg">Cada error que encuentres se pondrá en verde.</div>`;
+  const estado = () => { $('#progreso').textContent = `Errores encontrados: ${encontrados.size} de ${tipos.length} · fallos: ${fallos}`; puntos(tipos.map(t => encontrados.has(t) ? 'ok' : '')); };
+  estado();
+  $('#hoja').addEventListener('click', ev => {
+    const c = ev.target.closest('.cazable, .normal');
+    if (!c) return;
+    if (c.classList.contains('cazable')) {
+      const e = c.dataset.e;
+      document.querySelectorAll(`[data-e="${e}"]`).forEach(x => x.classList.add('cazado'));
+      if (!encontrados.has(e)) { encontrados.add(e); mensaje('✔ ' + ERRORES[e], 'ok'); }
+      estado();
+      if (encontrados.size === tipos.length) setTimeout(() => finalizar(`Has encontrado los 8 errores con ${fallos} ${fallos === 1 ? 'fallo' : 'fallos'}. Así de rápido los verás en tus documentos con Ctrl + F10.`, fallos <= 2 ? '¡Ojo de detective!' : '8 de 8'), 900);
+    } else {
+      fallos++;
+      c.classList.remove('fallado'); void c.offsetWidth; c.classList.add('fallado');
+      mensaje('Ahí no hay ningún error. Fíjate en las marcas azules: ¿dónde hay espacios, tabuladores o Intro que no deberían estar?', 'mal');
+      estado();
+    }
+  });
+}
+
+/* =====================================================================
+   2. AJUSTA EL PÁRRAFO
+   ===================================================================== */
+const TEXTO_P = 'Me dirijo a usted como estudiante de 4.º de ESO. Muchos de nosotros usamos la sala de estudio de la biblioteca municipal para preparar los exámenes, porque en casa no siempre tenemos un lugar tranquilo.';
+const RONDAS_P = [
+  { pide: 'el cuerpo de una carta formal', obj: { alin: 'justify', sangria: 1, despues: 6, inter: 1.15 } },
+  { pide: 'un párrafo centrado, sin sangría, con 12 pt de espacio debajo', obj: { alin: 'center', sangria: 0, despues: 12, inter: 1 } },
+  { pide: 'un trabajo a doble espacio, alineado a la izquierda, con sangría de 1 cm', obj: { alin: 'left', sangria: 1, despues: 0, inter: 2 } },
+  { pide: 'una cita alineada a la derecha, con interlineado 1,5', obj: { alin: 'right', sangria: 0, despues: 6, inter: 1.5 } },
+];
+const NOM_ALIN = { left: 'Izquierda', center: 'Centrado', right: 'Derecha', justify: 'Justificado' };
+function parrafoHTML(o) {
+  return [0, 1].map(() => `<p style="text-align:${o.alin};text-indent:${o.sangria * 28}px;margin-bottom:${o.despues * 1.33}px;line-height:${o.inter * 1.25}">${TEXTO_P}</p>`).join('');
+}
+function modoParrafo() {
+  let i = 0;
+  const estados = RONDAS_P.map(() => '');
+  const ronda = () => {
+    const R = RONDAS_P[i];
+    const yo = { alin: 'left', sangria: 0, despues: 0, inter: 1 };
+    $('#progreso').textContent = `Párrafo ${i + 1} de ${RONDAS_P.length}`;
+    puntos(estados, i);
+    zona().innerHTML = `
+      <div class="reto">Haz que tu párrafo quede igual que el modelo: <b>${R.pide}</b>.
+        <span class="pista">Es lo que harías en Formato → Párrafo… → Sangrías y espaciado.</span></div>
+      <div class="dos">
+        <div><h3>Modelo</h3><div class="hoja parr">${parrafoHTML(R.obj)}</div></div>
+        <div><h3>Tu párrafo</h3><div class="hoja parr" id="mio"></div></div>
+      </div>
+      <div class="controles">
+        <label>Alineación</label><div class="grupo" id="alin">${Object.entries(NOM_ALIN).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join('')}</div>
+        <label for="sang">Primer renglón: <span id="vs">0</span> cm</label><input id="sang" type="range" min="0" max="2" step="0.5" value="0">
+        <label for="desp">Bajo el párrafo: <span id="vd">0</span> pt</label><input id="desp" type="range" min="0" max="18" step="6" value="0">
+        <label for="inter">Interlineado</label><select id="inter"><option value="1">Sencillo (1)</option><option value="1.15">1,15</option><option value="1.5">1,5 líneas</option><option value="2">Doble (2)</option></select>
+      </div>
+      <div class="opciones"><button class="principal" id="comprobar">Comprobar</button></div>
+      <div class="mensaje" id="msg">Mueve los controles y compara los dos párrafos.</div>`;
+    const pintar = () => {
+      $('#mio').innerHTML = parrafoHTML(yo);
+      $('#vs').textContent = String(yo.sangria).replace('.', ',');
+      $('#vd').textContent = yo.despues;
+      document.querySelectorAll('#alin button').forEach(b => b.classList.toggle('activo', b.dataset.v === yo.alin));
+    };
+    pintar();
+    document.querySelectorAll('#alin button').forEach(b => b.onclick = () => { yo.alin = b.dataset.v; pintar(); });
+    $('#sang').oninput = e => { yo.sangria = +e.target.value; pintar(); };
+    $('#desp').oninput = e => { yo.despues = +e.target.value; pintar(); };
+    $('#inter').onchange = e => { yo.inter = +e.target.value; pintar(); };
+    let intentos = 0;
+    $('#comprobar').onclick = () => {
+      const o = R.obj, mal = [];
+      if (yo.alin !== o.alin) mal.push('la alineación');
+      if (yo.sangria !== o.sangria) mal.push('la sangría del primer renglón');
+      if (yo.despues !== o.despues) mal.push('el espacio bajo el párrafo');
+      if (yo.inter !== o.inter) mal.push('el interlineado');
+      intentos++;
+      if (!mal.length) {
+        estados[i] = intentos === 1 ? 'ok' : 'mal';
+        mensaje(`✔ ¡Igual! ${NOM_ALIN[o.alin]}, primer renglón ${String(o.sangria).replace('.', ',')} cm, ${o.despues} pt bajo el párrafo e interlineado ${String(o.inter).replace('.', ',')}.`, 'ok');
+        $('#comprobar').textContent = i < RONDAS_P.length - 1 ? 'Siguiente' : 'Terminar';
+        $('#comprobar').onclick = () => { i++; if (i < RONDAS_P.length) ronda(); else finalizar(`Has igualado ${estados.filter(e => e === 'ok').length} de ${RONDAS_P.length} párrafos al primer intento.`, estados.filter(e => e === 'ok').length + ' / ' + RONDAS_P.length); };
+      } else mensaje('Todavía no. Revisa ' + mal.join(', ') + '.', 'mal');
+    };
+  };
+  ronda();
+}
+
+/* =====================================================================
+   3. PONLE ESTILO
+   ===================================================================== */
+const ESTILOS = { tg: 'Título general', t1: 'Título 1', t2: 'Título 2', ct: 'Cuerpo de texto' };
+const DOCS_EST = [
+  [['Historia del cine', 'tg'], ['Los inicios', 't1'], ['En 1895, los hermanos Lumière proyectaron en París las primeras películas para el público.', 'ct'],
+   ['El cine mudo', 't1'], ['Las películas no tenían sonido: un pianista tocaba en la sala mientras se veían las imágenes.', 'ct'],
+   ['Las grandes estrellas', 't2'], ['Charles Chaplin y Buster Keaton se hicieron famosos en todo el mundo.', 'ct'],
+   ['Los efectos especiales', 't2'], ['Georges Méliès inventó trucos que todavía se estudian hoy.', 'ct'],
+   ['La llegada del sonido', 't1'], ['En 1927 se estrenó una de las primeras películas con diálogos.', 'ct'],
+   ['Conclusiones', 't1'], ['En poco más de cien años, el cine ha pasado de la sala oscura a la pantalla del móvil.', 'ct']],
+];
+function modoEstilos() {
+  const doc = DOCS_EST[0];
+  const asig = doc.map(() => null);
+  let sel = 0;
+  zona().innerHTML = `
+    <div class="reto">Haz clic en cada párrafo y elige su estilo. Mira cómo se construyen <b>solos</b> el Navegador y el sumario.
+      <span class="pista">Pista: hay un título general, 4 apartados (Título 1) y 2 subapartados (Título 2).</span></div>
+    <div class="barra-est">${Object.entries(ESTILOS).map(([k, v]) => `<button data-s="${k}">${v}</button>`).join('')}<button class="principal" id="comprobar">Comprobar</button></div>
+    <div class="estilos-doc">
+      <div class="hoja" id="doc"></div>
+      <div><div class="panel"><h4>Navegador (F5) → Títulos</h4><div id="nav"></div></div>
+           <div class="panel"><h4>Sumario</h4><div id="sum"></div></div></div>
+    </div>
+    <div class="mensaje" id="msg">Empieza por el primer párrafo, que ya está seleccionado.</div>`;
+  const pintar = () => {
+    $('#doc').innerHTML = doc.map(([t], i) => {
+      const s = asig[i];
+      return `<div class="est-par ${s ? 'e-' + s : ''} ${i === sel ? 'sel' : ''}" data-i="${i}"><span class="chip">${s ? ESTILOS[s] : 'Sin estilo'}</span>${esc(t)}</div>`;
+    }).join('');
+    let n1 = 0, n2 = 0;
+    const nav = [], sum = [];
+    doc.forEach(([t], i) => {
+      if (asig[i] === 't1') { n1++; n2 = 0; nav.push(`<div>${n1}. ${esc(t)}</div>`); sum.push(`<div>${n1}. ${esc(t)} ........ ${n1 + 1}</div>`); }
+      if (asig[i] === 't2') { n2++; nav.push(`<div class="n2">${n1}.${n2}. ${esc(t)}</div>`); sum.push(`<div class="n2">${n1}.${n2}. ${esc(t)} ........ ${n1 + 1}</div>`); }
+    });
+    $('#nav').innerHTML = nav.join('') || '<div class="vacio">Vacío: todavía no hay títulos.</div>';
+    $('#sum').innerHTML = sum.join('') || '<div class="vacio">Vacío.</div>';
+    $('#progreso').textContent = `Párrafos con estilo: ${asig.filter(Boolean).length} de ${doc.length}`;
+    puntos(asig.map(a => a ? 'ok' : ''), sel);
+  };
+  pintar();
+  $('#doc').onclick = e => { const p = e.target.closest('.est-par'); if (p) { sel = +p.dataset.i; pintar(); } };
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
+    asig[sel] = b.dataset.s;
+    if (sel < doc.length - 1) sel++;
+    pintar();
+  });
+  $('#comprobar').onclick = () => {
+    const mal = doc.map(([t, s], i) => asig[i] === s ? null : t).filter(Boolean);
+    if (!mal.length) {
+      mensaje('✔ ¡Perfecto! Fíjate: no has escrito ni un número ni un índice. Los títulos se han numerado solos y el sumario se ha hecho solo.', 'ok');
+      setTimeout(() => finalizar('Con los estilos, el programa entiende el esquema de tu documento: numera los títulos y escribe el sumario.', '¡Bien hecho!'), 2200);
+    } else mensaje(`Revisa ${mal.length} párrafo${mal.length > 1 ? 's' : ''}: ${mal.slice(0, 2).map(t => '«' + esc(t.slice(0, 40)) + (t.length > 40 ? '…' : '') + '»').join(', ')}${mal.length > 2 ? '…' : ''}`, 'mal');
+  };
+}
+
+/* =====================================================================
+   4. ¿CÓMO LA COLOCO? (ajuste de imagen)
+   ===================================================================== */
+const AJUSTES = {
+  ninguno: { nombre: 'Ninguno', expl: 'El texto queda arriba y abajo de la imagen. Lo más ordenado para un trabajo.' },
+  paralelo: { nombre: 'Paralelo (u Óptimo)', expl: 'El texto rodea la imagen por un lado. Queda bien con imágenes pequeñas.' },
+  antes: { nombre: 'Antes', expl: 'El texto va solo a la izquierda de la imagen.' },
+  fondo: { nombre: 'En fondo', expl: 'La imagen queda detrás del texto, como una marca de agua. Dificulta la lectura.' },
+  caracter: { nombre: 'Como carácter', expl: 'La imagen va dentro de la línea, como si fuera una letra grande: no salta de página.' },
+};
+function miniPagina(tipo) {
+  const L = (w, extra = '') => `<div class="l" style="width:${w}%;${extra}"></div>`;
+  let lineas = '', img = '';
+  if (tipo === 'ninguno') { lineas = L(100) + L(100) + L(60) + '<div style="height:62px"></div>' + L(100) + L(100) + L(80); img = '<div class="img" style="left:30%;top:42px;width:40%;height:56px"></div>'; }
+  if (tipo === 'paralelo') { lineas = L(100) + [1, 2, 3, 4, 5, 6, 7].map(() => L(52, 'margin-left:48%')).join('') + L(100) + L(70); img = '<div class="img" style="left:10px;top:28px;width:40%;height:80px"></div>'; }
+  if (tipo === 'antes') { lineas = L(100) + [1, 2, 3, 4, 5, 6, 7].map(() => L(55)).join('') + L(100) + L(70); img = '<div class="img" style="right:10px;top:28px;width:36%;height:80px"></div>'; }
+  if (tipo === 'fondo') { lineas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(() => L(100)).join(''); img = '<div class="img" style="left:22%;top:30px;width:56%;height:80px;opacity:.55;z-index:0"></div>'; }
+  if (tipo === 'caracter') { lineas = L(100) + L(100) + `<div style="display:flex;align-items:flex-end;gap:4px;margin-bottom:6px"><div class="l" style="width:30%;margin:0"></div><div style="width:28%;height:40px;background:#FFE0B2;border:2px solid #FB8C00;border-radius:3px"></div><div class="l" style="width:30%;margin:0"></div></div>` + L(100) + L(100) + L(60); }
+  return `<div class="mini">${img}<div style="position:relative;z-index:1">${lineas}</div></div>`;
+}
+function modoAjuste() {
+  const orden = barajar(Object.keys(AJUSTES));
+  const estados = orden.map(() => '');
+  let i = 0;
+  const ronda = () => {
+    const obj = orden[i];
+    $('#progreso').textContent = `Página ${i + 1} de ${orden.length}`;
+    puntos(estados, i);
+    zona().innerHTML = `
+      <div class="reto">¿Qué <b>ajuste</b> tiene la imagen de esta página?
+        <span class="pista">En Writer: clic derecho sobre la imagen → Ajuste (o Ancla, para «Como carácter»).</span></div>
+      <div class="ajuste-fila">${miniPagina(obj)}
+        <div class="opciones" style="flex-direction:column;align-items:stretch;min-width:220px">${barajar(Object.keys(AJUSTES)).map(k => `<button data-a="${k}">${AJUSTES[k].nombre}</button>`).join('')}</div></div>
+      <div class="mensaje" id="msg">Elige una opción.</div>`;
+    document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+      const ok = b.dataset.a === obj;
+      if (!estados[i]) estados[i] = ok ? 'ok' : 'mal';
+      if (ok) {
+        mensaje('✔ ' + AJUSTES[obj].nombre + ': ' + AJUSTES[obj].expl, 'ok');
+        document.querySelectorAll('[data-a]').forEach(x => x.disabled = true);
+        const sig = document.createElement('button'); sig.className = 'principal'; sig.textContent = i < orden.length - 1 ? 'Siguiente' : 'Terminar';
+        sig.onclick = () => { i++; if (i < orden.length) ronda(); else finalizar(`Has acertado ${estados.filter(e => e === 'ok').length} de ${orden.length} al primer intento.`, estados.filter(e => e === 'ok').length + ' / ' + orden.length); };
+        $('#msg').after(sig);
+      } else mensaje('No. ' + AJUSTES[b.dataset.a].nombre + ': ' + AJUSTES[b.dataset.a].expl + ' Prueba otra.', 'mal');
+    });
+  };
+  ronda();
+}
+
+/* =====================================================================
+   5. ORDENA LA REFERENCIA
+   ===================================================================== */
+const REFS = [
+  { tipo: 'Un libro', piezas: ['Vallejo, I.', '(2019).', '<i>El infinito en un junco</i>.', 'Siruela.'] },
+  { tipo: 'Un artículo de Wikipedia', piezas: ['Piedra de Rosetta.', '(2026).', 'En <i>Wikipedia</i>.', 'https://es.wikipedia.org/wiki/Piedra_de_Rosetta'] },
+  { tipo: 'Un libro', piezas: ['Martín Gaite, C.', '(1958).', '<i>Entre visillos</i>.', 'Destino.'] },
+  { tipo: 'Una página web sin fecha', piezas: ['Real Academia Española.', '(s. f.).', '<i>Diccionario de la lengua española</i>.', 'https://dle.rae.es'] },
+];
+const ORDEN_FINAL = ['Martín Gaite, C. (1958)…', 'Piedra de Rosetta. (2026)…', 'Real Academia Española. (s. f.)…', 'Vallejo, I. (2019)…'];
+function modoCitas() {
+  const estados = [...REFS.map(() => ''), ''];
+  let i = 0;
+  const ronda = () => {
+    const R = REFS[i];
+    const elegidas = [];
+    $('#progreso').textContent = `Referencia ${i + 1} de ${REFS.length + 1}`;
+    puntos(estados, i);
+    zona().innerHTML = `
+      <div class="reto">${R.tipo}. Pulsa las piezas <b>en orden</b> para escribir la referencia.
+        <span class="pista">Modelo: Autor. (año). <i>Título</i>. Editorial o enlace. Pulsa una pieza ya puesta para quitarla.</span></div>
+      <div class="construida" id="hecha"></div>
+      <div class="piezas" id="piezas">${barajar(R.piezas.map((p, k) => [p, k])).map(([p, k]) => `<span class="pieza" data-k="${k}">${p}</span>`).join('')}</div>
+      <div class="opciones"><button class="principal" id="comprobar">Comprobar</button></div>
+      <div class="mensaje" id="msg">Empieza por el autor.</div>`;
+    const pintar = () => {
+      $('#hecha').innerHTML = elegidas.map(k => `<span data-k="${k}">${R.piezas[k]}</span>`).join(' ');
+      document.querySelectorAll('.pieza').forEach(p => p.classList.toggle('usada', elegidas.includes(+p.dataset.k)));
+    };
+    $('#piezas').onclick = e => { const p = e.target.closest('.pieza'); if (p && !p.classList.contains('usada')) { elegidas.push(+p.dataset.k); pintar(); } };
+    $('#hecha').onclick = e => { const p = e.target.closest('span[data-k]'); if (p) { elegidas.splice(elegidas.indexOf(+p.dataset.k), 1); pintar(); } };
+    $('#comprobar').onclick = () => {
+      if (elegidas.length < R.piezas.length) { mensaje('Faltan piezas.', 'mal'); return; }
+      const ok = elegidas.every((k, n) => k === n);
+      if (!estados[i]) estados[i] = ok ? 'ok' : 'mal';
+      if (ok) {
+        mensaje('✔ Correcto: autor, año entre paréntesis, título en cursiva y editorial o enlace.', 'ok');
+        $('#comprobar').textContent = 'Siguiente';
+        $('#comprobar').onclick = () => { i++; if (i < REFS.length) ronda(); else rondaOrden(); };
+      } else mensaje('No es el orden. Recuerda: primero quién (autor), luego cuándo (año), después qué (título) y, al final, dónde (editorial o enlace).', 'mal');
+    };
+  };
+  const rondaOrden = () => {
+    const elegidas = [];
+    $('#progreso').textContent = `Referencia ${REFS.length + 1} de ${REFS.length + 1}`;
+    puntos(estados, REFS.length);
+    zona().innerHTML = `
+      <div class="reto">Último paso: ¿en qué <b>orden</b> van estas cuatro en la bibliografía? Púlsalas de la primera a la última.
+        <span class="pista">La bibliografía va en orden alfabético por la primera palabra.</span></div>
+      <div class="construida" id="hecha"></div>
+      <div class="piezas" id="piezas">${barajar(ORDEN_FINAL.map((p, k) => [p, k])).map(([p, k]) => `<span class="pieza" data-k="${k}">${p}</span>`).join('')}</div>
+      <div class="opciones"><button class="principal" id="comprobar">Comprobar</button></div>
+      <div class="mensaje" id="msg">Elige la primera.</div>`;
+    const pintar = () => {
+      $('#hecha').innerHTML = elegidas.map((k, n) => `<div><span data-k="${k}">${n + 1}. ${ORDEN_FINAL[k]}</span></div>`).join('');
+      document.querySelectorAll('.pieza').forEach(p => p.classList.toggle('usada', elegidas.includes(+p.dataset.k)));
+    };
+    $('#piezas').onclick = e => { const p = e.target.closest('.pieza'); if (p && !p.classList.contains('usada')) { elegidas.push(+p.dataset.k); pintar(); } };
+    $('#hecha').onclick = e => { const p = e.target.closest('span[data-k]'); if (p) { elegidas.splice(elegidas.indexOf(+p.dataset.k), 1); pintar(); } };
+    $('#comprobar').onclick = () => {
+      if (elegidas.length < 4) { mensaje('Faltan referencias.', 'mal'); return; }
+      const ok = elegidas.every((k, n) => k === n);
+      if (!estados[REFS.length]) estados[REFS.length] = ok ? 'ok' : 'mal';
+      if (ok) finalizar(`Has hecho ${estados.filter(e => e === 'ok').length} de ${estados.length} a la primera. En Writer, para ordenarlas solas: Herramientas → Ordenar….`, estados.filter(e => e === 'ok').length + ' / ' + estados.length);
+      else mensaje('No. Ordena por la primera letra: M, P, R, V.', 'mal');
+    };
+  };
+  ronda();
+}
+
+/* =====================================================================
+   NAVEGACIÓN
+   ===================================================================== */
+const MODOS = { marcas: modoMarcas, parrafo: modoParrafo, estilos: modoEstilos, ajuste: modoAjuste, citas: modoCitas };
+let modoActual = 'marcas';
+function iniciar(m) {
+  modoActual = MODOS[m] ? m : 'marcas';
+  document.querySelectorAll('.modos a').forEach(a => a.setAttribute('aria-current', a.dataset.m === modoActual ? 'true' : 'false'));
+  $('#puntos').innerHTML = ''; $('#progreso').textContent = '';
+  MODOS[modoActual]();
+}
+window.addEventListener('hashchange', () => iniciar(location.hash.slice(1)));
+iniciar(location.hash.slice(1));
+</script>
+</body>
+</html>

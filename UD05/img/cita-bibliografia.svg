@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="400" viewBox="0 0 950 400" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Cita en el texto y entrada en la bibliografía</title>
+  <rect width="950" height="400" rx="16" fill="#FFFDF7"/>
+  <defs>
+    <marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546E7A"/></marker>
+    <marker id="fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E65100"/></marker>
+    <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1E88E5"/></marker>
+    <marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2E7D32"/></marker>
+    <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C62828"/></marker>
+    <marker id="fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6A1B9A"/></marker>
+  </defs>
+  <rect x="34" y="29" width="890" height="105" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="30" y="25" width="890" height="105" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="55" y="55" font-size="12" font-weight="700" fill="#546E7A" text-anchor="start">En el texto, al final de la frase y antes del punto:</text>
+  <text x="55" y="85" font-size="15" fill="#263238" text-anchor="start" xml:space="preserve"><tspan>Era fácil de aprender y muy práctico para el comercio, y por eso tuvo mucho éxito </tspan><tspan fill="#E65100" font-weight="700">(Vallejo, 2019)</tspan><tspan>.</tspan></text>
+  <text x="55" y="112" font-size="12" font-weight="400" fill="#546E7A" text-anchor="start">La cita lleva el apellido (o el nombre de la organización) y el año.</text>
+  <rect x="34" y="154" width="890" height="225" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="30" y="150" width="890" height="225" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="55" y="180" font-size="16" font-weight="700" fill="#1F6F8B" text-anchor="start">7. Bibliografía</text>
+  <text x="55" y="212" font-size="13" fill="#263238" text-anchor="start" xml:space="preserve"><tspan>Escritura cuneiforme. (2026). En </tspan><tspan font-style="italic">Wikipedia</tspan><tspan>. https://es.wikipedia.org/wiki/Escritura_cuneiforme</tspan></text>
+  <text x="55" y="238" font-size="13" fill="#263238" text-anchor="start" xml:space="preserve"><tspan>Piedra de Rosetta. (2026). En </tspan><tspan font-style="italic">Wikipedia</tspan><tspan>. https://es.wikipedia.org/wiki/Piedra_de_Rosetta</tspan></text>
+  <rect x="50" y="246" width="860" height="50" rx="6" fill="none" stroke="#E65100" stroke-width="2"/>
+  <text x="55" y="264" font-size="13" fill="#263238" text-anchor="start" xml:space="preserve"><tspan fill="#1E88E5" font-weight="700">Vallejo, I.</tspan><tspan fill="#2E7D32" font-weight="700"> (2019). </tspan><tspan font-style="italic" fill="#6A1B9A">El infinito en un junco: la invención de los libros en el mundo antiguo</tspan><tspan>. </tspan><tspan fill="#C62828" font-weight="700">Siruela</tspan><tspan>.</tspan></text>
+  <text x="85" y="286" font-size="11" font-weight="700" fill="#E65100" text-anchor="start">↑ sangría francesa: la primera línea sale hacia fuera</text>
+  <rect x="70" y="313" width="14" height="14" rx="3" fill="#1E88E5"/>
+  <text x="92" y="324" font-size="13" font-weight="700" fill="#1E88E5" text-anchor="start">Autor</text>
+  <rect x="280" y="313" width="14" height="14" rx="3" fill="#2E7D32"/>
+  <text x="302" y="324" font-size="13" font-weight="700" fill="#2E7D32" text-anchor="start">(año)</text>
+  <rect x="490" y="313" width="14" height="14" rx="3" fill="#6A1B9A"/>
+  <text x="512" y="324" font-size="13" font-weight="700" fill="#6A1B9A" text-anchor="start">Título en cursiva</text>
+  <rect x="700" y="313" width="14" height="14" rx="3" fill="#C62828"/>
+  <text x="722" y="324" font-size="13" font-weight="700" fill="#C62828" text-anchor="start">Editorial o enlace</text>
+  <text x="475" y="350" font-size="12" font-weight="400" fill="#546E7A" text-anchor="middle">En orden alfabético · si no tiene fecha: (s. f.)</text>
+  <path d="M830 92 Q940 120 915 262" fill="none" stroke="#E65100" stroke-width="2.5" marker-end="url(#fn)"/>
+</svg>

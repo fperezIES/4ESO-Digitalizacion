@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="677" height="634" viewBox="0 0 502 470" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Diseño de la app El loro políglota</title>
+<rect width="502" height="470" rx="14" fill="#FFFDF7"/>
+<rect x="30" y="20" width="250" height="440" rx="30" fill="#263238"/>
+<rect x="42" y="66" width="226" height="358" rx="6" fill="#FFFFFF"/>
+<rect x="42" y="66" width="226" height="40" fill="#E65100"/>
+<text x="54" y="92" font-size="15" font-weight="700" fill="#FFFFFF">El loro políglota</text>
+<rect x="125.0" y="38" width="60" height="8" rx="4" fill="#455A64"/>
+<circle cx="155.0" cy="437" r="11" fill="none" stroke="#546E7A" stroke-width="2"/>
+<text x="155" y="131" font-size="15" font-weight="400" fill="#263238" text-anchor="middle">Escribe o dicta una frase</text>
+<rect x="52" y="153" width="206" height="36" rx="4" fill="#FFFFFF" stroke="#90A4AE"/>
+<text x="60" y="176" font-size="14" fill="#90A4AE">Escribe aquí...</text>
+<rect x="55" y="201" width="63" height="40" rx="8" fill="#FFB300"/>
+<text x="86" y="226" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Español</text>
+<rect x="124" y="201" width="63" height="40" rx="8" fill="#FFB300"/>
+<text x="155" y="226" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Inglés</text>
+<rect x="192" y="201" width="63" height="40" rx="8" fill="#FFB300"/>
+<text x="224" y="226" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Francés</text>
+<rect x="52" y="253" width="206" height="40" rx="8" fill="#90CAF9"/>
+<text x="155" y="278" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">🎤 Dictar</text>
+<line x1="264" y1="128" x2="304" y2="128" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="128" r="3" fill="#FB8C00"/>
+<text x="310" y="134" font-size="14" font-weight="700" fill="#E65100">Etiqueta1</text>
+<line x1="264" y1="171" x2="304" y2="171" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="171" r="3" fill="#FB8C00"/>
+<text x="310" y="176" font-size="14" font-weight="700" fill="#E65100">CampoFrase</text>
+<line x1="264" y1="221" x2="304" y2="221" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="221" r="3" fill="#FB8C00"/>
+<text x="310" y="226" font-size="14" font-weight="700" fill="#E65100">BotónES / EN / FR</text>
+<line x1="264" y1="273" x2="304" y2="273" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="273" r="3" fill="#FB8C00"/>
+<text x="310" y="278" font-size="14" font-weight="700" fill="#E65100">BotónDictar</text>
+<text x="310" y="410" font-size="13" fill="#546E7A">No visibles:</text>
+<text x="310" y="428" font-size="14" font-weight="700" fill="#6A1B9A">TextoAVoz1</text>
+<text x="310" y="446" font-size="14" font-weight="700" fill="#6A1B9A">ReconocimientoDeVoz1</text>
+</svg>

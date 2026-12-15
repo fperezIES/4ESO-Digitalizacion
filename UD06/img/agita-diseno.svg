@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="665" height="634" viewBox="0 0 493 470" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Diseño de la app Agita y habla</title>
+<rect width="493" height="470" rx="14" fill="#FFFDF7"/>
+<rect x="30" y="20" width="250" height="440" rx="30" fill="#263238"/>
+<rect x="42" y="66" width="226" height="358" rx="6" fill="#FFFFFF"/>
+<rect x="42" y="66" width="226" height="40" fill="#E65100"/>
+<text x="54" y="92" font-size="15" font-weight="700" fill="#FFFFFF">Agita y habla</text>
+<rect x="125.0" y="38" width="60" height="8" rx="4" fill="#455A64"/>
+<circle cx="155.0" cy="437" r="11" fill="none" stroke="#546E7A" stroke-width="2"/>
+<text x="155" y="138" font-size="22" font-weight="700" fill="#263238" text-anchor="middle">¡Agítame!</text>
+<rect x="72" y="160" width="166" height="90" rx="8" fill="#E3F2FD" stroke="#90CAF9"/>
+<text x="155" y="215" font-size="30" text-anchor="middle">🎉</text>
+<line x1="264" y1="132" x2="304" y2="132" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="132" r="3" fill="#FB8C00"/>
+<text x="310" y="137" font-size="14" font-weight="700" fill="#E65100">Etiqueta1</text>
+<line x1="264" y1="205" x2="304" y2="205" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="205" r="3" fill="#FB8C00"/>
+<text x="310" y="210" font-size="14" font-weight="700" fill="#E65100">Imagen1</text>
+<text x="310" y="410" font-size="13" fill="#546E7A">No visibles:</text>
+<text x="310" y="428" font-size="14" font-weight="700" fill="#6A1B9A">SensorAcelerómetro1</text>
+<text x="310" y="446" font-size="14" font-weight="700" fill="#6A1B9A">TextoAVoz1</text>
+</svg>

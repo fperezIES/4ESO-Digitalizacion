@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>La red gemela malvada</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#546E7A"/></marker></defs>
+  <rect width="900" height="365" fill="#FFFFFF"/>
+  <rect x="20" y="16" width="200" height="158" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="3"/>
+  <g transform="translate(78.0 24.6) scale(0.840)"><line x1="24" y1="34" x2="16" y2="4" stroke="#78909C" stroke-width="5" stroke-linecap="round"/> <line x1="76" y1="34" x2="84" y2="4" stroke="#78909C" stroke-width="5" stroke-linecap="round"/> <path d="M12 30 H88 L96 40 H4 Z" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.5" stroke-linejoin="round"/> <rect x="4" y="40" width="92" height="20" rx="3" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.5"/> <g fill="#43A047"><circle cx="16" cy="50" r="2.4"/><circle cx="27" cy="50" r="2.4"/><circle cx="38" cy="50" r="2.4"/><circle cx="49" cy="50" r="2.4"/><circle cx="60" cy="50" r="2.4"/></g> <circle cx="71" cy="50" r="2.4" fill="#CFD8DC"/><circle cx="82" cy="50" r="2.4" fill="#43A047"/> <rect x="12" y="60" width="10" height="4" fill="#B0BEC5"/><rect x="78" y="60" width="10" height="4" fill="#B0BEC5"/></g>
+  <text x="120" y="104" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Router de la cafetería</text>
+  <text x="120" y="124" font-size="13.5" font-weight="700" fill="#2E7D32" text-anchor="middle">«Cafe_Luna» · con contraseña</text>
+  <text x="120" y="143" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">señal: ▂▄▆</text>
+  <text x="120" y="162" font-size="12" font-weight="400" fill="#546E7A" text-anchor="middle">el de verdad</text>
+  <rect x="20" y="196" width="200" height="158" rx="12" fill="#FFEBEE" stroke="#C62828" stroke-width="3"/>
+  <g transform="translate(82.0 205.4) scale(0.760)"><rect x="20" y="10" width="60" height="40" rx="3" fill="#37474F"/><rect x="24" y="14" width="52" height="32" fill="#102027"/> <g stroke="#69F0AE" stroke-width="2.2" stroke-linecap="round"><line x1="29" y1="20" x2="47" y2="20"/><line x1="29" y1="26" x2="60" y2="26"/><line x1="33" y1="32" x2="52" y2="32"/><line x1="29" y1="38" x2="41" y2="38"/></g> <path d="M10 52 H90 L96 61 H4 Z" fill="#B0BEC5" stroke="#78909C" stroke-width="1.5" stroke-linejoin="round"/><rect x="42" y="54" width="16" height="3" rx="1" fill="#90A4AE"/></g>
+  <text x="120" y="284" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Portátil del atacante</text>
+  <text x="120" y="304" font-size="13.5" font-weight="700" fill="#C62828" text-anchor="middle">«Cafe_Luna» · abierta</text>
+  <text x="120" y="323" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">señal: ▂▄▆█ (más fuerte)</text>
+  <text x="120" y="342" font-size="12" font-weight="400" fill="#546E7A" text-anchor="middle">mismo nombre, red falsa</text>
+  <rect x="680" y="120" width="200" height="130" rx="12" fill="#E3F2FD" stroke="#1E88E5" stroke-width="3"/>
+  <g transform="translate(750.0 137.0) scale(0.600)"><rect x="35" y="4" width="30" height="62" rx="5" fill="#263238"/><rect x="38" y="10" width="24" height="48" rx="1" fill="#81D4FA"/> <rect x="45" y="6" width="10" height="2" rx="1" fill="#455A64"/><circle cx="50" cy="62" r="1.8" fill="#90A4AE"/></g>
+  <text x="780" y="208" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Tu móvil</text>
+  <text x="780" y="226" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">elige la red con</text>
+  <text x="780" y="242" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">más señal</text>
+  <path d="M680 220 C 520 260, 380 290, 222 292" fill="none" stroke="#C62828" stroke-width="3.5" marker-end="url(#f)"/>
+  <text x="450" y="312" font-size="13.5" font-weight="700" fill="#C62828" text-anchor="middle">1. Tu móvil se conecta a la red falsa</text>
+  <path d="M120 196 L120 178" fill="none" stroke="#C62828" stroke-width="3.5" marker-end="url(#f)"/>
+  <text x="232" y="190" font-size="13" font-weight="700" fill="#C62828" text-anchor="start">2. El atacante lo reenvía</text>
+  <circle cx="372" cy="92" r="46" fill="#E3F2FD" stroke="#90CAF9" stroke-width="6"/>
+  <circle cx="432" cy="66" r="56" fill="#E3F2FD" stroke="#90CAF9" stroke-width="6"/>
+  <circle cx="500" cy="84" r="48" fill="#E3F2FD" stroke="#90CAF9" stroke-width="6"/>
+  <circle cx="405" cy="118" r="42" fill="#E3F2FD" stroke="#90CAF9" stroke-width="6"/>
+  <circle cx="472" cy="118" r="44" fill="#E3F2FD" stroke="#90CAF9" stroke-width="6"/>
+  <circle cx="540" cy="104" r="34" fill="#E3F2FD" stroke="#90CAF9" stroke-width="6"/>
+  <circle cx="372" cy="92" r="46" fill="#E3F2FD"/>
+  <circle cx="432" cy="66" r="56" fill="#E3F2FD"/>
+  <circle cx="500" cy="84" r="48" fill="#E3F2FD"/>
+  <circle cx="405" cy="118" r="42" fill="#E3F2FD"/>
+  <circle cx="472" cy="118" r="44" fill="#E3F2FD"/>
+  <circle cx="540" cy="104" r="34" fill="#E3F2FD"/>
+  <text x="450" y="100" font-size="20" font-weight="700" fill="#1E88E5" text-anchor="middle">Internet</text>
+  <line x1="222" y1="92" x2="318" y2="92" stroke="#2E7D32" stroke-width="3" marker-end="url(#f)"/>
+  <text x="680" y="40" font-size="13.5" font-weight="700" fill="#263238" text-anchor="middle">3. Tú no notas nada… pero todo lo que envías</text>
+  <text x="680" y="59" font-size="13.5" font-weight="700" fill="#263238" text-anchor="middle">pasa por su ordenador: puede verlo</text>
+  <text x="680" y="78" font-size="13.5" font-weight="700" fill="#263238" text-anchor="middle">y llevarte a webs falsas</text>
+</svg>

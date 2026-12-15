@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="749" height="150" viewBox="0 0 749 150" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Sumar un punto y mostrarlo</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="749" height="150" rx="12" fill="#F5F5F5"/>
+<path d="M14 18 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h469.79999999999995 q4 0 4 4 v42 q0 4 -4 4 h-469.79999999999995 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#D05F2D" stroke="#9C4721" stroke-width="1.2"/>
+<text x="22.0" y="43.5" class="t">poner</text>
+<rect x="68.5" y="29.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="74.5" y="43.5" class="t">global puntos ▾</text>
+<text x="201.8" y="43.5" class="t">a</text>
+<path d="M221.9 27.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="221.9" y="21.0" width="281.9" height="36" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<path d="M235.9 31.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="235.9" y="25.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="243.9" y="43.5" class="t">tomar</text>
+<rect x="290.4" y="29.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="296.4" y="43.5" class="t">global puntos ▾</text>
+<text x="435.7" y="43.5" class="t">+</text>
+<path d="M455.8 33.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="455.8" y="27.0" width="36.0" height="24" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="461.8" y="30.0" width="20.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="466.8" y="43.5" class="tc">1</text>
+<path d="M14 86 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h681.9 q4 0 4 4 v42 q0 4 -4 4 h-681.9 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="22.0" y="111.5" class="t">poner</text>
+<rect x="68.5" y="97.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="74.5" y="111.5" class="t">EtiquetaPuntos ▾</text>
+<text x="209.9" y="111.5" class="t">.</text>
+<rect x="224.0" y="97.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="230.0" y="111.5" class="t">Texto ▾</text>
+<text x="292.5" y="111.5" class="t">como</text>
+<path d="M336.9 95.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="336.9" y="89.0" width="379.0" height="36" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="344.9" y="111.5" class="t">unir</text>
+<path d="M389.3 101.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="389.3" y="95.0" width="108.8" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="395.3" y="111.5" class="t">“</text>
+<rect x="405.3" y="98.0" width="74.8" height="18" rx="4" fill="#FFFFFF"/>
+<text x="410.3" y="111.5" class="tc">Puntos: </text>
+<text x="483.1" y="111.5" class="t">”</text>
+<path d="M510.1 99.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="510.1" y="93.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="518.1" y="111.5" class="t">tomar</text>
+<rect x="564.6" y="97.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="570.6" y="111.5" class="t">global puntos ▾</text>
+</svg>

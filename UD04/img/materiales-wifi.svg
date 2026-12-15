@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="488" viewBox="0 0 900 488" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Cuánto atenúa cada material la señal Wi-Fi</title>
+<rect width="900" height="488" fill="#FFFFFF"/>
+<text x="300" y="30" font-size="15" font-weight="700" fill="#263238">Señal que se pierde al atravesarlo (dB)</text>
+<rect x="650" y="18" width="16" height="12" fill="#FFB300"/><text x="672" y="29" font-size="13" fill="#263238">2,4 GHz</text>
+<rect x="750" y="18" width="16" height="12" fill="#E65100"/><text x="772" y="29" font-size="13" fill="#263238">5 GHz</text>
+<g transform="translate(12.0 56.6) scale(0.440)"><rect x="32" y="4" width="36" height="62" rx="2" fill="#BCAAA4" stroke="#8D6E63" stroke-width="2"/> <rect x="37" y="10" width="26" height="22" rx="1" fill="none" stroke="#8D6E63" stroke-width="1.5"/><rect x="37" y="38" width="26" height="22" rx="1" fill="none" stroke="#8D6E63" stroke-width="1.5"/> <circle cx="62" cy="35" r="2.6" fill="#5D4037"/></g>
+<text x="64" y="77" font-size="14" fill="#263238">Puerta de madera</text>
+<rect x="300" y="60" width="44" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="75" width="66" height="13" rx="3" fill="#E65100"/>
+<text x="374" y="80" font-size="13" fill="#546E7A">2 / 3 dB</text>
+<g transform="translate(12.0 98.6) scale(0.440)"><rect x="12" y="16" width="76" height="40" rx="2" fill="#D7A27E" stroke="#8D6E63" stroke-width="2"/> <g fill="#8D6E63"><rect x="18" y="22" width="14" height="11" rx="1.5"/><rect x="36" y="22" width="14" height="11" rx="1.5"/><rect x="54" y="22" width="14" height="11" rx="1.5"/><rect x="72" y="22" width="10" height="11" rx="1.5"/> <rect x="18" y="39" width="14" height="11" rx="1.5"/><rect x="36" y="39" width="14" height="11" rx="1.5"/><rect x="54" y="39" width="14" height="11" rx="1.5"/><rect x="72" y="39" width="10" height="11" rx="1.5"/></g></g>
+<text x="64" y="119" font-size="14" fill="#263238">Tabique (ladrillo hueco)</text>
+<rect x="300" y="102" width="88" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="117" width="132" height="13" rx="3" fill="#E65100"/>
+<text x="440" y="122" font-size="13" fill="#546E7A">4 / 6 dB</text>
+<g transform="translate(12.0 140.6) scale(0.440)"><rect x="14" y="6" width="72" height="58" fill="#E0F2F1" stroke="#4DB6AC" stroke-width="2"/> <path d="M32 6 V64 M50 6 V64 M68 6 V64 M14 20.5 H86 M14 35 H86 M14 49.5 H86" stroke="#4DB6AC" stroke-width="1.5"/> <g fill="#80CBC4"><rect x="33" y="21.5" width="16" height="12.5"/><rect x="69" y="36" width="16" height="12.5"/><rect x="15" y="50.5" width="16" height="12.5"/></g></g>
+<text x="64" y="161" font-size="14" fill="#263238">Tabique con azulejos</text>
+<rect x="300" y="144" width="132" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="159" width="198" height="13" rx="3" fill="#E65100"/>
+<text x="506" y="164" font-size="13" fill="#546E7A">6 / 9 dB</text>
+<g transform="translate(12.0 182.6) scale(0.440)"><ellipse cx="50" cy="35" rx="26" ry="32" fill="#B0BEC5"/><ellipse cx="50" cy="35" rx="21" ry="27" fill="#E3F2FD"/> <path d="M38 22 L52 12 M38 34 L60 18 M44 46 L62 33" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></g>
+<text x="64" y="203" font-size="14" fill="#263238">Espejo (lleva una capa de metal)</text>
+<rect x="300" y="186" width="198" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="201" width="264" height="13" rx="3" fill="#E65100"/>
+<text x="572" y="206" font-size="13" fill="#546E7A">9 / 12 dB</text>
+<g transform="translate(12.0 224.6) scale(0.440)"><rect x="10" y="8" width="80" height="56" fill="#795548" stroke="#4E342E" stroke-width="2"/> <path d="M10 22 H90 M10 36 H90 M10 50 H90 M30 8 V22 M60 8 V22 M18 22 V36 M45 22 V36 M75 22 V36 M30 36 V50 M60 36 V50 M18 50 V64 M45 50 V64 M75 50 V64" stroke="#D7CCC8" stroke-width="2"/></g>
+<text x="64" y="245" font-size="14" fill="#263238">Muro de carga (ladrillo macizo)</text>
+<rect x="300" y="228" width="220" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="243" width="330" height="13" rx="3" fill="#E65100"/>
+<text x="638" y="248" font-size="13" fill="#546E7A">10 / 15 dB</text>
+<g transform="translate(12.0 266.6) scale(0.440)"><rect x="12" y="12" width="76" height="48" rx="3" fill="#B3E5FC" stroke="#0288D1" stroke-width="2"/><rect x="12" y="12" width="76" height="8" fill="#E1F5FE"/> <path d="M40 38 q8 -8 16 0 q-8 8 -16 0 z M56 38 l6 -5 v10 z" fill="#FF7043"/> <path d="M22 60 q3 -14 0 -22 M28 60 q-3 -10 2 -18 M76 60 q3 -12 -1 -20" stroke="#43A047" stroke-width="2.5" fill="none"/> <g fill="#E1F5FE"><circle cx="66" cy="30" r="2"/><circle cx="70" cy="24" r="1.4"/></g></g>
+<text x="64" y="287" font-size="14" fill="#263238">Pecera (agua)</text>
+<rect x="300" y="270" width="176" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="285" width="264" height="13" rx="3" fill="#E65100"/>
+<text x="572" y="290" font-size="13" fill="#546E7A">8 / 12 dB</text>
+<g transform="translate(12.0 308.6) scale(0.440)"><rect x="16" y="6" width="68" height="60" rx="4" fill="#CFD8DC" stroke="#607D8B" stroke-width="2"/> <rect x="16" y="6" width="68" height="12" rx="4" fill="#90A4AE"/> <g fill="#37474F"><circle cx="28" cy="12" r="3"/><circle cx="40" cy="12" r="3"/><circle cx="72" cy="12" r="3"/></g> <rect x="24" y="26" width="52" height="32" rx="3" fill="#37474F"/><rect x="28" y="30" width="44" height="22" rx="2" fill="#FF8A65" opacity=".55"/></g>
+<text x="64" y="329" font-size="14" fill="#263238">Horno y lavavajillas (metal)</text>
+<rect x="300" y="312" width="264" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="327" width="352" height="13" rx="3" fill="#E65100"/>
+<text x="660" y="332" font-size="13" fill="#546E7A">12 / 16 dB</text>
+<g transform="translate(12.0 350.6) scale(0.440)"><rect x="28" y="2" width="44" height="66" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="2"/> <line x1="28" y1="24" x2="72" y2="24" stroke="#78909C" stroke-width="2"/> <rect x="64" y="8" width="3" height="11" rx="1.5" fill="#78909C"/><rect x="64" y="30" width="3" height="18" rx="1.5" fill="#78909C"/></g>
+<text x="64" y="371" font-size="14" fill="#263238">Nevera (caja de metal)</text>
+<rect x="300" y="354" width="352" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="369" width="440" height="13" rx="3" fill="#E65100"/>
+<text x="748" y="374" font-size="13" fill="#546E7A">16 / 20 dB</text>
+<g transform="translate(12.0 392.6) scale(0.440)"><rect x="30" y="4" width="40" height="64" fill="#9E9E9E" stroke="#616161" stroke-width="2"/> <g fill="#757575"><circle cx="40" cy="20" r="2"/><circle cx="58" cy="30" r="1.6"/><circle cx="45" cy="48" r="1.8"/><circle cx="60" cy="56" r="1.4"/></g> <path d="M36 4 V-2 M44 4 V-2 M56 4 V-2 M64 4 V-2" stroke="#BF360C" stroke-width="3"/></g>
+<text x="64" y="413" font-size="14" fill="#263238">Pilar de hormigón armado</text>
+<rect x="300" y="396" width="352" height="13" rx="3" fill="#FFB300"/>
+<rect x="300" y="411" width="528" height="13" rx="3" fill="#E65100"/>
+<text x="836" y="416" font-size="13" fill="#546E7A">16 / 24 dB</text>
+<text x="16" y="462" font-size="13.5" fill="#546E7A">Cada 3 dB que se pierden, la señal se queda en la mitad; cada 10 dB, en la décima parte. Un pilar se come más del 99 %.</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Las dos pantallas de App Inventor: Diseñador y Bloques</title>
+  <rect width="900" height="470" rx="16" fill="#FFFDF7"/>
+
+  <!-- Diseñador -->
+  <text x="225" y="36" font-size="19" font-weight="700" fill="#263238" text-anchor="middle">1. Diseñador: cómo se VE la app</text>
+  <rect x="20" y="52" width="410" height="330" rx="10" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="2"/>
+  <rect x="20" y="52" width="410" height="30" rx="10" fill="#8BC34A"/>
+  <rect x="20" y="70" width="410" height="12" fill="#8BC34A"/>
+  <rect x="295" y="58" width="56" height="18" rx="4" fill="#FFFFFF"/><text x="323" y="71" font-size="11" font-weight="700" fill="#33691E" text-anchor="middle">Diseñador</text>
+  <rect x="356" y="58" width="56" height="18" rx="4" fill="#DCEDC8"/><text x="384" y="71" font-size="11" fill="#33691E" text-anchor="middle">Bloques</text>
+  <!-- Paleta -->
+  <rect x="30" y="92" width="95" height="280" rx="6" fill="#F1F8E9"/>
+  <text x="77" y="110" font-size="12" font-weight="700" fill="#33691E" text-anchor="middle">Paleta</text>
+  <g font-size="11" fill="#263238">
+    <rect x="38" y="120" width="79" height="20" rx="3" fill="#FFFFFF"/><text x="44" y="134">Botón</text>
+    <rect x="38" y="144" width="79" height="20" rx="3" fill="#FFFFFF"/><text x="44" y="158">Etiqueta</text>
+    <rect x="38" y="168" width="79" height="20" rx="3" fill="#FFFFFF"/><text x="44" y="182" font-size="10">CampoDeTexto</text>
+    <rect x="38" y="192" width="79" height="20" rx="3" fill="#FFFFFF"/><text x="44" y="206">Imagen</text>
+    <rect x="38" y="216" width="79" height="20" rx="3" fill="#FFFFFF"/><text x="44" y="230">TextoAVoz</text>
+  </g>
+  <!-- Visor -->
+  <rect x="140" y="98" width="120" height="235" rx="14" fill="#263238"/>
+  <rect x="148" y="112" width="104" height="205" rx="4" fill="#FFFFFF"/>
+  <rect x="148" y="112" width="104" height="20" fill="#E65100"/>
+  <text x="200" y="160" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">¡Hola!</text>
+  <rect x="160" y="180" width="80" height="26" rx="5" fill="#FFB300"/>
+  <text x="200" y="198" font-size="11" font-weight="700" fill="#263238" text-anchor="middle">Habla</text>
+  <text x="200" y="352" font-size="12" font-weight="700" fill="#33691E" text-anchor="middle">Visor</text>
+  <!-- Componentes y propiedades -->
+  <rect x="272" y="92" width="150" height="130" rx="6" fill="#F1F8E9"/>
+  <text x="347" y="110" font-size="12" font-weight="700" fill="#33691E" text-anchor="middle">Componentes</text>
+  <g font-size="11" fill="#263238">
+    <text x="282" y="130">▾ Pantalla1</text><text x="296" y="148">Etiqueta1</text>
+    <text x="296" y="166">Botón1</text><text x="296" y="184">TextoAVoz1</text>
+  </g>
+  <rect x="272" y="230" width="150" height="142" rx="6" fill="#F1F8E9"/>
+  <text x="347" y="248" font-size="12" font-weight="700" fill="#33691E" text-anchor="middle">Propiedades</text>
+  <g font-size="11" fill="#263238">
+    <text x="282" y="268">ColorDeFondo</text><rect x="370" y="258" width="42" height="14" fill="#FFB300"/>
+    <text x="282" y="290">Tamaño de letra</text><text x="395" y="290">16</text>
+    <text x="282" y="312">Texto</text><text x="372" y="312">Habla</text>
+  </g>
+
+  <!-- Bloques -->
+  <text x="675" y="36" font-size="19" font-weight="700" fill="#263238" text-anchor="middle">2. Bloques: qué HACE la app</text>
+  <rect x="470" y="52" width="410" height="330" rx="10" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="2"/>
+  <rect x="470" y="52" width="410" height="30" rx="10" fill="#8BC34A"/>
+  <rect x="470" y="70" width="410" height="12" fill="#8BC34A"/>
+  <rect x="745" y="58" width="56" height="18" rx="4" fill="#DCEDC8"/><text x="773" y="71" font-size="11" fill="#33691E" text-anchor="middle">Diseñador</text>
+  <rect x="806" y="58" width="56" height="18" rx="4" fill="#FFFFFF"/><text x="834" y="71" font-size="11" font-weight="700" fill="#33691E" text-anchor="middle">Bloques</text>
+  <rect x="480" y="92" width="110" height="280" rx="6" fill="#F1F8E9"/>
+  <text x="535" y="110" font-size="12" font-weight="700" fill="#33691E" text-anchor="middle">Bloques</text>
+  <g font-size="11" fill="#263238">
+    <rect x="488" y="120" width="12" height="12" fill="#B18E35"/><text x="506" y="131">Control</text>
+    <rect x="488" y="140" width="12" height="12" fill="#77AB41"/><text x="506" y="151">Lógica</text>
+    <rect x="488" y="160" width="12" height="12" fill="#3F71B5"/><text x="506" y="171">Matemáticas</text>
+    <rect x="488" y="180" width="12" height="12" fill="#B32D5E"/><text x="506" y="191">Texto</text>
+    <rect x="488" y="200" width="12" height="12" fill="#49A6D4"/><text x="506" y="211">Listas</text>
+    <rect x="488" y="220" width="12" height="12" fill="#D05F2D"/><text x="506" y="231">Variables</text>
+    <text x="488" y="258" font-weight="700">Pantalla1</text>
+    <text x="500" y="276">Botón1</text><text x="500" y="294">Etiqueta1</text><text x="500" y="312">TextoAVoz1</text>
+  </g>
+  <!-- Bloque ejemplo -->
+  <rect x="610" y="140" width="250" height="110" rx="12" fill="#B18E35"/>
+  <rect x="680" y="168" width="176" height="66" fill="#FFFFFF"/>
+  <text x="620" y="160" font-size="12" font-weight="700" fill="#FFFFFF">cuando Botón1 .Clic</text>
+  <text x="620" y="186" font-size="12" font-weight="700" fill="#FFFFFF">ejecutar</text>
+  <rect x="684" y="174" width="168" height="54" rx="4" fill="#7C5385"/>
+  <text x="692" y="194" font-size="12" font-weight="700" fill="#FFFFFF">llamar TextoAVoz1.Hablar</text>
+  <text x="692" y="216" font-size="12" font-weight="700" fill="#FFFFFF">mensaje “Hola”</text>
+  <text x="815" y="355" font-size="26">🗑️</text>
+  <text x="815" y="372" font-size="10" fill="#546E7A" text-anchor="middle">papelera</text>
+
+  <!-- Pie -->
+  <rect x="20" y="400" width="860" height="52" rx="10" fill="#FFF8E1" stroke="#FFB300" stroke-width="2"/>
+  <text x="450" y="432" font-size="15" fill="#263238" text-anchor="middle">Los botones <tspan font-weight="700">Diseñador</tspan> y <tspan font-weight="700">Bloques</tspan> (arriba a la derecha) cambian de una pantalla a otra.</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Estados del duelo: parado, esperando y verde</title>
+<rect width="860" height="250" rx="14" fill="#FFFDF7"/>
+<rect x="30" y="60" width="200" height="120" rx="18" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="4"/><circle cx="70" cy="100" r="22" fill="#9E9E9E"/><text x="150" y="98" font-size="18" font-weight="800" fill="#263238" text-anchor="middle">«parado»</text><text x="150" y="120" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">semáforo gris</text><text x="130" y="160" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">pulsar no hace nada</text>
+<rect x="330" y="60" width="200" height="120" rx="18" fill="#FFFFFF" stroke="#E53935" stroke-width="4"/><circle cx="370" cy="100" r="22" fill="#E53935"/><text x="450" y="98" font-size="18" font-weight="800" fill="#263238" text-anchor="middle">«esperando»</text><text x="450" y="120" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">semáforo rojo</text><text x="430" y="160" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">pulsar = salida falsa</text>
+<rect x="630" y="60" width="200" height="120" rx="18" fill="#FFFFFF" stroke="#43A047" stroke-width="4"/><circle cx="670" cy="100" r="22" fill="#43A047"/><text x="750" y="98" font-size="18" font-weight="800" fill="#263238" text-anchor="middle">«verde»</text><text x="750" y="120" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">¡YA!</text><text x="730" y="160" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">el primero que pulsa gana</text>
+<defs><marker id="fe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#546E7A"/></marker></defs>
+<path d="M232 110 h94" stroke="#546E7A" stroke-width="3" marker-end="url(#fe)"/>
+<text x="280" y="100" font-size="12" font-weight="400" fill="#546E7A" text-anchor="middle">pulsar el</text>
+<text x="280" y="140" font-size="12" font-weight="400" fill="#546E7A" text-anchor="middle">semáforo</text>
+<path d="M532 110 h94" stroke="#546E7A" stroke-width="3" marker-end="url(#fe)"/>
+<text x="580" y="100" font-size="12" font-weight="400" fill="#546E7A" text-anchor="middle">salta el</text>
+<text x="580" y="140" font-size="12" font-weight="400" fill="#546E7A" text-anchor="middle">reloj</text>
+<path d="M730 182 v30 H130 v-28" fill="none" stroke="#546E7A" stroke-width="3" marker-end="url(#fe)"/>
+<text x="430" y="230" font-size="13" font-weight="400" fill="#546E7A" text-anchor="middle">alguien pulsa: punto para uno de los dos</text>
+<path d="M430 182 v18" stroke="#546E7A" stroke-width="3"/>
+<text x="430" y="34" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">Los tres estados del duelo</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="215" viewBox="0 0 900 215" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Línea del tiempo de Internet</title>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#546E7A"/></marker></defs>
+  <rect width="900" height="215" fill="#FFFFFF"/>
+  <line x1="40" y1="120" x2="860" y2="120" stroke="#90A4AE" stroke-width="4"/>
+  <text x="40" y="32" font-size="13" font-weight="700" fill="#C62828" text-anchor="start">Guerra Fría y Defensa</text>
+  <text x="330" y="32" font-size="13" font-weight="700" fill="#E65100" text-anchor="start">Universidades</text>
+  <text x="560" y="32" font-size="13" font-weight="700" fill="#1E88E5" text-anchor="start">Internet para todos</text>
+  <circle cx="70" cy="120" r="9" fill="#C62828"/>
+  <text x="70" y="98" font-size="16" font-weight="700" fill="#C62828" text-anchor="middle">1957</text>
+  <text x="70" y="58" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Sputnik</text>
+  <text x="70" y="76" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">Carrera espacial</text>
+  <circle cx="179" cy="120" r="9" fill="#C62828"/>
+  <text x="179" y="154" font-size="16" font-weight="700" fill="#C62828" text-anchor="middle">1958</text>
+  <text x="179" y="182" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">ARPA</text>
+  <text x="179" y="200" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">Agencia de Defensa</text>
+  <circle cx="287" cy="120" r="9" fill="#C62828"/>
+  <text x="287" y="98" font-size="16" font-weight="700" fill="#C62828" text-anchor="middle">1964</text>
+  <text x="287" y="58" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Paquetes</text>
+  <text x="287" y="76" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">Paul Baran</text>
+  <circle cx="396" cy="120" r="9" fill="#E65100"/>
+  <text x="396" y="154" font-size="16" font-weight="700" fill="#E65100" text-anchor="middle">1969</text>
+  <text x="396" y="182" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">ARPANET</text>
+  <text x="396" y="200" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">4 nodos · «LO»</text>
+  <circle cx="504" cy="120" r="9" fill="#E65100"/>
+  <text x="504" y="98" font-size="16" font-weight="700" fill="#E65100" text-anchor="middle">1971</text>
+  <text x="504" y="58" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Correo con @</text>
+  <text x="504" y="76" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">Ray Tomlinson</text>
+  <circle cx="613" cy="120" r="9" fill="#1E88E5"/>
+  <text x="613" y="154" font-size="16" font-weight="700" fill="#1E88E5" text-anchor="middle">1983</text>
+  <text x="613" y="182" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">TCP/IP</text>
+  <text x="613" y="200" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">Nace Internet</text>
+  <circle cx="721" cy="120" r="9" fill="#1E88E5"/>
+  <text x="721" y="98" font-size="16" font-weight="700" fill="#1E88E5" text-anchor="middle">1991</text>
+  <text x="721" y="58" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">La web</text>
+  <text x="721" y="76" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">Tim Berners-Lee</text>
+  <circle cx="830" cy="120" r="9" fill="#2E7D32"/>
+  <text x="830" y="154" font-size="16" font-weight="700" fill="#2E7D32" text-anchor="middle">2007</text>
+  <text x="830" y="182" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Smartphone</text>
+  <text x="830" y="200" font-size="12.5" font-weight="400" fill="#546E7A" text-anchor="middle">Internet en el bolsillo</text>
+</svg>

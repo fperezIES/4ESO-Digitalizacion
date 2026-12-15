@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Formas de colocar una imagen respecto al texto</title>
+  <rect width="900" height="330" rx="16" fill="#FFFDF7"/>
+  <g fill="#B0BEC5">
+    <!-- Sin ajuste -->
+    <rect x="30" y="40" width="260" height="200" fill="#FFFFFF" stroke="#90A4AE"/>
+    <rect x="45" y="55" width="230" height="6"/><rect x="45" y="67" width="230" height="6"/><rect x="45" y="79" width="160" height="6"/>
+    <rect x="95" y="95" width="130" height="70" fill="#FFE0B2" stroke="#FB8C00"/>
+    <rect x="45" y="177" width="230" height="6"/><rect x="45" y="189" width="230" height="6"/><rect x="45" y="201" width="230" height="6"/><rect x="45" y="213" width="120" height="6"/>
+    <!-- Ajuste de página -->
+    <rect x="320" y="40" width="260" height="200" fill="#FFFFFF" stroke="#90A4AE"/>
+    <rect x="335" y="55" width="230" height="6"/><rect x="335" y="67" width="230" height="6"/>
+    <rect x="335" y="83" width="110" height="80" fill="#FFE0B2" stroke="#FB8C00"/>
+    <rect x="455" y="85" width="110" height="6"/><rect x="455" y="97" width="110" height="6"/><rect x="455" y="109" width="110" height="6"/><rect x="455" y="121" width="110" height="6"/><rect x="455" y="133" width="110" height="6"/><rect x="455" y="145" width="110" height="6"/><rect x="455" y="157" width="80" height="6"/>
+    <rect x="335" y="177" width="230" height="6"/><rect x="335" y="189" width="230" height="6"/><rect x="335" y="201" width="230" height="6"/><rect x="335" y="213" width="150" height="6"/>
+    <!-- Detrás del texto -->
+    <rect x="610" y="40" width="260" height="200" fill="#FFFFFF" stroke="#90A4AE"/>
+    <rect x="660" y="75" width="160" height="110" fill="#FFE0B2" fill-opacity="0.6" stroke="#FB8C00"/>
+    <rect x="625" y="55" width="230" height="6"/><rect x="625" y="67" width="230" height="6"/><rect x="625" y="79" width="230" height="6"/><rect x="625" y="91" width="230" height="6"/><rect x="625" y="103" width="230" height="6"/><rect x="625" y="115" width="230" height="6"/><rect x="625" y="127" width="230" height="6"/><rect x="625" y="139" width="230" height="6"/><rect x="625" y="151" width="230" height="6"/><rect x="625" y="163" width="230" height="6"/><rect x="625" y="175" width="230" height="6"/><rect x="625" y="187" width="160" height="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="160" y="270" font-size="16" font-weight="700" fill="#263238">Ajuste: Ninguno</text>
+    <text x="160" y="292" font-size="13" fill="#546E7A">Texto arriba y abajo. Lo más ordenado</text>
+    <text x="450" y="270" font-size="16" font-weight="700" fill="#263238">Ajuste: Óptimo</text>
+    <text x="450" y="292" font-size="13" fill="#546E7A">El texto rodea la imagen</text>
+    <text x="740" y="270" font-size="16" font-weight="700" fill="#263238">Ajuste: En fondo</text>
+    <text x="740" y="292" font-size="13" fill="#546E7A">Para fondos o marcas de agua.</text>
+    <text x="740" y="310" font-size="13" fill="#C62828">Dificulta la lectura</text>
+  </g>
+</svg>

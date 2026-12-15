@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La red de casa</title>
+<style>
+  :root { --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A; --ok: #2E7D32; --mal: #C62828; --acento: #E65100; --azul: #1E88E5; --fibra: #F9A825; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 1080px; margin: 0 auto; padding: 10px 14px 18px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .pestanas { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  button { font: inherit; cursor: pointer; border: 2px solid #90A4AE; background: #fff; border-radius: 10px; padding: 6px 11px; font-weight: 700; color: var(--texto); font-size: 14px; }
+  .pestanas button.activa { background: var(--acento); border-color: var(--acento); color: #fff; }
+  button.hecho::after { content: " ✔"; color: var(--ok); } button.activa.hecho::after { color: #fff; }
+  .oculto { display: none !important; }
+  .bloque { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 10px 12px; }
+  .txt { font-size: 14.5px; line-height: 1.45; }
+  .estado { font-weight: 700; margin-top: 8px; } .estado.ok { color: var(--ok); } .estado.no { color: var(--mal); }
+  /* montaje */
+  .esquema { display: grid; grid-template-columns: 110px 100px 150px 100px 150px 110px 170px; grid-template-rows: repeat(4, 104px); gap: 8px 4px; align-items: center; margin: 12px 0; padding: 26px 8px 8px; overflow-x: auto; position: relative; border-radius: 14px;
+    background: linear-gradient(90deg, #E0E4E7 0 124px, #F3EBDD 124px); border: 2px solid #D7CCC8; }
+  .esquema::before, .esquema::after { position: absolute; top: 5px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: #78909C; }
+  .esquema::before { content: 'CALLE'; left: 40px; } .esquema::after { content: 'TU CASA'; left: 140px; }
+  svg.ilu { display: block; width: 72px; height: 50px; margin: 0 auto 2px; overflow: visible; }
+  .fijo, .hueco { border-radius: 12px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 13px; padding: 4px; }
+  .fijo { background: #ECEFF1; border: 2px solid #90A4AE; font-weight: 700; }
+  .hueco { border: 2px dashed #B0BEC5; background: #fff; color: var(--suave); cursor: pointer; }
+  .hueco.lleno { border-style: solid; border-color: #90A4AE; color: var(--texto); }
+  .hueco.bien { border-color: var(--ok); background: #E8F5E9; } .hueco.malh { border-color: var(--mal); background: #FFEBEE; }
+  .hueco .pista { font-size: 11.5px; color: var(--suave); }
+  .hueco .pieza-en { font-weight: 700; font-size: 13px; line-height: 1.15; } .hueco.lleno .pista { font-size: 10.5px; }
+  .hueco .vacio { width: 50px; height: 36px; border: 2px dashed #CFD8DC; border-radius: 8px; margin-bottom: 3px; }
+  .enlace select { width: 100%; font: inherit; font-size: 12.5px; border-radius: 8px; padding: 3px; border: 2px solid #B0BEC5; }
+  .enlace select.bien { border-color: var(--ok); } .enlace select.malh { border-color: var(--mal); }
+  .enlace .cable svg.ilu { width: 100%; height: 24px; margin-bottom: 4px; } .enlace small { display: block; text-align: center; font-size: 11.5px; color: var(--suave); }
+  .piezas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pieza { background: #fff; border: 2px solid #90A4AE; border-radius: 10px; padding: 6px 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; user-select: none; width: 116px; text-align: center; line-height: 1.15; }
+  .pieza:hover { border-color: var(--azul); }
+  .pieza, .hueco.lleno { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+  .pieza.fantasma { position: fixed; z-index: 20; pointer-events: none; opacity: .92; box-shadow: 0 6px 16px rgba(0,0,0,.3); cursor: grabbing; }
+  .hueco.sobre { border-color: var(--azul) !important; border-style: solid; background: #E3F2FD !important; }
+  .pieza.elegida { outline: 3px solid var(--azul); } .pieza.usada { opacity: .35; }
+  /* averías */
+  .averia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .averia { grid-template-columns: 1fr; } .esquema { grid-template-columns: 100px 90px 130px 90px 130px 100px 150px; } }
+  .router { background: linear-gradient(#F3EBDD 0 72%, #C8A97E 72%); border: 2px solid #D7CCC8; border-radius: 16px; padding: 12px 14px 10px; }
+  .router h3 { margin: 0 0 6px; font-size: 14px; color: var(--suave); font-weight: 700; }
+  .router-svg { display: block; width: 100%; height: auto; }
+  .queja { background: #fff; border-left: 5px solid var(--acento); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 14.5px; }
+  .opciones { display: flex; flex-direction: column; gap: 6px; }
+  .opciones button { text-align: left; font-weight: 500; }
+  .opciones button.bien { border-color: var(--ok); background: #E8F5E9; } .opciones button.malh { border-color: var(--mal); background: #FFEBEE; }
+  .explica { font-size: 14px; margin-top: 8px; line-height: 1.4; }
+  /* eslabón */
+  .cadena { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin: 12px 0; }
+  .eslabon { flex: 1 1 140px; background: #fff; border: 3px solid #90A4AE; border-radius: 14px; padding: 8px; text-align: center; cursor: pointer; margin: 4px; }
+  .eslabon .ic svg.ilu { width: 80px; height: 56px; } .eslabon .nom { font-weight: 700; font-size: 13.5px; } .eslabon .vel { font-size: 13px; color: var(--suave); }
+  .eslabon.elegido { border-color: var(--azul); background: #E3F2FD; } .eslabon.bien { border-color: var(--ok); background: #E8F5E9; } .eslabon.malh { border-color: var(--mal); background: #FFEBEE; }
+  .flecha { align-self: center; font-size: 20px; color: #90A4AE; }
+  .fila { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .fila select { font: inherit; font-size: 14px; padding: 4px; border-radius: 8px; }
+  #cert:empty { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>La red de casa</h1>
+  <div class="pestanas">
+    <button data-tab="montaje" class="activa">1 · Monta la red</button>
+    <button data-tab="averias">2 · Averías</button>
+    <button data-tab="eslabon">3 · Eslabón más lento</button>
+  </div>
+
+  <section id="montaje">
+    <div class="bloque txt"><b>Arrastra</b> cada aparato a su sitio (o haz clic en el aparato y después en el hueco) y elige el <b>cable</b> de cada conexión. Sobran dos aparatos.</div>
+    <div class="esquema" id="esquema"></div>
+    <div class="piezas" id="piezas"></div>
+    <div class="fila" style="margin-top:8px"><button id="mComprobar">Comprobar</button><button id="mReiniciar">Empezar de nuevo</button></div>
+    <div class="estado" id="mEstado"></div>
+  </section>
+
+  <section id="averias" class="oculto">
+    <div class="averia">
+      <div>
+        <div class="router"><h3 id="aTitulo"></h3><div id="leds"></div></div>
+        <div class="queja" id="queja"></div>
+      </div>
+      <div class="bloque">
+        <div class="txt"><b>¿Qué pasa y qué harías?</b></div>
+        <div class="opciones" id="opciones" style="margin-top:6px"></div>
+        <div class="explica" id="explica"></div>
+        <div class="fila" style="margin-top:8px"><button id="aSig">Siguiente avería →</button></div>
+        <div class="estado" id="aEstado"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="eslabon" class="oculto">
+    <div class="bloque txt" id="eTxt"></div>
+    <div class="cadena" id="cadena"></div>
+    <div class="fila"><span>Velocidad real:</span><select id="eVel"></select><button id="eComprobar">Comprobar</button></div>
+    <div class="explica" id="eExplica"></div>
+    <div class="estado" id="eEstado"></div>
+  </section>
+  <div id="cert" class="bloque" style="margin-top:12px"></div>
+</div>
+<script src="comun.js"></script>
+<script src="aparatos.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const hechos = new Set(UD4.leer('casa-hechos', []));
+  function superar(k) { if (!hechos.has(k)) { hechos.add(k); UD4.guardar('casa-hechos', [...hechos]); UD4.aviso('¡Parte superada!'); } marcar(); }
+  function marcar() {
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('hecho', hechos.has(b.dataset.tab)));
+    if (['montaje', 'averias', 'eslabon'].every(k => hechos.has(k)) && !$('cert').dataset.hecho) {
+      $('cert').dataset.hecho = '1';
+      UD4.certificado($('cert'), 'La red de casa (montaje, averías y eslabón más lento)', 'Las 3 partes superadas');
+    }
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('activa', x === b));
+    ['montaje', 'averias', 'eslabon'].forEach(s => $(s).classList.toggle('oculto', s !== b.dataset.tab));
+  });
+
+  // ================================================================ 1. MONTAJE
+  const PIEZAS = { roseta: 'Roseta óptica', router: 'Router (con ONT)', tel: 'Teléfono fijo', deco: 'Deco de la tele',
+    consola: 'Consola', mesh: 'Nodo mesh', adsl: 'Módem ADSL', rtel: 'Roseta de teléfono antigua' };
+  const ilu = k => APARATOS.dibujo(k);
+  const HUECOS = { A: ['roseta', 'En la pared del recibidor'], B: ['router', 'Junto a la roseta'], C: ['tel', 'En la mesa del abuelo'],
+    D: ['deco', 'Junto a la tele'], E: ['consola', 'Dormitorio de Leo, al fondo del pasillo'], F: ['mesh', 'En el pasillo, a medio camino'] };
+  const CABLES = { '': 'Cable…', fibra: 'Fibra', red: 'Red (RJ45)', tel: 'Teléfono', wifi: 'Wi-Fi' };
+  const ENLACES = { AB: ['fibra'], BC: ['tel'], BD: ['red', 'wifi'], BE: ['red', 'wifi'], BF: ['wifi', 'red'] };   // hoy la consola y el deco también pueden ir por Wi-Fi
+    let puestos = {}, enlaces = {}, piezaElegida = null;
+  function montar() {
+    const sel = k => `<div class="enlace"><div class="cable" id="c${k}"></div><select data-enlace="${k}">${Object.entries(CABLES).map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></div>`;
+    const hueco = (k, f) => `<div class="hueco" data-hueco="${k}" style="grid-row:${f}"><span class="pieza-en"></span><span class="pista">${HUECOS[k][1]}</span></div>`;
+    $('esquema').innerHTML = `
+      <div class="fijo" style="grid-row:1/5;grid-column:1">${ilu('edificio')}Caja del edificio<br><small>(fibra de la calle)</small></div>
+      <div style="grid-row:1/5;grid-column:2"><div class="enlace"><div class="cable">${APARATOS.cable('fibra')}</div><small>Fibra de la operadora</small></div></div>
+      <div style="grid-row:1/5;grid-column:3">${hueco('A', '1').replace('style="grid-row:1"', '')}</div>
+      <div style="grid-row:1/5;grid-column:4">${sel('AB')}</div>
+      <div style="grid-row:1/5;grid-column:5">${hueco('B', '1').replace('style="grid-row:1"', '')}</div>
+      ${['C', 'D', 'E', 'F'].map((k, i) => `<div style="grid-row:${i + 1};grid-column:6">${sel('B' + k)}</div><div style="grid-row:${i + 1};grid-column:7">${hueco(k, i + 1).replace(/style="grid-row:\d"/, '')}</div>`).join('')}`;
+    $('piezas').innerHTML = Object.entries(PIEZAS).sort(() => Math.random() - 0.5).map(([k, n]) => `<div class="pieza" data-pieza="${k}">${ilu(k)}${n}</div>`).join('');
+    puestos = {}; enlaces = {}; piezaElegida = null; $('mEstado').textContent = '';
+    document.querySelectorAll('.pieza').forEach(p => {
+      activarArrastre(p, () => p.dataset.pieza, null);
+      p.onclick = () => {
+      if (Date.now() - finArrastre < 400) return;   // el clic que llega al soltar un arrastre no cuenta
+      document.querySelectorAll('.pieza').forEach(x => x.classList.remove('elegida'));
+      piezaElegida = piezaElegida === p.dataset.pieza ? null : p.dataset.pieza; if (piezaElegida) p.classList.add('elegida');
+    }; });
+    document.querySelectorAll('[data-hueco]').forEach(h => activarArrastre(h, () => puestos[h.dataset.hueco], h.dataset.hueco));
+    document.querySelectorAll('[data-hueco]').forEach(h => h.onclick = () => {
+      if (Date.now() - finArrastre < 400) return;
+      const k = h.dataset.hueco;
+      if (!piezaElegida) { if (puestos[k]) { delete puestos[k]; pintarMontaje(); } return; }
+      for (const o in puestos) if (puestos[o] === piezaElegida) delete puestos[o];
+      puestos[k] = piezaElegida; piezaElegida = null; pintarMontaje();
+    });
+    document.querySelectorAll('[data-enlace]').forEach(s => s.onchange = () => { enlaces[s.dataset.enlace] = s.value; pintarMontaje(); });
+    pintarMontaje();
+  }
+  // Arrastrar con ratón o dedo: de la bandeja a un hueco, de un hueco a otro (se intercambian) o de vuelta a la bandeja
+  let finArrastre = 0;
+  function activarArrastre(el, pieza, origen) {
+    el.addEventListener('pointerdown', ev => {
+      if (ev.button > 0) return;
+      const p = pieza(); if (!p) return;
+      const x0 = ev.clientX, y0 = ev.clientY; let fantasma = null;
+      const bajo = e => { const d = document.elementFromPoint(e.clientX, e.clientY); return d ? d.closest('[data-hueco], #piezas') : null; };
+      const mover = e => {
+        if (!fantasma) {
+          if (Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+          fantasma = document.createElement('div'); fantasma.className = 'pieza fantasma'; fantasma.innerHTML = ilu(p) + PIEZAS[p];
+          document.body.appendChild(fantasma);
+        }
+        e.preventDefault();
+        fantasma.style.left = (e.clientX - 58) + 'px'; fantasma.style.top = (e.clientY - 35) + 'px';
+        document.querySelectorAll('.hueco.sobre').forEach(h => h.classList.remove('sobre'));
+        const d = bajo(e); if (d && d.dataset.hueco) d.classList.add('sobre');
+      };
+      const fin = e => {
+        document.removeEventListener('pointermove', mover); document.removeEventListener('pointerup', fin); document.removeEventListener('pointercancel', fin);
+        document.querySelectorAll('.hueco.sobre').forEach(h => h.classList.remove('sobre'));
+        if (!fantasma) return;
+        fantasma.remove(); finArrastre = Date.now();
+        const d = e.type === 'pointerup' ? bajo(e) : null;
+        if (d && d.dataset.hueco) {
+          const k = d.dataset.hueco, previo = puestos[k];
+          for (const o in puestos) if (puestos[o] === p) delete puestos[o];
+          puestos[k] = p;
+          if (origen && previo && origen !== k) puestos[origen] = previo;   // de hueco a hueco: se intercambian
+        } else if (origen && d) delete puestos[origen];                       // de un hueco a la bandeja: se quita
+        piezaElegida = null; pintarMontaje();
+      };
+      document.addEventListener('pointermove', mover); document.addEventListener('pointerup', fin); document.addEventListener('pointercancel', fin);
+    });
+  }
+  function pintarMontaje() {
+    document.querySelectorAll('[data-hueco]').forEach(h => {
+      const p = puestos[h.dataset.hueco]; h.classList.toggle('lleno', !!p); h.classList.remove('bien', 'malh');
+      h.querySelector('.pieza-en').innerHTML = p ? ilu(p) + PIEZAS[p] : '<div class="vacio"></div>';
+    });
+    document.querySelectorAll('.pieza').forEach(p => { p.classList.toggle('usada', Object.values(puestos).includes(p.dataset.pieza)); p.classList.remove('elegida'); });
+    document.querySelectorAll('[data-enlace]').forEach(s => { $('c' + s.dataset.enlace).innerHTML = APARATOS.cable(s.value); s.classList.remove('bien', 'malh'); });
+  }
+  $('mComprobar').onclick = () => {
+    let malos = 0, faltan = 0;
+    document.querySelectorAll('[data-hueco]').forEach(h => {
+      const k = h.dataset.hueco; if (!puestos[k]) { faltan++; return; }
+      const ok = puestos[k] === HUECOS[k][0]; h.classList.add(ok ? 'bien' : 'malh'); if (!ok) malos++;
+    });
+    document.querySelectorAll('[data-enlace]').forEach(s => {
+      if (!s.value) { faltan++; return; }
+      const ok = ENLACES[s.dataset.enlace].includes(s.value); s.classList.add(ok ? 'bien' : 'malh'); if (!ok) malos++;
+    });
+    const e = $('mEstado');
+    if (faltan) { e.className = 'estado no'; e.textContent = `Faltan ${faltan} cosas por colocar o elegir.`; return; }
+    if (malos) { e.className = 'estado no'; e.textContent = `Hay ${malos} ${malos > 1 ? 'errores' : 'error'} (en rojo). Pista: el módem ADSL y la roseta de teléfono son del cobre.`; return; }
+    const porWifi = ['BD', 'BE'].filter(k => document.querySelector(`[data-enlace="${k}"]`).value === 'wifi').map(k => k === 'BD' ? 'el deco' : 'la consola');
+    e.className = 'estado ok';
+    e.textContent = '✔ ¡Red montada! El fijo va al router: ya no usa la roseta de teléfono.' +
+      (porWifi.length ? ` Por Wi-Fi también funciona${porWifi.length > 1 ? 'n' : ''} ${porWifi.join(' y ')}, pero por cable va más estable: mejor para jugar en línea o ver series en 4K.` : '');
+    superar('montaje');
+  };
+  $('mReiniciar').onclick = montar;
+
+  // ================================================================ 2. AVERÍAS
+  const LEDS = ['Encendido', 'Fibra', 'LOS', 'Internet', 'Wi-Fi 2,4 GHz', 'Wi-Fi 5 GHz', 'Teléfono', 'Puertos'];
+  // estado de cada piloto: v verde, r rojo, p parpadea, '' apagado
+  const AVERIAS = [
+    { leds: ['v', '', 'r', '', 'v', 'v', '', 'v'], q: 'Marta: «¡No va Internet en ningún aparato! Ni por cable ni por Wi-Fi.»',
+      ops: ['El Wi-Fi está desactivado: hay que pulsar su botón', 'No llega luz por la fibra: revisar que el latiguillo verde esté bien encajado y sin doblar; si sigue, llamar diciendo «LOS en rojo»', 'El portátil de Marta tiene un virus', 'Hay que comprar un repetidor'],
+      ok: 1, ex: 'El piloto <b>LOS</b> (pérdida de señal) en rojo indica que <b>no llega luz</b>. Puede ser el latiguillo o una avería en la calle.' },
+    { leds: ['v', 'v', '', 'v', 'v', 'v', 'v', 'v'], q: 'Leo: «La consola va a saltos en mi cuarto, pero en el salón el móvil va perfecto.»',
+      ops: ['Avería de la fibra: hay que llamar a la operadora', 'Hay que subir a 1 Gb/s', 'Es un problema de cobertura Wi-Fi en su cuarto: acercar el router, poner un mesh o un cable', 'El router está estropeado'],
+      ok: 2, ex: 'Todos los pilotos están bien y en el salón va perfecto: la línea funciona. El problema es <b>la señal Wi-Fi</b> en el dormitorio del fondo.' },
+    { leds: ['v', 'v', '', '', 'v', 'v', '', 'v'], q: 'Elena: «Veo la red Wi-Fi y me conecto, pero no carga ninguna página.»',
+      ops: ['Hay fibra pero no conexión a Internet: reiniciar bien el router (30 s apagado) y, si sigue, llamar', 'El latiguillo de fibra está roto', 'El Wi-Fi no llega al dormitorio', 'Hay que cambiar la contraseña del Wi-Fi'],
+      ok: 0, ex: 'La <b>fibra</b> está en verde (llega luz) pero el piloto de <b>Internet</b> está apagado: el router no consigue conectarse. Primero, reiniciar bien.' },
+    { leds: ['v', 'v', '', 'v', 'v', 'v', '', 'v'], q: 'El abuelo Paco: «El teléfono no da tono.» Internet va bien.',
+      ops: ['Hay que llamar a la central de cobre', 'Revisar que el teléfono esté enchufado al puerto «Tel» del router (no a la roseta antigua)', 'El Wi-Fi está desactivado', 'Se ha ido la luz'],
+      ok: 1, ex: 'El fijo ahora va por la fibra y se enchufa al <b>router</b>. Con el piloto de teléfono apagado e Internet bien, lo primero es revisar ese cable.' },
+    { leds: ['', '', '', '', '', '', '', ''], q: 'Toda la familia: «No hay Internet, el fijo no da tono… pero el móvil con datos sí funciona.»',
+      ops: ['Avería de la fibra en la calle', 'Se ha ido la luz en casa: sin corriente no hay router ni fijo. Usar los datos del móvil', 'El router tiene un virus', 'Hay que poner un mesh'],
+      ok: 1, ex: 'Todos los pilotos <b>apagados</b>: el router no tiene corriente. Sin luz no hay router… ni teléfono fijo. Las antenas de móvil tienen baterías y aguantan un tiempo.' },
+    { leds: ['v', 'v', '', 'v', '', '', 'v', 'v'], q: 'Marta: «La consola, por cable, va bien. Pero ni el móvil ni el portátil encuentran la red Wi-Fi.»',
+      ops: ['El Wi-Fi está desactivado: pulsar el botón Wi-Fi del router o activarlo en su configuración', 'No llega luz por la fibra', 'La operadora ha cortado el servicio', 'Hay que cambiar el cable de red'],
+      ok: 0, ex: 'Los pilotos de <b>Wi-Fi</b> están apagados, pero por cable va bien: alguien ha desactivado el Wi-Fi (muchos routers tienen un botón).' }
+  ];
+  let aI = 0, aRes = [];
+  function averia() {
+    const a = AVERIAS[aI];
+    $('aTitulo').textContent = `Avería ${aI + 1} de ${AVERIAS.length} · pilotos del router`;
+    $('leds').innerHTML = APARATOS.router(a.leds, LEDS);
+    $('queja').textContent = a.q;
+    const orden = a.ops.map((_, k) => k).sort(() => Math.random() - 0.5);   // las opciones salen desordenadas
+    $('opciones').innerHTML = orden.map(k => `<button data-op="${k}">${a.ops[k]}</button>`).join('');
+    $('explica').innerHTML = ''; $('aSig').disabled = true;
+    document.querySelectorAll('[data-op]').forEach(b => b.onclick = () => {
+      if (aRes[aI] !== undefined) return;
+      const ok = +b.dataset.op === a.ok; aRes[aI] = ok;
+      b.classList.add(ok ? 'bien' : 'malh'); document.querySelector(`[data-op="${a.ok}"]`).classList.add('bien');
+      $('explica').innerHTML = (ok ? '✔ ' : '✘ ') + a.ex; $('aSig').disabled = false;
+      if (aRes.filter(x => x !== undefined).length === AVERIAS.length) finAverias();
+    });
+  }
+  function finAverias() {
+    const bien = aRes.filter(Boolean).length, e = $('aEstado');
+    $('aSig').textContent = 'Volver a empezar';
+    if (bien >= 5) { e.className = 'estado ok'; e.textContent = `✔ ${bien} de ${AVERIAS.length} bien. ¡Ya puedes ser el servicio técnico de casa!`; superar('averias'); }
+    else { e.className = 'estado no'; e.textContent = `${bien} de ${AVERIAS.length}. Necesitas 5: vuelve a empezar.`; }
+  }
+  $('aSig').onclick = () => {
+    if (aRes.length === AVERIAS.length && aRes.every(x => x !== undefined)) { aI = 0; aRes = []; $('aSig').textContent = 'Siguiente avería →'; $('aEstado').textContent = ''; }
+    else aI = Math.min(AVERIAS.length - 1, aI + 1);
+    averia();
+  };
+
+  // ================================================================ 3. ESLABÓN MÁS LENTO
+  const CASOS = [
+    { t: 'Ven una serie en 4K en la <b>tele del salón</b>, conectada al router con un cable Cat 6.', c: [['internet', 'Fibra contratada', 1000], ['router', 'Router', 1000], ['cable', 'Cable Cat 6', 1000], ['tv', 'Puerto de la Smart TV', 100]], ex: 'El puerto de red de muchas teles es de solo <b>100 Mb/s</b>. Para la tele da igual tener 1 Gb/s (y para una serie en 4K bastan unos 25 Mb/s).' },
+    { t: 'Marta descarga un archivo en su <b>portátil nuevo</b> (Wi-Fi 6), sentada al lado del router Wi-Fi 5. Tienen fibra de 300 Mb/s.', c: [['internet', 'Fibra contratada', 300], ['router', 'Router', 1000], ['wifi', 'Wi-Fi 5, al lado', 450], ['portatil', 'Portátil Wi-Fi 6', 900]], ex: 'Aquí manda la <b>fibra contratada</b>: 300 Mb/s. Subir a 1 Gb/s sí ayudaría… solo hasta los 450 del Wi-Fi.' },
+    { t: 'Leo juega con el <b>móvil</b> en su cuarto, a dos paredes y un pilar del router. Fibra de 1 Gb/s.', c: [['internet', 'Fibra contratada', 1000], ['router', 'Router', 1000], ['wifi', 'Wi-Fi 5, lejos y tras un pilar', 60], ['movil', 'Móvil', 800]], ex: 'El <b>Wi-Fi</b> lejos y tras un pilar es el eslabón más lento: solo 60 Mb/s. Pagar más fibra no lo arregla; un mesh o mover el router, sí.' },
+    { t: 'El vecino ha comprado un <b>cable Cat 8</b> carísimo para su ordenador de sobremesa (tarjeta de 2,5 Gb/s). Fibra de 1 Gb/s y router con puertos de 1 Gb/s.', c: [['internet', 'Fibra contratada', 1000], ['router', 'Puerto del router', 1000], ['cable', 'Cable Cat 8', 40000], ['pc', 'Tarjeta de red del PC', 2500]], ex: 'La fibra y el puerto del router limitan a <b>1 Gb/s</b>. El Cat 8 (40 Gb/s) no sirve de nada: con un Cat 6 de 8 € iría igual.' }
+  ];
+  const OPC_VEL = [60, 100, 300, 450, 900, 1000, 2500, 40000];
+  let eI = 0, eElegido = null;
+  const fmt = v => v >= 1000 ? (v / 1000).toLocaleString('es-ES') + ' Gb/s' : v + ' Mb/s';
+  function caso() {
+    const k = CASOS[eI];
+    $('eTxt').innerHTML = `<b>Caso ${eI + 1} de ${CASOS.length}.</b> ${k.t}<br>Haz clic en el <b>eslabón más lento</b> y elige la velocidad real.`;
+    $('cadena').innerHTML = k.c.map((e, i) => `${i ? '<span class="flecha">➜</span>' : ''}<div class="eslabon" data-e="${i}"><div class="ic">${ilu(e[0])}</div><div class="nom">${e[1]}</div><div class="vel">${fmt(e[2])}</div></div>`).join('');
+    $('eVel').innerHTML = '<option value="">…</option>' + OPC_VEL.map(v => `<option value="${v}">${fmt(v)}</option>`).join('');
+    $('eExplica').innerHTML = ''; $('eEstado').textContent = ''; eElegido = null; $('eComprobar').textContent = 'Comprobar';
+    document.querySelectorAll('.eslabon').forEach(d => d.onclick = () => {
+      document.querySelectorAll('.eslabon').forEach(x => x.classList.remove('elegido', 'bien', 'malh'));
+      d.classList.add('elegido'); eElegido = +d.dataset.e;
+    });
+  }
+  $('eComprobar').onclick = () => {
+    const k = CASOS[eI];
+    if ($('eComprobar').textContent.startsWith('Siguiente')) { eI = (eI + 1) % CASOS.length; caso(); return; }
+    const min = Math.min(...k.c.map(e => e[2])), iMin = k.c.findIndex(e => e[2] === min), v = +$('eVel').value;
+    if (eElegido === null || !v) { $('eEstado').className = 'estado no'; $('eEstado').textContent = 'Elige un eslabón y una velocidad.'; return; }
+    document.querySelectorAll('.eslabon').forEach(x => x.classList.remove('elegido'));
+    const ok = k.c[eElegido][2] === min && v === min;
+    document.querySelector(`[data-e="${eElegido}"]`).classList.add(ok ? 'bien' : 'malh');
+    if (ok) {
+      const resueltos = new Set(UD4.leer('casa-casos', [])); resueltos.add(eI); UD4.guardar('casa-casos', [...resueltos]);
+      $('eEstado').className = 'estado ok'; $('eEstado').textContent = `✔ ¡Bien! Casos resueltos: ${resueltos.size} de ${CASOS.length}.`;
+      $('eExplica').innerHTML = k.ex; $('eComprobar').textContent = 'Siguiente caso →';
+      if (resueltos.size === CASOS.length) superar('eslabon');
+    } else {
+      $('eEstado').className = 'estado no';
+      $('eEstado').textContent = k.c[eElegido][2] !== min ? 'Ese no es el más lento: compara las velocidades de cada eslabón.' : 'El eslabón es correcto, pero la velocidad real no.';
+    }
+  };
+
+  montar(); averia(); caso(); marcar();
+  // Abrir directamente una pestaña con el enlace (#averias, #red...), como en la presentación de la unidad
+  const tabHash = document.querySelector(`[data-tab="${location.hash.slice(1)}"]`); if (tabHash) tabHash.click();
+})();
+</script>
+</body>
+</html>

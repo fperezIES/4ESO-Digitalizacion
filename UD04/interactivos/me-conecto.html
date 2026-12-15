@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Me conecto?</title>
+<style>
+  :root { --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A; --ok: #2E7D32; --mal: #C62828; --acento: #E65100; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 1000px; margin: 0 auto; padding: 10px 14px 18px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .progreso { display: flex; gap: 5px; margin-bottom: 10px; }
+  .progreso i { flex: 1; height: 8px; border-radius: 4px; background: #ECEFF1; }
+  .progreso i.ok { background: var(--ok); } .progreso i.no { background: var(--mal); } .progreso i.ya { outline: 2px solid var(--acento); }
+  .escena { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 700px) { .escena { grid-template-columns: 1fr; } .movil { margin: 0 auto; } }
+  .movil { width: 262px; background: linear-gradient(145deg, #37474F, #1C262B); border-radius: 34px; padding: 10px 9px 12px; box-shadow: 0 8px 22px rgba(0,0,0,.28), inset 0 0 0 2px #546E7A; position: relative; }
+  .pantalla { background: #F1F3F4; border-radius: 26px; min-height: 420px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .camara { position: absolute; top: 9px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #0B0F11; box-shadow: 0 0 0 2px #263238; z-index: 2; }
+  .barra { padding: 7px 16px 4px; font-size: 12.5px; font-weight: 700; color: #263238; display: flex; justify-content: space-between; align-items: center; }
+  .barra .ics { display: flex; gap: 4px; align-items: center; }
+  .barra svg { display: block; }
+  .ptit { padding: 8px 14px 2px; font-weight: 400; font-size: 22px; }
+  .lugar-movil { padding: 0 14px 6px; font-size: 12px; color: var(--suave); }
+  .usar { display: flex; justify-content: space-between; align-items: center; margin: 4px 8px 8px; padding: 10px 12px; border-radius: 16px; background: #D3E3FD; font-weight: 700; font-size: 14px; }
+  .usar i { width: 36px; height: 20px; border-radius: 10px; background: #0B57D0; position: relative; }
+  .usar i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .seccion { padding: 4px 16px 2px; font-size: 12px; color: #0B57D0; font-weight: 700; }
+  .red { display: flex; align-items: center; gap: 10px; background: #fff; margin: 3px 8px; padding: 9px 12px; border-radius: 14px; font-size: 13.5px; }
+  .red .nom { flex: 1; font-weight: 700; word-break: break-all; } .red small { display: block; font-weight: 400; color: var(--suave); font-size: 11.5px; }
+  .red svg { flex: none; }
+  .gestos { margin: auto auto 6px; width: 90px; height: 4px; border-radius: 2px; background: #263238; opacity: .55; }
+  .aviso-movil { margin: 8px; padding: 8px 10px; background: #FFF3E0; border-radius: 12px; font-size: 12.5px; }
+  .lugar { font-size: 28px; }
+  .bloque { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 10px 12px; }
+  .situacion { font-size: 15.5px; line-height: 1.45; }
+  .opciones { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+  button { font: inherit; cursor: pointer; border: 2px solid #90A4AE; background: #fff; border-radius: 10px; padding: 8px 11px; font-weight: 700; color: var(--texto); font-size: 14.5px; }
+  .opciones button { text-align: left; font-weight: 500; }
+  .opciones button.bien { border-color: var(--ok); background: #E8F5E9; } .opciones button.malh { border-color: var(--mal); background: #FFEBEE; }
+  .explica { margin-top: 10px; font-size: 14.5px; line-height: 1.45; }
+  .semaforo { display: inline-block; padding: 2px 8px; border-radius: 8px; font-weight: 700; font-size: 13px; color: #fff; }
+  .fila { display: flex; gap: 6px; margin-top: 10px; }
+  .estado { font-weight: 700; margin-top: 8px; } .estado.ok { color: var(--ok); } .estado.no { color: var(--mal); }
+  #cert:empty { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>¿Me conecto?</h1>
+  <div class="progreso" id="progreso"></div>
+  <div class="escena">
+    <div class="movil"><span class="camara"></span><div class="pantalla" id="pantalla"></div></div>
+    <div>
+      <div class="bloque">
+        <div class="situacion" id="situacion"></div>
+        <div class="opciones" id="opciones"></div>
+        <div class="explica" id="explica"></div>
+        <div class="fila"><button id="sig">Siguiente →</button></div>
+        <div class="estado" id="estado"></div>
+      </div>
+      <div id="cert" class="bloque" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+<script src="comun.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const SEM = { v: ['#2E7D32', '🟢 Sin problema'], a: ['#F9A825', '🟡 Con cuidado'], r: ['#C62828', '🔴 Nunca en Wi-Fi público'], x: ['#C62828', '🔴 Peligro'] };
+  // redes: [nombre, cerrada (🔒), barras 1-4, nota]
+  const ESC = [
+    { l: '☕', d: 'En la cafetería', redes: [['Cafe_Luna', true, 3, 'Contraseña en la pizarra'], ['MOVISTAR_8F2A', true, 1, '']],
+      s: 'Quieres mirar <b>a qué hora pasa el autobús</b>. La contraseña del Wi-Fi está escrita en la pizarra del local.',
+      ops: ['Me conecto a «Cafe_Luna» con la contraseña de la pizarra y miro el horario', 'No me conecto nunca a ningún Wi-Fi fuera de casa', 'Me conecto a «MOVISTAR_8F2A» probando contraseñas'],
+      ok: 0, sem: 'v', ex: 'Mirar un horario no tiene riesgo: no escribes datos personales. Probar contraseñas en la red de otra persona, además de inútil, <b>no es legal</b>.' },
+    { l: '🛍️', d: 'En el centro comercial', redes: [['WiFi_Gratis_Plaza', false, 4, 'Abierta']],
+      aviso: '«Para tener Wi-Fi gratis, inicia sesión con tu cuenta de Instagram» [Usuario] [Contraseña]',
+      s: 'Te conectas a «WiFi_Gratis_Plaza» y aparece esta página. Quieres ver vídeos.',
+      ops: ['Escribo mi usuario y contraseña de Instagram: es lo normal para tener Wi-Fi', 'No escribo nada: cierro la página, olvido la red y uso los datos del móvil', 'Escribo una contraseña inventada para probar'],
+      ok: 1, sem: 'r', ex: 'Es un <b>portal falso</b> típico: roba tus contraseñas. Un Wi-Fi público de verdad nunca necesita la contraseña de tus redes sociales.' },
+    { l: '✈️', d: 'En el aeropuerto', redes: [['Aeropuerto_Free_WiFi', false, 4, 'Abierta · Oficial']],
+      s: 'Quieres <b>comprar con la tarjeta</b> de tu madre un bocadillo en la web de la cafetería de la puerta de embarque.',
+      ops: ['Lo compro en el Wi-Fi del aeropuerto: es la red oficial', 'Uso los datos del móvil para pagar', 'Lo compro, pero con la ventana de incógnito'],
+      ok: 1, sem: 'r', ex: 'Pagar con tarjeta es de lo más delicado: hazlo con los <b>datos del móvil</b>. La ventana de incógnito solo evita que se guarde el historial en tu móvil: <b>no protege nada</b> en la red.' },
+    { l: '🏨', d: 'En el hotel', redes: [['Hotel_Mar_Free', false, 4, 'Abierta'], ['Hotel_Mar', true, 2, '']],
+      s: 'En recepción te han dado la contraseña de «<b>Hotel_Mar</b>». Pero tu móvil también ve «Hotel_Mar_Free», abierta y con más señal.',
+      ops: ['«Hotel_Mar_Free»: tiene más señal y no pide contraseña', '«Hotel_Mar», con la contraseña que te dio el hotel', 'Las dos: así tengo más velocidad'],
+      ok: 1, sem: 'a', ex: 'Una red abierta con un nombre parecido al oficial y mucha señal puede ser una <b>red gemela malvada</b>. Usa siempre la que te indica el establecimiento.' },
+    { l: '🚉', d: 'En la estación de tren', redes: [['Estacion_WiFi', false, 3, 'Abierta · Oficial']],
+      s: 'Quieres subir una foto a Instagram, donde <b>ya tienes la sesión iniciada</b>. La app pide de pronto volver a escribir la contraseña.',
+      ops: ['Subo la foto, pero si me pide la contraseña, no la escribo aquí: espero a tener datos o a llegar a casa', 'Escribo la contraseña: es la app oficial', 'Cambio la contraseña de Instagram ahora, por si acaso'],
+      ok: 0, sem: 'a', ex: 'Con la sesión ya iniciada y la conexión cifrada, subir una foto es aceptable. Pero <b>escribir o cambiar contraseñas</b> en un Wi-Fi público, nunca: puede ser una trampa para robarlas.' },
+    { l: '🚶', d: 'En la calle, lejos del aeropuerto', redes: [['Aeropuerto_Free_WiFi', false, 4, 'Conectado automáticamente']],
+      s: 'Vas por la calle y tu móvil se ha conectado solo a «Aeropuerto_Free_WiFi», que guardaste en un viaje hace meses. El aeropuerto está a 30 km.',
+      ops: ['Genial, Wi-Fi gratis: lo aprovecho', 'Desconfío: es otra red con el mismo nombre. Me desconecto, olvido la red y quito «Conectar automáticamente»', 'Reinicio el móvil y me vuelvo a conectar'],
+      ok: 1, sem: 'r', ex: 'Alguien ha creado una red con el nombre de una red pública famosa porque sabe que muchos móviles <b>se conectan solos</b>. Olvida las redes públicas cuando acabes.' },
+    { l: '🚆', d: 'En el tren, con el portátil', redes: [['Tren_WiFi', false, 2, 'Abierta'], ['Móvil de Lucía', true, 4, 'Punto de acceso personal']],
+      s: 'Tienes que entregar un trabajo en <b>Aules</b>, iniciando sesión con tu usuario. «Móvil de Lucía» es el <b>anclaje de red</b> de tu propio móvil.',
+      ops: ['Uso «Tren_WiFi»: el tren es de fiar', 'Conecto el portátil a «Móvil de Lucía», el anclaje de mi móvil con contraseña, y entro en Aules', 'Lo dejo para otro día'],
+      ok: 1, sem: 'r', ex: 'Para iniciar sesión, mejor el <b>anclaje de red</b>: tu portátil usa los datos del móvil, que van cifrados, en una red protegida con tu contraseña.' },
+    { l: '🚌', d: 'En el autobús', redes: [],
+      aviso: '«iPhone de Desconocido» quiere compartir una foto contigo. [Rechazar] [Aceptar]',
+      s: 'Te aparece este aviso: alguien del autobús te quiere enviar una foto por <b>AirDrop</b> (en Android, <i>Quick Share</i>).',
+      ops: ['La acepto para ver qué es', 'La rechazo y pongo AirDrop (o Quick Share) en «Solo contactos»', 'La acepto y se la reenvío a mis amigos'],
+      ok: 1, sem: 'x', ex: 'Con la recepción abierta «a todos», cualquiera cerca te puede enviar imágenes desagradables o archivos peligrosos. Ponlo en <b>Solo contactos</b>.' }
+  ];
+  let i = 0; const res = [];
+  // Abanico del Wi-Fi con n de 4 niveles y, si la red tiene contraseña, un candado
+  function abanico(n, cerrada) {
+    const cuna = (r, on) => { const a = r * Math.SQRT1_2; return `<path d="M12 20 L${(12 - a).toFixed(1)} ${(20 - a).toFixed(1)} A${r} ${r} 0 0 1 ${(12 + a).toFixed(1)} ${(20 - a).toFixed(1)} Z" fill="${on ? '#0B57D0' : '#C4C7C5'}" stroke="#fff" stroke-width="1.3"/>`; };
+    const candado = cerrada ? '<rect x="15.5" y="14" width="8" height="7" rx="1.3" fill="#1F1F1F" stroke="#fff" stroke-width="1"/><path d="M17.3 14 v-1.6 a2.2 2.2 0 0 1 4.4 0 V14" fill="none" stroke="#1F1F1F" stroke-width="1.4"/>' : '';
+    return `<svg width="28" height="25" viewBox="0 0 25 22" aria-label="${n} de 4 de señal${cerrada ? ', con contraseña' : ', abierta'}">${[16, 12, 8, 4.5].map((r, k) => cuna(r, 4 - k <= n)).join('')}${candado}</svg>`;
+  }
+  const BARRA = '<span class="ics"><svg width="15" height="12" viewBox="0 0 15 12"><path d="M1 11h2v-2H1zM5 11h2V7H5zM9 11h2V4H9zM13 11h2V1h-2z" fill="#263238"/></svg>' +
+    '<svg width="22" height="12" viewBox="0 0 22 12"><rect x=".5" y=".5" width="18" height="11" rx="3" fill="none" stroke="#263238"/><rect x="2" y="2" width="12" height="8" rx="1.5" fill="#263238"/><rect x="19.5" y="4" width="2" height="4" rx="1" fill="#263238"/></svg></span>';
+  function pintar() {
+    const e = ESC[i];
+    $('progreso').innerHTML = ESC.map((_, k) => `<i class="${res[k] === true ? 'ok' : res[k] === false ? 'no' : ''} ${k === i ? 'ya' : ''}"></i>`).join('');
+    $('pantalla').innerHTML = `<div class="barra"><span>10:42</span>${BARRA}</div>
+      <div class="ptit">Wi-Fi</div><div class="lugar-movil">📍 ${e.d}</div>
+      <div class="usar">Usar Wi-Fi <i></i></div>
+      <div class="seccion">Redes disponibles</div>
+      ${e.redes.length ? e.redes.map(r => `<div class="red">${abanico(r[2], r[1])}<span class="nom">${r[0]}<small>${[r[1] ? 'Protegida' : 'Abierta, sin contraseña', r[3] && !/^Abierta$/.test(r[3]) ? r[3].replace(/^Abierta · /, '') : ''].filter(Boolean).join(' · ')}</small></span></div>`).join('') : '<div class="red"><span class="nom">No hay redes cerca<small>Solo tienes los datos móviles</small></span></div>'}
+      ${e.aviso ? `<div class="aviso-movil">${e.aviso}</div>` : ''}<div class="gestos"></div>`;
+    $('situacion').innerHTML = `<div class="lugar">${e.l}</div><b>${e.d}.</b> ${e.s}`;
+    const orden = e.ops.map((_, k) => k).sort(() => Math.random() - 0.5);   // las opciones salen desordenadas
+    $('opciones').innerHTML = orden.map(k => `<button data-op="${k}">${e.ops[k]}</button>`).join('');
+    $('explica').innerHTML = ''; $('sig').disabled = res[i] === undefined;
+    $('sig').textContent = i === ESC.length - 1 ? 'Ver resultado' : 'Siguiente →';
+    document.querySelectorAll('[data-op]').forEach(b => b.onclick = () => {
+      if (res[i] !== undefined) return;
+      const ok = +b.dataset.op === e.ok; res[i] = ok;
+      b.classList.add(ok ? 'bien' : 'malh'); document.querySelector(`[data-op="${e.ok}"]`).classList.add('bien');
+      $('explica').innerHTML = `<span class="semaforo" style="background:${SEM[e.sem][0]}">${SEM[e.sem][1]}</span> ${ok ? '✔' : '✘'} ${e.ex}`;
+      $('sig').disabled = false;
+      $('progreso').children[i].className = ok ? 'ok ya' : 'no ya';
+    });
+  }
+  $('sig').onclick = () => {
+    if (i < ESC.length - 1) { i++; pintar(); return; }
+    const bien = res.filter(Boolean).length, e = $('estado');
+    if (bien >= 7) {
+      e.className = 'estado ok'; e.textContent = `✔ ${bien} de ${ESC.length}. ¡Sabes moverte por el Wi-Fi público!`;
+      if (!$('cert').dataset.hecho) { $('cert').dataset.hecho = '1'; UD4.certificado($('cert'), '¿Me conecto? (Wi-Fi público seguro)', `${bien} de ${ESC.length} situaciones bien`); }
+    } else {
+      e.className = 'estado no'; e.textContent = `${bien} de ${ESC.length}. Necesitas 7: vuelve a intentarlo.`;
+      res.length = 0; i = 0; setTimeout(pintar, 1800);
+    }
+  };
+  pintar();
+})();
+</script>
+</body>
+</html>

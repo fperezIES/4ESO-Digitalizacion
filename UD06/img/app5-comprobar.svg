@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="260" viewBox="0 0 808 260" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Comprobar con la lista de respuestas</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="808" height="260" rx="12" fill="#F5F5F5"/>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="14" width="774.2" height="228.0" rx="4" fill="none"/>
+</g>
+<rect x="14" y="14.0" width="774.2" height="158.5" fill="#B18E35"/>
+<rect x="14" y="172.0" width="82.8" height="54.5" fill="#B18E35"/>
+<rect x="14" y="226.0" width="774.2" height="16.5" fill="#B18E35"/>
+<rect x="14" y="14" width="774.2" height="228.0" rx="4" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="97.5" class="t">si</text>
+<path d="M50.2 25.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="50.2" y="19.0" width="724.0" height="148" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="58.2" y="52.5" class="t">comparar textos</text>
+<path d="M191.7 32.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="191.7" y="26.0" width="439.7" height="44" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="199.7" y="52.5" class="t">minúscula</text>
+<path d="M284.6 36.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="284.6" y="30.0" width="334.8" height="36" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="292.6" y="52.5" class="t">recortar</text>
+<path d="M369.4 40.0 h-5 v10 h5 z" fill="#439970" stroke="#327254"/>
+<rect x="369.4" y="34.0" width="238.0" height="28" rx="5" fill="#439970" stroke="#327254"/>
+<rect x="377.4" y="38.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="383.4" y="52.5" class="t">CampoRespuesta ▾</text>
+<text x="518.8" y="52.5" class="t">.</text>
+<rect x="532.9" y="38.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="538.9" y="52.5" class="t">Texto ▾</text>
+<text x="178.2" y="124.5" class="t">=</text>
+<path d="M198.3 86.0 h-5 v10 h5 z" fill="#49A6D4" stroke="#367C9F"/>
+<rect x="198.3" y="80.0" width="563.9" height="80" rx="5" fill="#49A6D4" stroke="#367C9F"/>
+<text x="206.3" y="105.5" class="t">seleccionar elemento de la lista</text>
+<text x="471.5" y="105.5" class="t">lista</text>
+<path d="M524.0 93.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="524.0" y="87.0" width="226.2" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="532.0" y="105.5" class="t">tomar</text>
+<rect x="578.5" y="91.0" width="159.7" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="584.5" y="105.5" class="t">global respuestas ▾</text>
+<text x="260.3" y="143.5" class="t">índice</text>
+<path d="M320.9 131.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="320.9" y="125.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="328.9" y="143.5" class="t">tomar</text>
+<rect x="375.4" y="129.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="381.4" y="143.5" class="t">global número ▾</text>
+<text x="22" y="189.0" class="t">entonces</text>
+<rect x="96.8" y="172.0" width="691.4" height="54.0" fill="#FFFFFF"/>
+<path d="M96.8 172.0 v54.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 178 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h469.79999999999995 q4 0 4 4 v42 q0 4 -4 4 h-469.79999999999995 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#D05F2D" stroke="#9C4721" stroke-width="1.2"/>
+<text x="106.8" y="203.5" class="t">poner</text>
+<rect x="153.3" y="189.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="159.3" y="203.5" class="t">global puntos ▾</text>
+<text x="286.6" y="203.5" class="t">a</text>
+<path d="M306.7 187.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="306.7" y="181.0" width="281.9" height="36" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<path d="M320.7 191.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="320.7" y="185.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="328.7" y="203.5" class="t">tomar</text>
+<rect x="375.2" y="189.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="381.2" y="203.5" class="t">global puntos ▾</text>
+<text x="520.5" y="203.5" class="t">+</text>
+<path d="M540.6 193.0 h-5 v10 h5 z" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="540.6" y="187.0" width="36.0" height="24" rx="5" fill="#3F71B5" stroke="#2F5487"/>
+<rect x="546.6" y="190.0" width="20.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="551.6" y="203.5" class="tc">1</text>
+</svg>

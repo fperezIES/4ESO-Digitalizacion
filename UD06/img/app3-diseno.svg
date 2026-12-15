@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="643" height="634" viewBox="0 0 477 470" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Diseño del quiz de una pregunta</title>
+<rect width="477" height="470" rx="14" fill="#FFFDF7"/>
+<rect x="30" y="20" width="250" height="440" rx="30" fill="#263238"/>
+<rect x="42" y="66" width="226" height="358" rx="6" fill="#FFFFFF"/>
+<rect x="42" y="66" width="226" height="40" fill="#E65100"/>
+<text x="54" y="92" font-size="15" font-weight="700" fill="#FFFFFF">Quiz literario</text>
+<rect x="125.0" y="38" width="60" height="8" rx="4" fill="#455A64"/>
+<circle cx="155.0" cy="437" r="11" fill="none" stroke="#546E7A" stroke-width="2"/>
+<rect x="72" y="116" width="166" height="70" rx="8" fill="#E3F2FD" stroke="#90CAF9"/>
+<text x="155" y="161" font-size="30" text-anchor="middle">📚</text>
+<text x="155" y="216" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">¿Quién escribió</text>
+<text x="155" y="238" font-size="18" font-weight="700" fill="#263238" text-anchor="middle">El Quijote?</text>
+<rect x="52" y="260" width="206" height="36" rx="4" fill="#FFFFFF" stroke="#90A4AE"/>
+<text x="60" y="283" font-size="14" fill="#90A4AE">Tu respuesta</text>
+<rect x="52" y="308" width="206" height="40" rx="8" fill="#FFB300"/>
+<text x="155" y="333" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">Comprobar</text>
+<text x="155" y="376" font-size="16" font-weight="400" fill="#263238" text-anchor="middle"> </text>
+<line x1="264" y1="151" x2="304" y2="151" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="151" r="3" fill="#FB8C00"/>
+<text x="310" y="156" font-size="14" font-weight="700" fill="#E65100">Imagen1</text>
+<line x1="264" y1="223" x2="304" y2="223" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="223" r="3" fill="#FB8C00"/>
+<text x="310" y="228" font-size="14" font-weight="700" fill="#E65100">EtiquetaPregunta</text>
+<line x1="264" y1="278" x2="304" y2="278" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="278" r="3" fill="#FB8C00"/>
+<text x="310" y="283" font-size="14" font-weight="700" fill="#E65100">CampoRespuesta</text>
+<line x1="264" y1="328" x2="304" y2="328" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="328" r="3" fill="#FB8C00"/>
+<text x="310" y="333" font-size="14" font-weight="700" fill="#E65100">BotónComprobar</text>
+<line x1="264" y1="373" x2="304" y2="373" stroke="#FB8C00" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="264" cy="373" r="3" fill="#FB8C00"/>
+<text x="310" y="378" font-size="14" font-weight="700" fill="#E65100">EtiquetaResultado</text>
+<text x="310" y="410" font-size="13" fill="#546E7A">No visibles:</text>
+<text x="310" y="428" font-size="14" font-weight="700" fill="#6A1B9A">TextoAVoz1</text>
+</svg>

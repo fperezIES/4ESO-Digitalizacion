@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="375" viewBox="0 0 950 375" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Las marcas de formato: así no y así sí</title>
+  <rect width="950" height="375" rx="16" fill="#FFFDF7"/>
+  <defs>
+    <marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#546E7A"/></marker>
+    <marker id="fn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E65100"/></marker>
+    <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1E88E5"/></marker>
+    <marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2E7D32"/></marker>
+    <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C62828"/></marker>
+    <marker id="fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6A1B9A"/></marker>
+  </defs>
+  <rect x="180" y="18" width="130" height="25" rx="6" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+  <text x="245.0" y="36" font-size="15" font-weight="700" fill="#C62828" text-anchor="middle">✘ Así no</text>
+  <rect x="44" y="60" width="410" height="300" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="40" y="56" width="410" height="300" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <rect x="640" y="18" width="130" height="25" rx="6" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="705.0" y="36" font-size="15" font-weight="700" fill="#2E7D32" text-anchor="middle">✔ Así sí</text>
+  <rect x="504" y="60" width="410" height="300" rx="0" fill="#CFD8DC" stroke="none" stroke-width="0"/>
+  <rect x="500" y="56" width="410" height="300" rx="0" fill="#fff" stroke="#90A4AE" stroke-width="1.5"/>
+  <text x="60" y="88" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan fill="#1E88E5" font-weight="700">····················</tspan><tspan font-weight="700">MI TRABAJO DE HISTORIA</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="60" y="110" font-size="14" font-weight="700" fill="#1E88E5" text-anchor="start">¶</text>
+  <text x="60" y="126" font-size="14" font-weight="700" fill="#1E88E5" text-anchor="start">¶</text>
+  <text x="60" y="142" font-size="14" font-weight="700" fill="#1E88E5" text-anchor="start">¶</text>
+  <text x="60" y="158" font-size="14" font-weight="700" fill="#1E88E5" text-anchor="start">¶</text>
+  <text x="60" y="174" font-size="14" font-weight="700" fill="#1E88E5" text-anchor="start">¶</text>
+  <text x="90" y="150" font-size="12" font-weight="700" fill="#C62828" text-anchor="start">← muchos Intro para bajar</text>
+  <text x="90" y="170" font-size="12" font-weight="400" fill="#546E7A" text-anchor="start">   (si añades una línea, todo se mueve)</text>
+  <text x="60" y="205" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan font-weight="700">1. LA PREHISTORIA</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="60" y="228" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan fill="#1E88E5" font-weight="700">→→</tspan><tspan>Se divide en dos etapas:</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="60" y="251" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan fill="#1E88E5" font-weight="700">-·</tspan><tspan>Paleolítico</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="60" y="274" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan fill="#1E88E5" font-weight="700">-·</tspan><tspan>Neolítico</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="60" y="330" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan fill="#1E88E5" font-weight="700">·························</tspan><tspan>Página 2</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="445" y="86" font-size="11" font-weight="700" fill="#C62828" text-anchor="end">espacios</text>
+  <text x="445" y="226" font-size="11" font-weight="700" fill="#C62828" text-anchor="end">tabuladores</text>
+  <text x="445" y="262" font-size="11" font-weight="700" fill="#C62828" text-anchor="end">guiones a mano</text>
+  <text x="445" y="328" font-size="11" font-weight="700" fill="#C62828" text-anchor="end">número a mano</text>
+  <text x="705" y="88" font-size="14" fill="#263238" text-anchor="middle" xml:space="preserve"><tspan font-weight="700">MI TRABAJO DE HISTORIA</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="520" y="112" font-size="14" font-weight="400" fill="#263238" text-anchor="start">Nombre: Lucía Martínez¶</text>
+  <line x1="520" y1="140" x2="890" y2="140" stroke="#1E88E5" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="705.0" y="135" font-size="11" font-weight="700" fill="#1E88E5" text-anchor="middle">salto de página (Ctrl + Intro)</text>
+  <text x="520" y="170" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan font-weight="700">1. LA PREHISTORIA</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="520" y="193" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan>Se divide en dos etapas:</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="534" y="216" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan>•  Paleolítico</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="534" y="239" font-size="14" fill="#263238" text-anchor="start" xml:space="preserve"><tspan>•  Neolítico</tspan><tspan fill="#1E88E5">¶</tspan></text>
+  <text x="905" y="86" font-size="11" font-weight="700" fill="#2E7D32" text-anchor="end">Centrar</text>
+  <text x="905" y="214" font-size="11" font-weight="700" fill="#2E7D32" text-anchor="end">Lista no ordenada</text>
+  <text x="705" y="290" font-size="12" font-weight="700" fill="#546E7A" text-anchor="middle">Las marcas no se imprimen:</text>
+  <text x="705" y="308" font-size="13" font-weight="400" fill="#1E88E5" text-anchor="middle">¶ Intro   · espacio   → tabulador</text>
+  <text x="705" y="330" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">Ver → Marcas de formato (Ctrl + F10)</text>
+</svg>

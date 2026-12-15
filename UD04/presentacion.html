@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UD4 · Internet y las redes</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../reveal/dist/reset.css">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<style>
+/* Misma plantilla que docs/UD01/presentacion.html y docs/UD02/presentacion.html. Colores del sitio (Material amber/orange) y de los SVG e interactivos de la unidad */
+:root {
+  --ambar: #FFC107;
+  --ambar-osc: #FFB300;
+  --acento: #E65100;
+  --fondo: #FFFDF7;
+  --tarjeta: #FFF8E1;
+  --texto: #263238;
+  --suave: #546E7A;
+  --ok: #2E7D32;
+  --ok-fondo: #E8F5E9;
+  --aviso-fondo: #FFF3E0;
+  --info-fondo: #E3F2FD;
+  --r-background-color: var(--fondo);
+  --r-main-font: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-main-font-size: 30px;
+  --r-main-color: var(--texto);
+  --r-heading-font: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-heading-color: var(--texto);
+  --r-heading-font-weight: 700;
+  --r-heading-text-transform: none;
+  --r-heading1-size: 2.1em;
+  --r-heading2-size: 1.45em;
+  --r-heading3-size: 1.1em;
+  --r-link-color: var(--acento);
+  --r-link-color-hover: #BF360C;
+  --r-selection-background-color: var(--ambar);
+}
+.reveal { background: var(--fondo); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { padding-top: 46px; }
+.reveal h2 {
+  border-bottom: 5px solid var(--ambar);
+  padding-bottom: .15em;
+  margin-bottom: .55em;
+}
+.reveal strong, .reveal b { color: var(--acento); }
+.reveal ul, .reveal ol { display: block; margin-left: 1.1em; }
+.reveal li { margin: .25em 0; line-height: 1.3; }
+.reveal p { line-height: 1.35; }
+.reveal small, .reveal .creditos { font-size: .45em; color: var(--suave); }
+.reveal img, .reveal .fig { margin: 0 auto; display: block; }
+.reveal .fig { max-height: 500px; max-width: 100%; width: auto; }
+.reveal .fig.alta { max-height: 560px; }
+.reveal .pie { text-align: center; font-size: .6em; color: var(--suave); margin-top: .3em; }
+.centro { text-align: center; }
+
+/* Barra superior con el bloque actual, como la cabecera del sitio */
+#cabecera {
+  position: fixed; top: 0; left: 0; right: 0; height: 40px; z-index: 30;
+  background: var(--ambar); color: var(--texto);
+  font: 600 17px/40px Roboto, Helvetica, Arial, sans-serif;
+  padding: 0 20px; display: flex; justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15); transition: opacity .3s;
+}
+#cabecera span:last-child { font-weight: 400; }
+#cabecera.oculta { opacity: 0; pointer-events: none; }
+
+/* Portada y separadores de bloque */
+.reveal section.portada, .reveal section.divisor { text-align: center; }
+.reveal section.portada h1 { font-size: 2.2em; margin-top: .4em; }
+.reveal .subtitulo { font-size: 1.05em; color: var(--suave); }
+.reveal .numero {
+  display: inline-block; font-size: 3.6em; font-weight: 900; line-height: 1;
+  color: var(--texto); background: #FFFFFF; border-radius: 50%;
+  width: 1.6em; height: 1.6em; line-height: 1.6em; margin-bottom: .2em;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.reveal section.divisor h1 { font-size: 1.9em; }
+.reveal section.divisor p { font-size: .85em; }
+
+/* Tarjetas y rejillas */
+.rejilla { display: grid; gap: 18px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.tarjeta {
+  background: var(--tarjeta); border: 2px solid var(--ambar-osc); border-radius: 14px;
+  padding: 14px 18px; font-size: .72em; line-height: 1.3;
+}
+.tarjeta h3 { margin: 0 0 .3em; font-size: 1.2em; color: var(--acento); }
+.tarjeta img { max-height: 170px; width: auto; max-width: 100%; border-radius: 8px; background: #fff; margin-bottom: .4em; }
+.tarjeta .icono { font-size: 2em; line-height: 1.1; }
+a.tarjeta { display: block; color: var(--texto); text-decoration: none; }
+
+/* Cajas tipo admonition */
+.caja {
+  border-left: 8px solid var(--acento); background: var(--aviso-fondo);
+  border-radius: 8px; padding: 12px 20px; font-size: .78em; margin: .6em 0;
+}
+.caja.clave { border-color: var(--ambar-osc); background: var(--tarjeta); font-size: .95em; }
+.caja.ok { border-color: var(--ok); background: var(--ok-fondo); }
+.caja.info { border-color: #1565C0; background: var(--info-fondo); }
+.caja p { margin: .2em 0; }
+.etiqueta {
+  display: inline-block; font-size: .6em; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: #fff; background: var(--acento); border-radius: 6px; padding: 2px 10px;
+}
+
+/* Tablas */
+.reveal table { font-size: .62em; margin: 0 auto; border-collapse: collapse; }
+.reveal table th { background: var(--ambar); color: var(--texto); padding: 8px 14px; border: 0; }
+.reveal table td { padding: 7px 14px; border-bottom: 1px solid #FFE082; }
+.reveal table tr:nth-child(even) td { background: var(--tarjeta); }
+
+
+.mono { font-family: "Roboto Mono", Menlo, Consolas, monospace; }
+
+/* Respuestas que aparecen con un fragmento */
+.respuesta { background: var(--ok-fondo); border-radius: 8px; padding: 4px 14px; color: var(--ok); font-weight: 600; }
+
+/* Número de diapositiva abajo a la izquierda, para no tapar las flechas */
+.reveal .slide-number { left: 12px; right: auto; bottom: 12px; background: #FFFFFF; color: var(--texto); border: 2px solid var(--ambar-osc); border-radius: 6px; font-weight: 700; }
+
+/* Controles en pantalla: solo anterior y siguiente (los cambios de columna se hacen en la vista general) */
+.reveal .controls .navigate-up, .reveal .controls .navigate-down { display: none; }
+
+/* Pista en los separadores: el bloque continúa hacia abajo */
+.reveal section.divisor::after {
+  content: "↓"; display: block; font-size: 1.4em; font-weight: 700; margin-top: .3em;
+  animation: baja 1.6s ease-in-out infinite;
+}
+@keyframes baja { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+.teclas { font-size: .55em; color: var(--suave); text-align: center; margin-top: .8em; }
+kbd { background: #fff; border: 1px solid #B0BEC5; border-bottom-width: 3px; border-radius: 6px; padding: 1px 8px; font-family: inherit; color: var(--texto); }
+
+/* Diapositivas «Idea clave» */
+.reveal section.idea { text-align: center; }
+.reveal section.idea h2 { border: 0; }
+.reveal section.idea .icono { font-size: 2.6em; }
+.reveal section.idea .caja.clave { font-size: 1.1em; border-left: 0; border-top: 8px solid var(--ambar-osc); padding: 24px 36px; }
+</style>
+</head>
+<body>
+<div id="cabecera"><span id="bloque">UD4 · Internet y las redes</span><span>Digitalización 4.º ESO</span></div>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ================================================================ PORTADA -->
+<section data-columna="Inicio">
+
+<section class="portada" data-background-gradient="linear-gradient(160deg, #FFFDF7 55%, #FFE082)">
+  <p><span class="etiqueta">Digitalización · 4.º ESO</span></p>
+  <h1>Internet y las redes</h1>
+  <p class="subtitulo">Unidad 4 · Las redes que nos conectan</p>
+  <div class="rejilla c4" style="margin-top:1.2em">
+    <div class="tarjeta centro"><div class="icono">🛰️</div>De la Guerra Fría a tu bolsillo</div>
+    <div class="tarjeta centro"><div class="icono">🌊</div>Cables bajo el mar</div>
+    <div class="tarjeta centro"><div class="icono">🏠</div>La red de tu casa</div>
+    <div class="tarjeta centro"><div class="icono">🔒</div>Wi-Fi seguro</div>
+  </div>
+  <aside class="notes">Pulsa S para abrir la vista del profesor con estas notas. F pone pantalla completa. Esc muestra todas las diapositivas.</aside>
+</section>
+
+<section>
+  <h2>El plan de la unidad</h2>
+  <table>
+    <tr><th>Sesión</th><th>Qué harás</th><th>Interactivo</th></tr>
+    <tr><td><a href="#/1">1. De ARPANET a tu bolsillo</a></td><td>El origen militar de Internet</td><td>💥 Rompe la red</td></tr>
+    <tr><td><a href="#/2">2. El viaje de un mensaje</a></td><td>IP, DNS y cables submarinos</td><td>🗺️ Mapa de cables</td></tr>
+    <tr><td><a href="#/3">3. Fibra, móvil o satélite</a></td><td>Puzle de expertos en grupo</td><td>🧩 Cuatro casos</td></tr>
+    <tr><td><a href="#/4">4. La red de tu casa</a></td><td>Equipos, pilotos, cables y velocidad</td><td>🏠 La red de casa</td></tr>
+    <tr><td><a href="#/5">5. Wi-Fi: dónde poner el router</a></td><td>Bandas, paredes y mesh</td><td>📡 El piso de Marta</td></tr>
+    <tr><td><a href="#/6">6. Wi-Fi segura</a></td><td>En casa y en redes públicas</td><td>🚦 ¿Me conecto?</td></tr>
+  </table>
+  <div class="caja"><p>🤝 <b>Sesiones 4–6, en pareja:</b> el informe de la red de la casa de Marta, con Word en la web.</p></div>
+  <p class="teclas"><kbd>←</kbd> <kbd>→</kbd> anterior y siguiente · <kbd>↑</kbd> <kbd>↓</kbd> solo dentro del bloque · <kbd>Esc</kbd> vista general (ahí <kbd>←</kbd> <kbd>→</kbd> cambian de bloque)</p>
+</section>
+
+</section>
+
+<!-- ================================================================ 1. DE ARPANET A TU BOLSILLO -->
+<section data-columna="1 · Origen de Internet">
+
+<section class="divisor" data-bloque="1 · De ARPANET a tu bolsillo" data-background-color="#FFC107">
+  <div class="numero">1</div>
+  <h1>De ARPANET a tu bolsillo</h1>
+  <p>Guerra Fría · paquetes · red distribuida · la web</p>
+</section>
+
+<section>
+  <h2>¿Quién inventó Internet… y para qué?</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro fragment"><div class="icono">🎓</div>¿Unos estudiantes en un garaje?</div>
+    <div class="tarjeta centro fragment"><div class="icono">🏢</div>¿Una gran empresa para vender?</div>
+    <div class="tarjeta centro fragment"><div class="icono">🪖</div>¿El ejército en plena guerra?</div>
+  </div>
+  <p class="centro fragment"><span class="respuesta">Lo pagó el Ministerio de Defensa de Estados Unidos… aunque la historia tiene matices</span></p>
+  <aside class="notes">Votación a mano alzada antes de revelar. Volver al final del bloque sobre el «mito o realidad».</aside>
+</section>
+
+<section>
+  <h2>1957: un satélite y un miedo</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <img class="fig" style="max-height:440px; border-radius:12px" src="img/fotos/sputnik-madrid.jpg" alt="Réplica del Sputnik 1 en Madrid">
+    <div>
+      <p>La URSS lanza el <b>Sputnik</b>, el primer satélite. Estados Unidos se asusta y crea <b>ARPA</b> (1958), una agencia de Defensa.</p>
+      <div class="caja info"><p>Las redes de teléfono eran <b>centralizadas</b>: todo pasaba por grandes centrales. ¿Qué pasaría si una bomba destruyera una?</p></div>
+      <p class="creditos">Réplica del Sputnik en Madrid. Foto: Zarateman, CC0</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>La idea de Paul Baran (1964)</h2>
+  <img class="fig" style="max-height:300px" src="img/tipos-red.svg" alt="Red centralizada, descentralizada y distribuida">
+  <div class="rejilla c2" style="margin-top:.4em">
+    <div class="tarjeta"><div class="icono">🕸️</div><h3>Red distribuida</h3>Cada nodo se une a varios vecinos. No hay un centro que se pueda destruir.</div>
+    <div class="tarjeta"><div class="icono">📦</div><h3>Paquetes</h3>El mensaje se parte en trozos que viajan por su cuenta y se juntan al llegar.</div>
+  </div>
+</section>
+
+<section>
+  <h2>1969: «LO»</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <div>
+      <img class="fig" style="max-height:300px; border-radius:10px" src="img/fotos/arpanet-1969.jpg" alt="Boceto de ARPANET con 4 nodos">
+      <p class="creditos centro">ARPANET en diciembre de 1969. DARPA, dominio público</p>
+    </div>
+    <div>
+      <p><b>ARPANET</b> une 4 universidades. El primer mensaje iba a ser <b>LOGIN</b>…</p>
+      <div class="caja fragment"><p>…pero el sistema se colgó en la «G». Solo llegó <b>«LO»</b>. 😅</p></div>
+      <img class="fig fragment" style="max-height:200px; border-radius:10px" src="img/fotos/imp-log.jpg" alt="Registro del primer mensaje">
+      <p class="creditos centro fragment">Cuaderno de UCLA: «Talked to SRI host to host». Foto: Andrew Adams, CC BY-SA 2.0</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>De ARPANET a tu bolsillo</h2>
+  <img class="fig" src="img/linea-tiempo.svg" alt="Línea del tiempo de Internet">
+  <div class="rejilla c2" style="margin-top:.4em; align-items:center">
+    <img class="fig" style="max-height:200px; border-radius:10px" src="img/fotos/primer-servidor-web.jpg" alt="El primer servidor web">
+    <div class="caja info"><p>El primer <b>servidor web</b>, en el CERN. La pegatina dice: «Es un servidor: ¡NO LO APAGUES!».</p><p class="creditos">Foto: Coolcaesar, CC BY-SA 3.0</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>¿Mito o realidad?</h2>
+  <p class="centro" style="font-size:1.2em">«Internet se creó para sobrevivir a una guerra nuclear»</p>
+  <div class="rejilla c2 fragment">
+    <div class="tarjeta"><div class="icono">✅</div><h3>Verdad</h3>La pagaba Defensa, y las ideas de Baran buscaban una red que resistiera ataques.</div>
+    <div class="tarjeta"><div class="icono">❌</div><h3>Exagerado</h3>Quienes construyeron ARPANET querían, sobre todo, <b>compartir ordenadores</b> carísimos entre universidades.</div>
+  </div>
+  <div class="caja fragment"><p>🔎 Desconfía de las historias demasiado redondas: <b>busca más de una fuente</b>.</p></div>
+</section>
+
+<section>
+  <h2>Internet no es la web</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <div class="tarjeta centro"><div class="icono">🌐</div><h3>Internet</h3>La <b>red</b>: cables, antenas y routers que conectan miles de millones de aparatos</div>
+    <div class="tarjeta centro"><div class="icono">📄</div><h3>La web</h3><b>Uno</b> de los servicios: páginas con enlaces que ves en el navegador</div>
+  </div>
+  <div class="caja fragment"><p><b>Tu turno:</b> di tres cosas que haces por Internet que <b>no</b> sean la web.</p></div>
+  <p class="centro fragment"><span class="respuesta">WhatsApp, videollamadas, juegos en línea, correo, música en streaming…</span></p>
+</section>
+
+<section data-background-iframe="interactivos/rompe-la-red.html#red" data-background-interactive data-interactivo>
+  <aside class="notes">Rompe la red: reto 1 (centralizada, basta con 1 nodo), reto 2 (distribuida, destruir 3 y sigue llegando), reto 3 (aislar A: mínimo 3). La pestaña Historia ordena 8 hitos. Certificado para Aules.</aside>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 1</h2>
+  <div class="caja clave"><p>Internet es una red <b>distribuida</b>: los mensajes viajan en <b>paquetes</b> que buscan su camino. Nació con dinero de Defensa en la Guerra Fría, creció en las universidades y llegó a todos con la <b>web</b>.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 2. EL VIAJE DE UN MENSAJE -->
+<section data-columna="2 · El viaje de un mensaje">
+
+<section class="divisor" data-bloque="2 · El viaje de un mensaje" data-background-color="#FFC107">
+  <div class="numero">2</div>
+  <h1>El viaje de un mensaje</h1>
+  <p>IP · DNS · servidores · cables submarinos · latencia</p>
+</section>
+
+<section>
+  <h2>Un WhatsApp a Buenos Aires</h2>
+  <p class="centro" style="font-size:1.25em">Llega en menos de un segundo. ¿Por dónde ha ido?</p>
+  <div class="rejilla c3">
+    <div class="tarjeta centro fragment"><div class="icono">🛰️</div>Por un satélite</div>
+    <div class="tarjeta centro fragment"><div class="icono">📡</div>De antena en antena</div>
+    <div class="tarjeta centro fragment"><div class="icono">🌊</div>Por el fondo del mar</div>
+  </div>
+  <p class="centro fragment"><span class="respuesta">Por el fondo del mar: por un cable de fibra óptica</span></p>
+</section>
+
+<section>
+  <h2>Qué pasa cuando abres una web</h2>
+  <img class="fig" style="max-height:380px" src="img/viaje-paquete.svg" alt="Viaje de una petición web">
+  <div class="rejilla c4" style="margin-top:.3em">
+    <div class="tarjeta centro"><b>IP</b><br>la dirección de cada aparato</div>
+    <div class="tarjeta centro"><b>DNS</b><br>la agenda: nombre → IP</div>
+    <div class="tarjeta centro"><b>Router</b><br>la rotonda que reparte</div>
+    <div class="tarjeta centro"><b>Servidor</b><br>la tienda abierta 24 h</div>
+  </div>
+</section>
+
+<section>
+  <h2>Autopistas bajo el mar</h2>
+  <div class="rejilla c3" style="align-items:start">
+    <div class="tarjeta centro"><img src="img/fotos/cable-submarino-capas.jpg" alt="Cables submarinos cortados por capas"><h3>Por dentro</h3>Fibras en el centro, acero y plástico alrededor. Como una manguera.<br><small>Foto: Lonnie Hagadorn, CC BY-SA 4.0</small></div>
+    <div class="tarjeta centro"><img src="img/fotos/barco-cablero-brehat.jpg" alt="Barco cablero Île de Bréhat"><h3>Barcos cableros</h3>Llevan miles de km de cable y lo sueltan mientras navegan.<br><small>Gordon Leggett, CC BY 4.0</small></div>
+    <div class="tarjeta centro"><img src="img/fotos/cable-1858.jpg" alt="Tendido del cable transatlántico en 1858"><h3>Desde 1858</h3>El primer cable de telégrafo cruzó el Atlántico… y duró un mes.<br><small>R. C. Dudley, Met Museum, CC0</small></div>
+  </div>
+  <div class="caja ok"><p>Más del <b>99 %</b> del tráfico entre continentes va por cables submarinos.</p></div>
+</section>
+
+<section>
+  <h2>Un cable submarino por dentro</h2>
+  <img class="fig" style="max-height:470px" src="img/cable-submarino.svg" alt="Un cable submarino por dentro, capa a capa">
+</section>
+
+<section>
+  <h2>Cómo se tiende un cable</h2>
+  <img class="fig" style="max-height:470px" src="img/tendido-cable.svg" alt="Cómo se tiende un cable submarino">
+</section>
+
+<section>
+  <h2>Los cables que llegan a Europa</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <img class="fig" style="max-height:520px" src="img/fotos/mapa-cables-europa.png" alt="Mapa de cables submarinos de Europa">
+    <div>
+      <p>A <b>Bilbao</b> llegan cables desde Estados Unidos (MAREA, Grace Hopper); a <b>Barcelona</b>, al sur y a <b>Canarias</b>, desde el Mediterráneo, África y América.</p>
+      <div class="caja info"><p>🗺️ <a href="https://www.submarinecablemap.com/" target="_blank">Submarine Cable Map</a>: todos los cables<br>🚨 <a href="https://radar.cloudflare.com/outage-center" target="_blank">Cloudflare Radar</a>: los cortes de Internet</p></div>
+      <p class="creditos">Mapa: TeleGeography (mayo de 2023), CC BY-SA 4.0</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Un punto débil… y estratégico</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">⚓</div><h3>Accidentes</h3>Anclas y redes de pesca: por eso cerca de la costa llevan armadura.</div>
+    <div class="tarjeta"><div class="icono">🛡️</div><h3>Sabotajes</h3>En 2024 se cortaron cables en el <b>mar Rojo</b> y hubo averías sospechosas en el <b>Báltico</b>.</div>
+  </div>
+  <div class="caja fragment"><p>Si se corta un cable, ¿qué hacen los paquetes? (Piensa en la sesión 1.)</p></div>
+  <p class="centro fragment"><span class="respuesta">Buscan otro camino: llegan, pero con más retraso</span></p>
+</section>
+
+<section>
+  <h2>La latencia: la luz también tarda</h2>
+  <p class="centro" style="font-size:1.15em">En la fibra, la luz recorre unos <b>200 km cada milisegundo</b></p>
+  <div class="caja clave centro"><p>latencia mínima (ms) = 2 × distancia (km) ÷ 200</p></div>
+  <table>
+    <tr><th>Latencia</th><th>Se nota en…</th></tr>
+    <tr><td>Menos de 30 ms</td><td>Nada: perfecto para jugar en línea</td></tr>
+    <tr><td>30–100 ms</td><td>Videollamadas bien; en juegos rápidos, algo de retraso</td></tr>
+    <tr><td>Más de 100 ms</td><td>Juegos «a saltos»; en las llamadas os pisáis al hablar</td></tr>
+  </table>
+  <div class="caja fragment"><p><b>¿Por qué ida y vuelta (× 2)?</b></p></div>
+  <p class="centro fragment"><span class="respuesta">Porque la latencia mide lo que tarda en llegar la pregunta y volver la respuesta</span></p>
+</section>
+
+<section>
+  <h2>Practica: sigue tu mensaje</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">🌍</div><h3>1. Elige un país</h3>Donde tengas familia o te gustaría viajar</div>
+    <div class="tarjeta centro"><div class="icono">🔌</div><h3>2. Busca el cable</h3>Nombre, puntos de amarre y longitud</div>
+    <div class="tarjeta centro"><div class="icono">⏱️</div><h3>3. Calcula</h3>La latencia mínima con la fórmula</div>
+  </div>
+  <p class="centro" style="margin-top:.8em"><a href="https://www.submarinecablemap.com/" target="_blank">🗺️ Abrir el mapa de cables</a></p>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 2</h2>
+  <div class="caja clave"><p>Tus mensajes viajan en paquetes de router en router, casi siempre por <b>fibra óptica</b>: entre continentes, por <b>cables submarinos</b>. La distancia se nota en la <b>latencia</b>.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 3. FIBRA, MÓVIL O SATÉLITE -->
+<section data-columna="3 · Fibra, móvil o satélite">
+
+<section class="divisor" data-bloque="3 · Fibra, móvil o satélite" data-background-color="#FFC107">
+  <div class="numero">3</div>
+  <h1>Fibra, móvil o satélite</h1>
+  <p>Hoy no os lo explica el profesor: os lo explicáis entre vosotros</p>
+</section>
+
+<section>
+  <h2>Cómo funciona el puzle</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">🧑‍🔬</div><h3>1. Expertos · 12 min</h3>Cada grupo estudia una tecnología: <b>A</b> red fija, <b>B</b> móvil, <b>C</b> satélite</div>
+    <div class="tarjeta centro"><div class="icono">🧩</div><h3>2. Mezclados · 20 min</h3>Un experto de cada letra: cada uno explica la suya en 3 minutos</div>
+    <div class="tarjeta centro"><div class="icono">✅</div><h3>3. Cierre · 5 min</h3>Entregáis los 4 casos y cada uno hace la coevaluación</div>
+  </div>
+  <table style="margin-top:.6em">
+    <tr><th>Papel</th><th>Qué hace</th></tr>
+    <tr><td>🎤 Portavoz</td><td>Lee los casos y defiende la respuesta</td></tr>
+    <tr><td>✍️ Secretario/a</td><td>Escribe y entrega en Aules</td></tr>
+    <tr><td>⏱️ Guardián del tiempo</td><td>3 minutos por explicación y tiempo para los 4 casos</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>A · La red fija: del cobre a la fibra</h2>
+  <img class="fig" style="max-height:330px" src="img/red-fija.svg" alt="Del cobre a la fibra">
+  <div class="rejilla c2" style="margin-top:.3em; align-items:center">
+    <img class="fig" style="max-height:170px; border-radius:10px" src="img/fotos/repartidor-cobre.jpg" alt="Repartidor de una central de cobre">
+    <div class="caja"><p>Las <b>centrales de cobre</b> se cierran. El fijo va ahora por la fibra: <b>sin luz, no hay fijo</b>.</p><p class="creditos">Central de cobre. Foto: Vivien Guéant, CC BY-SA 3.0</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>B · La red móvil</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <img class="fig" style="max-height:340px" src="img/celdas.svg" alt="Celdas de la red móvil">
+    <table>
+      <tr><th>G</th><th>En España</th><th>Añadió</th></tr>
+      <tr><td>2G</td><td>1995</td><td>SMS</td></tr>
+      <tr><td>3G</td><td>2004</td><td>Internet (lento)</td></tr>
+      <tr><td>4G</td><td>2013</td><td>Vídeo y redes</td></tr>
+      <tr><td>5G</td><td>2020</td><td>Más velocidad, menos latencia</td></tr>
+    </table>
+  </div>
+  <div class="caja info"><p>Frecuencias <b>bajas</b>: llegan lejos. <b>Medias</b>: más datos, menos alcance. Y la antena <b>se reparte</b> entre todos.</p></div>
+</section>
+
+<section>
+  <h2>C · El satélite</h2>
+  <img class="fig" style="max-height:290px" src="img/orbitas.svg" alt="Órbitas GEO y LEO">
+  <div class="rejilla c2" style="margin-top:.3em">
+    <div class="tarjeta centro"><img src="img/fotos/starlink-barco.jpg" alt="Antenas Starlink en un barco">Starlink en un barco <small>Ka23 13, CC BY 4.0</small></div>
+    <div class="tarjeta centro"><img src="img/fotos/starlink-cielo.jpg" alt="Rastros de satélites en el cielo">Satélites que estropean fotos del cielo <small>M. Lewinsky / NOIRLab, CC BY 4.0</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Los cuatro casos</h2>
+  <div class="rejilla c4">
+    <div class="tarjeta centro"><div class="icono">🏡</div><h3>La masía</h3>A 6 km del pueblo, sin fibra y con una raya de cobertura</div>
+    <div class="tarjeta centro"><div class="icono">👵</div><h3>Los abuelos</h3>«Nos cambian la línea a fibra»: ¿qué cambia?</div>
+    <div class="tarjeta centro"><div class="icono">🎸</div><h3>El festival</h3>50 000 personas y los datáfonos tienen que funcionar</div>
+    <div class="tarjeta centro"><div class="icono">⛵</div><h3>El velero</h3>De Canarias al Caribe</div>
+  </div>
+  <div class="caja"><p>Para cada caso: <b>qué conexión</b>, <b>por qué</b> (con datos de las fichas) y <b>un problema</b>.</p></div>
+</section>
+
+<section>
+  <h2>Para repasar</h2>
+  <table>
+    <tr><th></th><th>Fibra</th><th>Móvil 4G/5G</th><th>Satélite de órbita baja</th></tr>
+    <tr><td>Velocidad</td><td>300 Mb/s – 1 Gb/s</td><td>20–300 Mb/s</td><td>100–300 Mb/s</td></tr>
+    <tr><td>Latencia</td><td>5–20 ms</td><td>20–50 ms</td><td>25–60 ms</td></tr>
+    <tr><td>Dónde</td><td>Donde hay instalación</td><td>Casi en todas partes</td><td>Donde se ve el cielo</td></tr>
+    <tr><td>En movimiento</td><td>No</td><td>Sí</td><td>Con antena especial</td></tr>
+    <tr><td>Sin luz en casa</td><td>No funciona</td><td>Mientras aguanten las antenas</td><td>No funciona</td></tr>
+  </table>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 3</h2>
+  <div class="caja clave"><p><b>Fibra</b> para casa, <b>móvil</b> para moverse y <b>satélite</b> donde no llega nada más. El cobre del teléfono desaparece: el fijo ya va por la fibra y depende del router… y de la luz.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 4. LA RED DE TU CASA -->
+<section data-columna="4 · La red de tu casa">
+
+<section class="divisor" data-bloque="4 · La red de tu casa" data-background-color="#FFC107">
+  <div class="numero">4</div>
+  <h1>La red de tu casa</h1>
+  <p>Lo que dejó el instalador · pilotos · cables · el eslabón más lento</p>
+</section>
+
+<section>
+  <h2>De la calle a tu portátil</h2>
+  <img class="fig" style="max-height:330px" src="img/equipos-casa.svg" alt="Equipos de la red de casa">
+  <div class="rejilla c2" style="margin-top:.3em">
+    <div class="tarjeta centro"><img src="img/fotos/roseta-fibra.jpg" alt="Roseta óptica" style="max-height:150px">Roseta óptica: aquí termina la fibra <small>Maxmust, CC BY-SA 4.0</small></div>
+    <div class="tarjeta centro"><img src="img/fotos/router-trasera.jpg" alt="Parte trasera de un router" style="max-height:150px">Router: red, teléfono y fibra <small>Poudou99, CC BY 4.0</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Las lucecitas del router</h2>
+  <table>
+    <tr><th>Piloto</th><th>Bien</th><th>Mal</th></tr>
+    <tr><td>Fibra / PON</td><td>Verde fijo</td><td>Apagado o parpadeando: no se entiende con la central</td></tr>
+    <tr><td><b>LOS</b></td><td>Apagado</td><td><b>Rojo: no llega luz</b> (latiguillo suelto o avería)</td></tr>
+    <tr><td>Internet</td><td>Verde</td><td>Apagado: hay fibra, pero no conexión</td></tr>
+    <tr><td>Wi-Fi</td><td>Encendido</td><td>Apagado: Wi-Fi desactivado</td></tr>
+  </table>
+  <div class="caja fragment"><p><b>Antes de llamar:</b> ¿falla en todos los aparatos? · mira los pilotos · reinicia (30 s apagado) · prueba por cable</p></div>
+  <div class="caja danger fragment" style="border-color:#C62828; background:#FFEBEE"><p>⚠️ <b>La fibra es vidrio:</b> no abras la roseta ni dobles el latiguillo.</p></div>
+</section>
+
+<section>
+  <h2>Cables de red: cuál necesitas</h2>
+  <div class="rejilla c2" style="align-items:center">
+    <table>
+      <tr><th>Categoría</th><th>Velocidad</th><th>¿Para casa?</th></tr>
+      <tr><td>Cat 5e</td><td>1 Gb/s</td><td>Suficiente</td></tr>
+      <tr><td><b>Cat 6</b></td><td>1 Gb/s (10 en tramos cortos)</td><td><b>La mejor opción</b></td></tr>
+      <tr><td>Cat 6a</td><td>10 Gb/s</td><td>Solo con fibra de más de 1 Gb/s</td></tr>
+      <tr><td>Cat 7 / 8</td><td>10–40 Gb/s</td><td>❌ Para centros de datos</td></tr>
+    </table>
+    <div>
+      <img class="fig" style="max-height:280px; border-radius:10px" src="img/fotos/cable-rj45.jpg" alt="Cable RJ45">
+      <p class="creditos centro">heimnetzwerke.net, CC BY 4.0</p>
+    </div>
+  </div>
+  <div class="caja info"><p>💻 Muchos portátiles <b>no tienen puerto de red</b> · 📺 muchas teles, solo <b>100 Mb/s</b></p></div>
+</section>
+
+<section>
+  <h2>Megas, megas y el eslabón más lento</h2>
+  <img class="fig" style="max-height:230px" src="img/eslabon.svg" alt="El eslabón más lento">
+  <div class="rejilla c2" style="margin-top:.4em">
+    <div class="tarjeta"><h3>Mb/s ≠ MB/s</h3>La fibra se vende en <b>megabits</b>; los archivos, en <b>megabytes</b>. Divide entre 8.</div>
+    <div class="tarjeta"><h3>Velocidad ≠ latencia</h3>Para descargar, la <b>velocidad</b>. Para jugar en línea, la <b>latencia</b>.</div>
+  </div>
+  <div class="caja fragment"><p><b>Tu turno:</b> ¿a cuántos MB/s descarga como máximo una fibra de 1 Gb/s?</p></div>
+  <p class="centro fragment"><span class="respuesta">1000 ÷ 8 = 125 MB/s</span></p>
+</section>
+
+<section data-background-iframe="interactivos/red-de-casa.html#averias" data-background-interactive data-interactivo>
+  <aside class="notes">La red de casa: pestañas Monta la red, Averías (6, con los pilotos del router) y Eslabón más lento (4 casos). Se abre en Averías; las otras pestañas están arriba. Certificado al superar las tres.</aside>
+</section>
+
+<section>
+  <h2>Mide la conexión del aula</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">🖥️</div><h3>Por cable</h3>En el ordenador del aula</div>
+    <div class="tarjeta centro"><div class="icono">📱</div><h3>Por Wi-Fi, cerca</h3>Junto al punto de acceso</div>
+    <div class="tarjeta centro"><div class="icono">🚪</div><h3>Por Wi-Fi, lejos</h3>En la otra punta del aula</div>
+  </div>
+  <p class="centro" style="margin-top:.8em"><a href="https://fast.com/es/" target="_blank">⚡ fast.com</a> → «Más información» para ver la subida y la latencia</p>
+  <div class="caja"><p>¿Cuál es el <b>eslabón más lento</b> en cada medida?</p></div>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 4</h2>
+  <div class="caja clave"><p>Roseta óptica → ONT → router → tus aparatos. Si algo falla, <b>mira los pilotos</b> y prueba por cable. La velocidad real es la del <b>eslabón más lento</b>, y un cable <b>Cat 6</b> es todo lo que necesitas.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 5. WI-FI: DÓNDE PONER EL ROUTER -->
+<section data-columna="5 · Wi-Fi">
+
+<section class="divisor" data-bloque="5 · Wi-Fi: dónde poner el router" data-background-color="#FFC107">
+  <div class="numero">5</div>
+  <h1>Wi-Fi: dónde poner el router</h1>
+  <p>Bandas · paredes que se comen la señal · mesh</p>
+</section>
+
+<section>
+  <h2>«En mi cuarto no llega el Wi-Fi»</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro fragment"><div class="icono">📞</div>¿Culpa de la operadora?</div>
+    <div class="tarjeta centro fragment"><div class="icono">🐌</div>¿Hay que contratar más megas?</div>
+    <div class="tarjeta centro fragment"><div class="icono">🧱</div>¿Culpa de dónde está el router?</div>
+  </div>
+  <p class="centro fragment"><span class="respuesta">Casi siempre: de dónde está el router y de lo que hay en medio</span></p>
+</section>
+
+<section>
+  <h2>Las bandas del Wi-Fi</h2>
+  <img class="fig" style="max-height:280px" src="img/bandas-wifi.svg" alt="Alcance de las bandas Wi-Fi">
+  <table>
+    <tr><th>Nombre</th><th>Año</th><th>Bandas</th><th>Cerca del router</th></tr>
+    <tr><td>Wi-Fi 5</td><td>2013</td><td>5 GHz</td><td>200–500 Mb/s</td></tr>
+    <tr><td>Wi-Fi 6 / 6E</td><td>2019 / 2021</td><td>2,4, 5 (y 6) GHz</td><td>400–900 Mb/s</td></tr>
+    <tr><td>Wi-Fi 7</td><td>2024</td><td>2,4, 5 y 6 GHz</td><td>Más de 1 Gb/s</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Lo que se come la señal</h2>
+  <img class="fig" style="max-height:470px" src="img/materiales-wifi.svg" alt="Atenuación de cada material">
+  <aside class="notes">Los tres enemigos: hormigón, metal y agua. Cada 3 dB, la mitad de la señal.</aside>
+</section>
+
+<section>
+  <h2>El piso de Marta</h2>
+  <img class="fig" style="max-height:440px" src="img/plano-marta.svg" alt="Plano del piso de Marta">
+  <div class="caja fragment"><p>El instalador dejó el router en el recibidor 🟩. ¿Qué habitaciones tendrán mala señal? ¿Por qué?</p></div>
+</section>
+
+<section>
+  <h2>Las 5 reglas del router</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro"><div class="icono">🎯</div>En el <b>centro</b> de la casa</div>
+    <div class="tarjeta centro"><div class="icono">⬆️</div><b>Alto</b> y a la vista, nunca en un mueble</div>
+    <div class="tarjeta centro"><div class="icono">🚫</div>Lejos del <b>microondas</b>, la nevera y los espejos</div>
+    <div class="tarjeta centro"><div class="icono">📶</div>Antenas verticales y horizontales</div>
+    <div class="tarjeta centro"><div class="icono">🔌</div>Si está en la entrada, llévalo con un <b>cable</b></div>
+    <div class="tarjeta centro"><div class="icono">🔷</div>¿No basta? Un <b>mesh</b> a medio camino</div>
+  </div>
+</section>
+
+<section data-background-iframe="interactivos/simulador-wifi.html" data-background-interactive data-interactivo>
+  <aside class="notes">Simulador del piso de Marta: 5 retos. 1 el instalador (fallan Marta y la consola), 2 mover el router (5 de 6), 3 consola a más de 300 Mb/s, 4 un solo mesh con el router fijo, 5 el microondas en 2,4 GHz. Pasar el ratón sobre paredes y objetos muestra la atenuación.</aside>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 5</h2>
+  <div class="caja clave"><p>El Wi-Fi son ondas de radio: <b>hormigón, metal y agua</b> las frenan. Pon el router <b>en el centro, alto y despejado</b>. Si no llega, un <b>mesh</b> a medio camino o, mejor aún, un <b>cable</b>.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ 6. WI-FI SEGURA -->
+<section data-columna="6 · Wi-Fi segura">
+
+<section class="divisor" data-bloque="6 · Wi-Fi segura, en casa y fuera" data-background-color="#FFC107">
+  <div class="numero">6</div>
+  <h1>Wi-Fi segura, en casa y fuera</h1>
+  <p>Cifrado · contraseñas · red de invitados · el peligro del Wi-Fi público</p>
+</section>
+
+<section>
+  <h2>Tu Wi-Fi llega a la escalera</h2>
+  <table>
+    <tr><th>Revisa</th><th>Lo correcto</th></tr>
+    <tr><td>🔐 Cifrado</td><td><b>WPA3</b> o WPA2 (nunca WEP ni abierta)</td></tr>
+    <tr><td>🔑 Contraseña del Wi-Fi</td><td>Larga y distinta de la de la pegatina</td></tr>
+    <tr><td>🛠️ Contraseña del router</td><td>Cambiada (no <span class="mono">admin</span> / <span class="mono">1234</span>)</td></tr>
+    <tr><td>🏷️ Nombre de la red</td><td>Sin apellidos ni datos personales</td></tr>
+    <tr><td>🔘 WPS</td><td>Desactivado</td></tr>
+    <tr><td>🧑‍🤝‍🧑 Red de invitados</td><td>Para visitas, cámaras, bombillas y enchufes inteligentes</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>La red gemela malvada</h2>
+  <img class="fig" style="max-height:370px" src="img/gemelo-malvado.svg" alt="La red gemela malvada">
+  <div class="caja fragment"><p>¿Cómo distingues la red falsa de la de verdad, si se llaman igual?</p></div>
+  <p class="centro fragment"><span class="respuesta">A simple vista, no se puede: por eso lo importante, nunca en un Wi-Fi público</span></p>
+</section>
+
+<section>
+  <h2>Otras trampas</h2>
+  <div class="rejilla c2">
+    <div class="tarjeta"><div class="icono">🎣</div><h3>Portal falso</h3>«Entra con tu Instagram para tener Wi-Fi gratis». Te roba la contraseña.</div>
+    <div class="tarjeta"><div class="icono">🔁</div><h3>Conexión automática</h3>El móvil se conecta solo a cualquier red con un nombre que recuerda.</div>
+    <div class="tarjeta"><div class="icono">📤</div><h3>AirDrop para todos</h3>Cualquiera cerca te puede enviar imágenes o archivos.</div>
+    <div class="tarjeta"><div class="icono">🔒</div><h3>El candado no lo es todo</h3>HTTPS cifra lo que envías, pero se ve a qué webs entras.</div>
+  </div>
+</section>
+
+<section>
+  <h2>El semáforo del Wi-Fi público</h2>
+  <div class="rejilla c3">
+    <div class="tarjeta centro" style="border-color:#2E7D32"><div class="icono">🟢</div><h3 style="color:#2E7D32">Sin problema</h3>El tiempo, el bus, noticias, un mapa</div>
+    <div class="tarjeta centro" style="border-color:#F9A825"><div class="icono">🟡</div><h3 style="color:#F57F17">Con cuidado</h3>Redes y mensajes <b>ya iniciados</b>, con candado</div>
+    <div class="tarjeta centro" style="border-color:#C62828"><div class="icono">🔴</div><h3 style="color:#C62828">Nunca</h3>Banco, compras, contraseñas, dar tus datos por «Wi-Fi gratis»</div>
+  </div>
+  <div class="caja ok"><p>📱 Mejor: <b>datos del móvil</b> y, para el portátil, <b>anclaje de red</b>. Olvida las redes públicas al acabar.</p></div>
+</section>
+
+<section data-background-iframe="interactivos/me-conecto.html" data-background-interactive data-interactivo>
+  <aside class="notes">¿Me conecto?: 8 situaciones (cafetería, portal de Instagram, pago en el aeropuerto, hotel con red gemela, estación, conexión automática, portátil en el tren, AirDrop). Las opciones salen desordenadas. Certificado con 7 de 8.</aside>
+</section>
+
+<section class="idea">
+  <div class="icono">🔑</div>
+  <h2>Idea clave · Sesión 6</h2>
+  <div class="caja clave"><p>En casa: <b>WPA2/WPA3</b>, contraseñas cambiadas y <b>red de invitados</b>. Fuera: el Wi-Fi público no es de fiar; para lo importante, <b>datos del móvil</b>. Nunca des tus datos a cambio de Wi-Fi gratis.</p></div>
+</section>
+
+</section>
+
+<!-- ================================================================ RESUMEN -->
+<section data-columna="Resumen">
+
+<section class="portada" data-bloque="UD4 · Resumen" data-background-gradient="linear-gradient(160deg, #FFFDF7 55%, #FFE082)">
+  <h2 style="border:0; text-align:center">Lo que te llevas de esta unidad</h2>
+  <div class="rejilla c4">
+    <div class="tarjeta centro"><div class="icono">🕸️</div>Internet es una red <b>distribuida</b> de paquetes</div>
+    <div class="tarjeta centro"><div class="icono">🌊</div>Viaja por <b>fibra</b>, también bajo el mar</div>
+    <div class="tarjeta centro"><div class="icono">🏠</div>Manda el <b>eslabón más lento</b>; el router, <b>en el centro</b></div>
+    <div class="tarjeta centro"><div class="icono">🚦</div>Wi-Fi público: lo importante, <b>con datos</b></div>
+  </div>
+  <p style="margin-top:1.2em; font-size:.8em">Tarea: <a href="Tareas/1.Red.casa.Marta.html">La red de la casa de Marta</a> (en pareja, con Word en la web)</p>
+  <p style="font-size:.8em">🚀 Próxima unidad: <b>el procesador de textos</b>, para que tus trabajos parezcan profesionales</p>
+  <p><a href="index.html">← Volver a los apuntes</a></p>
+</section>
+
+</section>
+
+</div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 720,
+  margin: 0.05,
+  hash: true,
+  controls: true,
+  progress: true,
+  // Número «bloque.diapositiva»; la portada y el cierre van sin número de bloque
+  slideNumber: diapo => {
+    const { h, v } = Reveal.getIndices(diapo);
+    if (h === 0) return ['Inicio'];
+    if (h === Reveal.getHorizontalSlides().length - 1) return ['Resumen'];
+    return [h + '.' + (v + 1)];
+  },
+  navigationMode: 'default',
+  controlsTutorial: false,
+  controlsBackArrows: 'visible',
+  // ← → pasan a la diapositiva anterior o siguiente (también entre bloques).
+  // En la vista general (Esc), ← → se mueven por columnas.
+  keyboard: {
+    37: () => Reveal.isOverview() ? Reveal.left() : Reveal.prev(),
+    39: () => Reveal.isOverview() ? Reveal.right() : Reveal.next()
+  },
+  transition: 'slide',
+  plugins: [RevealNotes, RevealZoom]
+});
+
+// Cabecera: muestra el bloque actual y se oculta en la portada, los separadores y los interactivos
+const cabecera = document.getElementById('cabecera');
+const textoBloque = document.getElementById('bloque');
+function bloqueDe(diapo) {
+  const todas = Reveal.getSlides();
+  for (let i = todas.indexOf(diapo); i >= 0; i--) {
+    if (todas[i].dataset.bloque) return todas[i].dataset.bloque;
+  }
+  return 'UD4 · Internet y las redes';
+}
+function actualizar(e) {
+  const d = e.currentSlide;
+  textoBloque.textContent = bloqueDe(d);
+  const ocultar = d.classList.contains('portada') || d.classList.contains('divisor') || d.hasAttribute('data-interactivo');
+  cabecera.classList.toggle('oculta', ocultar);
+}
+Reveal.on('ready', actualizar);
+Reveal.on('slidechanged', actualizar);
+Reveal.on('overviewshown', () => cabecera.classList.add('oculta'));
+
+// Botones ‹ › de la pantalla: igual que las flechas del teclado (anterior y siguiente, en orden).
+// En la vista general se dejan como en reveal.js: cambian de columna.
+function pulsarBoton(e) {
+  const boton = e.target.closest('.reveal .controls .navigate-left, .reveal .controls .navigate-right');
+  if (!boton || Reveal.isOverview()) return;
+  e.preventDefault();          // en pantallas táctiles evita el clic que llega después del toque
+  e.stopImmediatePropagation();
+  boton.classList.contains('navigate-left') ? Reveal.prev() : Reveal.next();
+}
+['touchstart', 'click'].forEach(ev => document.addEventListener(ev, pulsarBoton, { capture: true, passive: false }));
+function actualizarBotones() {
+  if (Reveal.isOverview()) return;
+  const frag = Reveal.availableFragments();
+  const hayAnterior = !Reveal.isFirstSlide() || frag.prev;
+  const haySiguiente = !Reveal.isLastSlide() || frag.next;
+  document.querySelectorAll('.reveal .controls .navigate-left').forEach(b => { b.classList.toggle('enabled', hayAnterior); b.disabled = !hayAnterior; });
+  document.querySelectorAll('.reveal .controls .navigate-right').forEach(b => { b.classList.toggle('enabled', haySiguiente); b.disabled = !haySiguiente; });
+}
+['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden', 'overviewhidden'].forEach(ev => Reveal.on(ev, actualizarBotones));
+Reveal.on('overviewhidden', () => actualizar({ currentSlide: Reveal.getCurrentSlide() }));
+</script>
+</body>
+</html>

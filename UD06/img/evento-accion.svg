@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Evento y acción</title>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#455A64"/>
+    </marker>
+  </defs>
+  <rect width="860" height="250" rx="16" fill="#FFFDF7"/>
+
+  <g text-anchor="middle">
+    <rect x="30" y="40" width="240" height="140" rx="14" fill="#FFF8E1" stroke="#B18E35" stroke-width="3"/>
+    <text x="150" y="85" font-size="36">👆</text>
+    <text x="150" y="120" font-size="18" font-weight="700" fill="#7B5E1A">EVENTO</text>
+    <text x="150" y="145" font-size="14" fill="#263238">Algo que pasa:</text>
+    <text x="150" y="164" font-size="14" fill="#263238">«pulsan el botón»</text>
+
+    <rect x="310" y="40" width="240" height="140" rx="14" fill="#F3E5F5" stroke="#7C5385" stroke-width="3"/>
+    <text x="430" y="85" font-size="36">⚙️</text>
+    <text x="430" y="120" font-size="18" font-weight="700" fill="#4A148C">ACCIÓN</text>
+    <text x="430" y="145" font-size="14" fill="#263238">Lo que hace la app:</text>
+    <text x="430" y="164" font-size="14" fill="#263238">«decir hola en voz alta»</text>
+
+    <rect x="590" y="40" width="240" height="140" rx="14" fill="#E8F5E9" stroke="#43A047" stroke-width="3"/>
+    <text x="710" y="85" font-size="36">🔊</text>
+    <text x="710" y="120" font-size="18" font-weight="700" fill="#1B5E20">RESULTADO</text>
+    <text x="710" y="145" font-size="14" fill="#263238">Lo que ve u oye</text>
+    <text x="710" y="164" font-size="14" fill="#263238">quien usa la app</text>
+  </g>
+  <line x1="272" y1="110" x2="306" y2="110" stroke="#455A64" stroke-width="3" marker-end="url(#f)"/>
+  <line x1="552" y1="110" x2="586" y2="110" stroke="#455A64" stroke-width="3" marker-end="url(#f)"/>
+  <text x="430" y="222" font-size="15" fill="#263238" text-anchor="middle">En App Inventor se escribe así: <tspan font-weight="700" fill="#7B5E1A">cuando</tspan> pasa algo, <tspan font-weight="700" fill="#4A148C">ejecutar</tspan> estas acciones.</text>
+</svg>

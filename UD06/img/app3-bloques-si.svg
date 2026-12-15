@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="746" height="304" viewBox="0 0 746 304" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Bloques del quiz con si / si no</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="746" height="304" rx="12" fill="#F5F5F5"/>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="14" width="712.3" height="272.0" rx="14" fill="none"/>
+</g>
+<rect x="14" y="14.0" width="712.3" height="30.5" fill="#B18E35"/>
+<rect x="14" y="44.0" width="82.8" height="226.5" fill="#B18E35"/>
+<rect x="14" y="270.0" width="712.3" height="16.5" fill="#B18E35"/>
+<rect x="14" y="14" width="712.3" height="272.0" rx="14" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="33.5" class="t">cuando</text>
+<rect x="76.6" y="19.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#6A551F" stroke-opacity="0.5"/>
+<text x="82.6" y="33.5" class="t">BotónComprobar ▾</text>
+<text x="218.0" y="33.5" class="t">.Clic</text>
+<text x="22" y="61.0" class="t">ejecutar</text>
+<rect x="96.8" y="44.0" width="629.5" height="226.0" fill="#FFFFFF"/>
+<path d="M96.8 44.0 v226.0" stroke="#846A27" stroke-width="1.2"/>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="98.8" y="46" width="619.5" height="222.0" rx="4" fill="none"/>
+</g>
+<rect x="98.8" y="46.0" width="619.5" height="46.5" fill="#B18E35"/>
+<rect x="98.8" y="92.0" width="82.8" height="80.5" fill="#B18E35"/>
+<rect x="98.8" y="172.0" width="82.8" height="80.5" fill="#B18E35"/>
+<rect x="98.8" y="252.0" width="619.5" height="16.5" fill="#B18E35"/>
+<rect x="98.8" y="46" width="619.5" height="222.0" rx="4" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="106.8" y="73.5" class="t">si</text>
+<path d="M135.0 57.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="135.0" y="51.0" width="534.5" height="36" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="143.0" y="73.5" class="t">comparar textos</text>
+<path d="M276.5 61.0 h-5 v10 h5 z" fill="#439970" stroke="#327254"/>
+<rect x="276.5" y="55.0" width="238.0" height="28" rx="5" fill="#439970" stroke="#327254"/>
+<rect x="284.5" y="59.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="290.5" y="73.5" class="t">CampoRespuesta ▾</text>
+<text x="425.9" y="73.5" class="t">.</text>
+<rect x="440.0" y="59.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="446.0" y="73.5" class="t">Texto ▾</text>
+<text x="520.5" y="73.5" class="t">=</text>
+<path d="M540.6 63.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="540.6" y="57.0" width="116.9" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="546.6" y="73.5" class="t">“</text>
+<rect x="556.6" y="60.0" width="82.9" height="18" rx="4" fill="#FFFFFF"/>
+<text x="561.6" y="73.5" class="tc">Cervantes</text>
+<text x="642.5" y="73.5" class="t">”</text>
+<text x="106.8" y="109.0" class="t">entonces</text>
+<rect x="181.6" y="92.0" width="536.7" height="80.0" fill="#FFFFFF"/>
+<path d="M181.6 92.0 v80.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M183.6 98 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h452.19999999999993 q4 0 4 4 v30 q0 4 -4 4 h-452.19999999999993 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="191.6" y="117.5" class="t">poner</text>
+<rect x="238.1" y="103.0" width="159.7" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="244.1" y="117.5" class="t">EtiquetaResultado ▾</text>
+<text x="403.8" y="117.5" class="t">.</text>
+<rect x="417.9" y="103.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="423.9" y="117.5" class="t">Texto ▾</text>
+<text x="486.4" y="117.5" class="t">como</text>
+<path d="M530.8 107.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="530.8" y="101.0" width="125.0" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="536.8" y="117.5" class="t">“</text>
+<rect x="546.8" y="104.0" width="91.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="551.8" y="117.5" class="tc">¡Correcto!</text>
+<text x="640.8" y="117.5" class="t">”</text>
+<path d="M183.6 136 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h429.9 q4 0 4 4 v30 q0 4 -4 4 h-429.9 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="191.6" y="155.5" class="t">poner</text>
+<rect x="238.1" y="141.0" width="159.7" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="244.1" y="155.5" class="t">EtiquetaResultado ▾</text>
+<text x="403.8" y="155.5" class="t">.</text>
+<rect x="417.9" y="141.0" width="119.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="423.9" y="155.5" class="t">ColorDeTexto ▾</text>
+<text x="543.1" y="155.5" class="t">como</text>
+<path d="M587.5 145.0 h-5 v10 h5 z" fill="#7D7D7D" stroke="#5D5D5D"/>
+<rect x="587.5" y="139.0" width="46.0" height="24" rx="5" fill="#7D7D7D" stroke="#5D5D5D"/>
+<rect x="595.5" y="143.0" width="30" height="16" rx="3" fill="#4CAF50" stroke="#FFFFFF"/>
+<text x="106.8" y="189.0" class="t">si no</text>
+<rect x="181.6" y="172.0" width="536.7" height="80.0" fill="#FFFFFF"/>
+<path d="M181.6 172.0 v80.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M183.6 178 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h492.69999999999993 q4 0 4 4 v30 q0 4 -4 4 h-492.69999999999993 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="191.6" y="197.5" class="t">poner</text>
+<rect x="238.1" y="183.0" width="159.7" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="244.1" y="197.5" class="t">EtiquetaResultado ▾</text>
+<text x="403.8" y="197.5" class="t">.</text>
+<rect x="417.9" y="183.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="423.9" y="197.5" class="t">Texto ▾</text>
+<text x="486.4" y="197.5" class="t">como</text>
+<path d="M530.8 187.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="530.8" y="181.0" width="165.5" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="536.8" y="197.5" class="t">“</text>
+<rect x="546.8" y="184.0" width="131.5" height="18" rx="4" fill="#FFFFFF"/>
+<text x="551.8" y="197.5" class="tc">Prueba otra vez</text>
+<text x="681.3" y="197.5" class="t">”</text>
+<path d="M183.6 216 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h429.9 q4 0 4 4 v30 q0 4 -4 4 h-429.9 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="191.6" y="235.5" class="t">poner</text>
+<rect x="238.1" y="221.0" width="159.7" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="244.1" y="235.5" class="t">EtiquetaResultado ▾</text>
+<text x="403.8" y="235.5" class="t">.</text>
+<rect x="417.9" y="221.0" width="119.2" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="423.9" y="235.5" class="t">ColorDeTexto ▾</text>
+<text x="543.1" y="235.5" class="t">como</text>
+<path d="M587.5 225.0 h-5 v10 h5 z" fill="#7D7D7D" stroke="#5D5D5D"/>
+<rect x="587.5" y="219.0" width="46.0" height="24" rx="5" fill="#7D7D7D" stroke="#5D5D5D"/>
+<rect x="595.5" y="223.0" width="30" height="16" rx="3" fill="#F44336" stroke="#FFFFFF"/>
+</svg>

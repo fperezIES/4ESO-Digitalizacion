@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de cobertura Wi-Fi</title>
+<style>
+  :root { --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A; --ok: #2E7D32; --mal: #C62828; --acento: #E65100; --azul: #1E88E5; --morado: #5E35B1; --cab: 58px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { padding: 8px 14px 12px; }
+  .cab { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; min-height: calc(var(--cab) - 8px); margin-bottom: 4px; }
+  h1 { font-size: 20px; margin: 0; flex: 1 1 320px; }
+  button { font: inherit; cursor: pointer; border: 2px solid #90A4AE; background: #fff; border-radius: 10px; padding: 5px 9px; font-weight: 700; color: var(--texto); font-size: 13.5px; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button small { display: block; font-weight: 400; font-size: 11.5px; color: var(--suave); }
+  svg.ilu { display: block; overflow: visible; }
+  /* modos */
+  .modos { display: flex; gap: 6px; }
+  .modos button { display: flex; align-items: center; gap: 8px; padding: 5px 12px; text-align: left; font-size: 14.5px; }
+  .modos button span.ic { font-size: 20px; }
+  .modos button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .modos button[aria-pressed="true"] small { color: #FFE0B2; }
+  /* distribución: en pantalla grande, todo a la vista sin desplazar la página */
+  .layout { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .principal { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  @media (min-width: 1000px) {
+    .layout { grid-template-columns: minmax(0, 1fr) clamp(300px, 23vw, 400px); height: calc(100vh - var(--cab) - 20px); min-height: 560px; }
+    .principal { min-height: 0; }
+    .lienzo { flex: 1; min-height: 0; }
+    .lienzo canvas { max-height: 100%; }
+    .panel { overflow-y: auto; min-height: 0; padding-right: 2px; }
+  }
+  /* barra de controles */
+  .herr { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: stretch; background: #fff; border: 2px solid #CFD8DC; border-radius: 12px; padding: 6px 8px; }
+  .grupo { display: flex; flex-direction: column; gap: 3px; }
+  .grupo .tit { font-size: 12px; font-weight: 700; color: var(--suave); display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .grupo .tit .num { background: #546E7A; color: #fff; border-radius: 50%; width: 17px; height: 17px; display: inline-grid; place-items: center; font-size: 10.5px; flex: none; }
+  .grupo .tit .der { font-weight: 400; margin-left: 4px; }
+  .sep { width: 1px; background: #ECEFF1; align-self: stretch; }
+  .segmento { display: flex; border: 2px solid #90A4AE; border-radius: 10px; overflow: hidden; flex: 1; }
+  .segmento button { border: 0; border-radius: 0; padding: 4px 9px; text-align: left; display: flex; gap: 6px; align-items: center; flex: 1; }
+  .segmento button + button { border-left: 2px solid #90A4AE; }
+  .segmento button[aria-pressed="true"] { background: var(--azul); color: #fff; } .segmento button[aria-pressed="true"] small { color: #E3F2FD; }
+  .ondas { flex: none; width: 26px; height: 18px; }
+  .interruptor { display: flex; align-items: center; gap: 8px; text-align: left; padding: 3px 8px; flex: 1; }
+  .interruptor svg.ilu { width: 38px; height: 27px; flex: none; }
+  .interruptor .txt { flex: 1; }
+  .interruptor .palanca { width: 40px; height: 22px; border-radius: 11px; background: #B0BEC5; position: relative; flex: none; transition: background .2s; }
+  .interruptor .palanca::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  .interruptor[aria-checked="true"] { border-color: #FF7043; background: #FBE9E7; }
+  .interruptor[aria-checked="true"] .palanca { background: #FF7043; } .interruptor[aria-checked="true"] .palanca::after { left: 21px; }
+  .anadir { display: flex; gap: 5px; flex: 1; }
+  .anadir button { display: flex; align-items: center; text-align: left; padding: 3px 7px 3px 3px; gap: 3px; flex: 1 1 0; min-width: 0; }
+  .anadir button svg.ilu { width: 38px; height: 27px; flex: none; }
+  .anadir button:not(:disabled):hover { border-color: var(--morado); background: #EDE7F6; }
+  .acciones { display: flex; flex-direction: column; gap: 3px; justify-content: center; }
+  .acciones button { font-size: 12.5px; padding: 3px 8px; text-align: left; white-space: nowrap; }
+  .motivo { color: var(--mal); font-weight: 700; }
+  .herr small { white-space: nowrap; font-size: 11px; }
+  .herr button { font-size: 13px; }
+  .grupo { flex: 0 1 auto; } .grupo-anadir { flex: 1 1 0; min-width: 330px; }
+  .anadir button, .anadir button small { white-space: normal; line-height: 1.15; }
+  @media (max-width: 1500px) {
+    .acciones .txt { display: none; } .acciones button { padding: 2px 7px; }
+    .segmento .ondas, .interruptor svg.ilu { display: none; }
+    .segmento small, .interruptor small { white-space: normal; }
+    .segmento button { max-width: 130px; }
+  }
+  /* plano */
+  .ayuda { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--suave); padding: 0 4px; }
+  .ayuda b { color: var(--texto); }
+  .lienzo { position: relative; display: flex; justify-content: center; align-items: flex-start; }
+  canvas { max-width: 100%; width: auto; height: auto; display: block; border-radius: 12px; border: 2px solid #ECEFF1; touch-action: none; background: #fff; cursor: default; }
+  #tip { position: absolute; pointer-events: none; background: #263238; color: #fff; font-size: 13px; padding: 6px 9px; border-radius: 8px; max-width: 270px; display: none; z-index: 3; line-height: 1.35; }
+  #tip .tip-fila { display: flex; gap: 8px; align-items: center; }
+  #tip svg.ilu { width: 46px; height: 32px; flex: none; background: #fff; border-radius: 6px; padding: 2px; }
+  .burbuja { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, -100%); background: var(--acento); color: #fff; font-weight: 700; font-size: 13px; padding: 4px 9px; border-radius: 10px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.25); animation: bote 1.1s ease-in-out infinite; }
+  .burbuja::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--acento); }
+  @keyframes bote { 50% { transform: translate(-50%, calc(-100% - 6px)); } }
+  .leyenda { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 12px; color: var(--suave); }
+  .escala { display: flex; border-radius: 6px; overflow: hidden; border: 1px solid #CFD8DC; }
+  .escala span { padding: 2px 7px; font-size: 11.5px; color: #263238; font-weight: 700; }
+  .ley-ic { display: inline-flex; align-items: center; gap: 3px; } .ley-ic svg.ilu { width: 26px; height: 18px; }
+  /* columna derecha */
+  .panel { display: flex; flex-direction: column; gap: 9px; }
+  .bloque { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 9px 11px; }
+  .bloque h2 { font-size: 14.5px; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+  .bloque h2 .der { margin-left: auto; font-weight: 400; font-size: 12.5px; color: var(--suave); }
+  .fila { display: flex; gap: 6px; flex-wrap: wrap; }
+  .retos { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 7px; }
+  .retos button { padding: 4px 9px; }
+  .retos button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .retos button.hecho::after { content: " ✔"; color: var(--ok); }
+  .retos button[aria-pressed="true"].hecho::after { color: #fff; }
+  #retoTexto { font-size: 14px; line-height: 1.45; }
+  .estado { margin-top: 6px; font-weight: 700; } .estado.ok { color: var(--ok); } .estado.no { color: var(--mal); }
+  #retoForm select { font: inherit; font-size: 13.5px; max-width: 100%; margin: 6px 0; padding: 3px; border-radius: 8px; }
+  .marcados { font-size: 13px; margin-top: 6px; background: #fff; border-radius: 8px; padding: 5px 8px; border: 1px dashed #E57373; }
+  #cert:empty { display: none; }
+  .libre-intro { font-size: 14px; line-height: 1.45; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 36px 1fr auto auto; gap: 6px; align-items: center; padding: 3px 0; border-bottom: 1px solid #FFE0B2; font-size: 13px; }
+  li:last-child { border-bottom: 0; }
+  li svg.ilu { width: 36px; height: 25px; }
+  li .nom small { display: block; color: var(--suave); font-size: 11px; }
+  .barras { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .barras i { width: 5px; border-radius: 1px; background: #CFD8DC; }
+  .barras i:nth-child(1) { height: 25%; } .barras i:nth-child(2) { height: 50%; } .barras i:nth-child(3) { height: 75%; } .barras i:nth-child(4) { height: 100%; }
+  .vel { font-size: 12.5px; min-width: 70px; text-align: right; font-weight: 700; }
+  .vel.ok { color: var(--ok); } .vel.no { color: var(--mal); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="cab">
+    <h1>Simulador de cobertura Wi-Fi: el piso de Marta</h1>
+    <div class="modos" role="group" aria-label="Modo">
+      <button data-modo="retos" aria-pressed="true"><span class="ic">🎯</span><span>Retos<small>5 retos y certificado</small></span></button>
+      <button data-modo="libre" aria-pressed="false"><span class="ic">🧪</span><span>Simulador libre<small>para la tarea: prueba lo que quieras</small></span></button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="principal">
+      <div class="herr" id="herramientas">
+        <div class="grupo">
+          <span class="tit"><span class="num">1</span>Banda del Wi-Fi</span>
+          <div class="segmento" role="group" aria-label="Banda">
+            <button data-banda="24" aria-pressed="false"><svg class="ondas" viewBox="0 0 30 22"><path d="M2 11 Q5.5 2 9 11 T16 11 T23 11 T30 11" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>2,4 GHz<small>Más alcance · más lenta</small></span></button>
+            <button data-banda="5" aria-pressed="true"><svg class="ondas" viewBox="0 0 30 22"><path d="M1 11 Q2.75 2 4.5 11 T8 11 T11.5 11 T15 11 T18.5 11 T22 11 T25.5 11 T29 11" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><span>5 GHz<small>Más rápida · menos alcance</small></span></button>
+          </div>
+        </div>
+        <div class="grupo">
+          <span class="tit"><span class="num">2</span>Microondas de la cocina</span>
+          <button id="micro" class="interruptor" role="switch" aria-checked="false"><span id="microIc"></span><span class="txt"><span id="microEstado">Apagado</span><small>Molesta en 2,4 GHz</small></span><span class="palanca"></span></button>
+        </div>
+        <div class="grupo grupo-anadir">
+          <span class="tit"><span class="num">3</span>Añadir equipos <span class="der" id="cuenta"></span></span>
+          <div class="anadir">
+            <button id="addMesh"></button>
+            <button id="addRep"></button>
+            <button id="addAp"></button>
+          </div>
+        </div>
+        <div class="acciones">
+          <button id="quitar" title="Quitar los equipos añadidos">🗑️<span class="txt"> Quitar equipos</span></button>
+          <button id="reiniciar" title="Volver a dejar el router junto a la roseta">↩️<span class="txt"> Router a la roseta</span></button>
+          <button id="descargar" title="Descargar una imagen del plano para la tarea">📷<span class="txt"> Descargar imagen</span></button>
+        </div>
+      </div>
+      <div class="ayuda" id="ayuda"></div>
+      <div class="lienzo" id="lienzo">
+        <canvas id="plano" width="1440" height="912" aria-label="Plano del piso con el mapa de cobertura Wi-Fi"></canvas>
+        <div id="tip"></div>
+        <div id="burbuja" class="burbuja" hidden></div>
+      </div>
+      <div class="leyenda">
+        <span>Señal:</span>
+        <span class="escala"><span style="background:#2E7D32;color:#fff">Excelente</span><span style="background:#9CCC65">Buena</span><span style="background:#FFCA28">Débil</span><span style="background:#FB8C00">Muy débil</span><span style="background:#E53935;color:#fff">Casi nada</span><span style="background:#ECEFF1">Sin señal</span></span>
+        <span class="ley-ic" id="leyIconos"></span>
+      </div>
+    </div>
+    <aside class="panel">
+      <section class="bloque" id="cajaRetos">
+        <div class="retos" id="retos"></div>
+        <div id="retoTexto"></div>
+        <div id="retoForm"></div>
+        <div class="estado" id="estado"></div>
+        <div class="fila" style="margin-top:6px"><button id="sigReto" hidden>Siguiente reto →</button></div>
+        <div id="cert"></div>
+      </section>
+      <section class="bloque" id="cajaLibre" hidden>
+        <div class="libre-intro"><b>Simulador libre.</b> Sin retos ni límites: mueve el router, prueba las bandas y añade hasta <b>3 equipos</b> (mesh, repetidores o puntos de acceso con cable). Lo que hagas se guarda en este navegador. Para la tarea, pulsa <b>«Descargar imagen»</b> y pégala en Word.</div>
+      </section>
+      <section class="bloque">
+        <h2>Aparatos de la casa <span class="der" id="resumen"></span></h2>
+        <ul id="lista"></ul>
+      </section>
+    </aside>
+  </div>
+</div>
+<script src="comun.js"></script>
+<script src="aparatos.js"></script>
+<script src="piso-marta.js"></script>
+<script>
+(function () {
+  'use strict';
+  const P = window.PISO, A = window.APARATOS, $ = id => document.getElementById(id);
+  const cv = $('plano'), ctx = cv.getContext('2d');
+  const DPR = 2, M = 14, E = (cv.width / DPR - 2 * M) / P.ANCHO;   // píxeles (CSS) por metro
+  const px = v => M + v * E;
+  const ROUTER_INICIO = { x: P.ROSETA.x + 0.35, y: P.ROSETA.y };
+  const MAX_EXT = 3;
+  const est = { modo: 'retos', banda: '5', micro: false, router: { ...ROUTER_INICIO }, ext: [], drag: null, reto: 1, movido: false,
+    marcados: new Set(), hechos: new Set(UD4.leer('wifi-hechos', [])), vioFallo: false };
+
+  const EQUIPOS = {
+    mesh: { n: 'Nodo mesh', d: 'mesh', color: '#5E35B1', exp: 'Una sola red · reenvía el 70 %', corto: 'Una red · 70 % de velocidad' },
+    rep:  { n: 'Repetidor', d: 'repetidor', color: '#8D6E63', exp: 'Barato · reenvía la mitad', corto: '50 % de velocidad' },
+    ap:   { n: 'Punto de acceso', d: 'ap', color: '#1E88E5', exp: 'Con cable desde el router · velocidad completa', corto: 'Con cable · 100 %' }
+  };
+  const RETOS = {
+    1: { t: 'Reto 1 · Donde lo dejó el instalador', fijo: true, sinExt: true,
+         txt: 'El router está en el recibidor, junto a la roseta óptica. En este reto <b>se queda ahí</b> (en los siguientes lo podrás arrastrar). <b>Haz clic en el plano</b> sobre los aparatos que van mal y elige qué se interpone.' },
+    2: { t: 'Reto 2 · Muévelo', fijo: false, sinExt: true,
+         txt: '<b>Ahora sí: arrastra el router</b> donde quieras (irá con un cable de red desde la roseta). Consigue que <b>al menos 5 de los 6 aparatos</b> vayan bien, <b>sin añadir equipos</b>.' },
+    3: { t: 'Reto 3 · La consola a tope', fijo: false, sinExt: false, sinAp: true,
+         txt: 'Leo quiere <b>más de 300 Mb/s</b> en la consola. Arrastra el router y elige la banda.' },
+    4: { t: 'Reto 4 · Un solo nodo mesh', fijo: true, soloMesh: true,
+         txt: 'El router <b>no se puede mover</b> del recibidor. Añade <b>un único nodo mesh</b> y arrástralo hasta que <b>todos</b> los aparatos vayan bien.' },
+    5: { t: 'Reto 5 · El misterio del microondas', fijo: false, sinExt: false, sinAp: true,
+         txt: 'Arrastra el router al pasillo o al salón. Con <b>2,4 GHz</b>, enciende el <b>microondas</b>: ¿qué le pasa al móvil de la cocina? Después, arréglalo <b>sin apagar el microondas</b>.' }
+  };
+  const LIBRE = { fijo: false, sinExt: false };
+  const conf = () => est.modo === 'libre' ? LIBRE : RETOS[est.reto];
+
+  // ---------------------------------------------------------- dibujos para el canvas
+  const IMG = {};
+  ['router', 'mesh', 'repetidor', 'ap', 'portatil', 'consola', 'tv', 'movil', 'camara'].forEach(k => {
+    const im = new Image(); im.onload = () => pintar(); im.src = A.url(k); IMG[k] = im;
+  });
+  const listo = k => IMG[k] && IMG[k].complete && IMG[k].naturalWidth;
+
+  // ---------------------------------------------------------- dibujo
+  const RGB = [[236, 239, 241], [229, 57, 53], [251, 140, 0], [255, 202, 40], [156, 204, 101], [46, 125, 50]];
+  const calor = document.createElement('canvas');
+  const SUELOS = [[0, 0, 3.5, 3.5, '#FFF8E1'], [3.5, 0, 2, 3.5, '#E0F7FA'], [5.5, 0, 3, 3.5, '#FFF8E1'], [8.5, 0, 3.5, 3.5, '#FFF8E1'],
+    [0, 3.5, 12, 1.2, '#F5F5F5'], [0, 4.7, 2.5, 2.8, '#F5F5F5'], [2.5, 4.7, 3.5, 2.8, '#FFF3E0'], [6, 4.7, 6, 2.8, '#F1F8E9']];
+  function nodos() {
+    return [{ x: est.router.x, y: est.router.y, tipo: 'router' }].concat(est.ext.map(e => {
+      if (e.tipo === 'ap') return { x: e.x, y: e.y, tipo: 'ap' };
+      const sin = P.senal(est.router.x, est.router.y, e.x, e.y, est.banda, est.micro);
+      return { x: e.x, y: e.y, tipo: e.tipo, capCal: P.calidad(sin) + (e.tipo === 'mesh' ? 1 : 0) };
+    }));
+  }
+  function nivel(x, y, ns) {   // nivel 0-5 del mapa de calor (5 = excelente)
+    let mejor = -999;
+    for (const n of ns) {
+      let s = P.senal(n.x, n.y, x, y, est.banda, est.micro);
+      if (n.capCal !== undefined) s = Math.min(s, [-90, -78, -70, -61, -50, -40][Math.max(0, Math.min(5, n.capCal))]);
+      if (s > mejor) mejor = s;
+    }
+    if (mejor >= -55) return 5; if (mejor >= -67) return 4; if (mejor >= -74) return 3; if (mejor >= -82) return 2; if (mejor >= -88) return 1; return 0;
+  }
+  function insignia(x, y, r, borde, imagen, ancho) {   // círculo blanco con el dibujo dentro
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = borde; ctx.lineWidth = 3.5;
+    ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 5;
+    ctx.beginPath(); ctx.arc(px(x), px(y), r, 0, 7); ctx.fill(); ctx.shadowBlur = 0; ctx.stroke();
+    if (listo(imagen)) { const h = ancho * 0.7; ctx.drawImage(IMG[imagen], px(x) - ancho / 2, px(y) - h / 2, ancho, h); }
+  }
+  function pastilla(x, y, texto, fondo) {
+    ctx.font = '700 11px Roboto, Arial, sans-serif'; const w = ctx.measureText(texto).width + 10;
+    ctx.fillStyle = fondo; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 8, w, 16, 8); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(texto, x, y + 0.5);
+  }
+  function dibujar() {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cv.width, cv.height);
+    for (const [x, y, w, h, c] of SUELOS) { ctx.fillStyle = c; ctx.fillRect(px(x), px(y), w * E, h * E); }
+    // mapa de calor: rejilla de 10 cm (20 cm al arrastrar), ampliada y difuminada
+    const ns = nodos(), paso = est.drag ? 0.2 : 0.1,   // más fina al soltar; más rápida mientras se arrastra
+       nx = Math.round(P.ANCHO / paso), ny = Math.round(P.ALTO / paso);
+    const img = calor.getContext('2d').createImageData(nx, ny);
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      const n = nivel((i + 0.5) * paso, (j + 0.5) * paso, ns), k = 4 * (j * nx + i), c = RGB[n];
+      img.data[k] = c[0]; img.data[k + 1] = c[1]; img.data[k + 2] = c[2]; img.data[k + 3] = n ? 150 : 0;
+    }
+    calor.width = nx; calor.height = ny; calor.getContext('2d').putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.save(); ctx.beginPath(); ctx.rect(px(0), px(0), P.ANCHO * E, P.ALTO * E); ctx.clip();
+    ctx.filter = 'blur(12px)';   // difumina la rejilla para que el mapa se vea continuo
+    ctx.drawImage(calor, px(0), px(0), P.ANCHO * E, P.ALTO * E);
+    ctx.restore();
+    // objetos y paredes
+    for (const [x, y, w, h, mat] of P.OBJETOS) {
+      const m = P.MATERIALES[mat];
+      ctx.fillStyle = mat === 'micro' && est.micro ? '#FF7043' : m.color;
+      ctx.strokeStyle = '#455A64'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(px(x), px(y), w * E, h * E, 3); ctx.fill(); ctx.stroke();
+    }
+    for (const [x1, y1, x2, y2, mat] of P.PAREDES.concat(P.ESPEJOS)) {
+      const m = P.MATERIALES[mat];
+      ctx.strokeStyle = m.color; ctx.lineWidth = Math.max(2, m.g * E); ctx.lineCap = 'square';
+      ctx.setLineDash(mat === 'puerta' ? [6, 4] : []);
+      ctx.beginPath(); ctx.moveTo(px(x1), px(y1)); ctx.lineTo(px(x2), px(y2)); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    const [a1, b1, a2, b2] = P.PUERTA_CALLE;
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(px(a1), px(b1)); ctx.lineTo(px(a2), px(b2)); ctx.stroke();
+    ctx.font = '700 12.5px Roboto, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = 'rgba(38,50,56,.75)';
+    for (const [x, y, n] of P.HABITACIONES) ctx.fillText(n, px(x), px(y));
+    // el microondas encendido: ondas naranjas a su alrededor
+    if (est.micro) {
+      const m = P.OBJETOS.find(o => o[4] === 'micro'), cx = px(m[0] + m[2] / 2), cy = px(m[1] + m[3] / 2);
+      ctx.strokeStyle = 'rgba(255,87,34,.75)'; ctx.lineWidth = 2.5;
+      for (const r of [22, 34, 46]) { ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); }
+    }
+    // roseta y cables
+    ctx.fillStyle = '#43A047'; ctx.strokeStyle = '#1B5E20'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(px(P.ROSETA.x) - 7, px(P.ROSETA.y) - 7, 14, 14, 3); ctx.fill(); ctx.stroke();
+    ctx.lineCap = 'round';
+    if (Math.hypot(est.router.x - ROUTER_INICIO.x, est.router.y - ROUTER_INICIO.y) > 0.3) {
+      ctx.strokeStyle = '#1E88E5'; ctx.lineWidth = 3; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(px(P.ROSETA.x), px(P.ROSETA.y)); ctx.lineTo(px(est.router.x), px(est.router.y)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    for (const e of est.ext.filter(e => e.tipo === 'ap')) {
+      ctx.strokeStyle = '#1E88E5'; ctx.lineWidth = 3; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(px(est.router.x), px(est.router.y)); ctx.lineTo(px(e.x), px(e.y)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    // aparatos
+    const res = P.evaluar(est.router, est.ext, est.banda, est.micro);
+    for (const a of res) {
+      insignia(a.x, a.y, 17, a.bien ? '#2E7D32' : '#C62828', a.d, 26);
+      // marca ✔ / ✘ en la esquina
+      ctx.fillStyle = a.bien ? '#2E7D32' : '#C62828'; ctx.beginPath(); ctx.arc(px(a.x) + 13, px(a.y) - 13, 7.5, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(a.bien ? '✔' : '✘', px(a.x) + 13, px(a.y) - 12.5);
+      if (est.modo === 'retos' && est.reto === 1 && est.marcados.has(a.id)) {
+        ctx.strokeStyle = '#C62828'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.arc(px(a.x), px(a.y), 24, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+        pastilla(px(a.x), px(a.y) + 31, 'Marcado: va mal', '#C62828');
+      }
+    }
+    // equipos añadidos y router
+    for (const e of est.ext) insignia(e.x, e.y, 19, EQUIPOS[e.tipo].color, EQUIPOS[e.tipo].d, 30);
+    const fijo = conf().fijo;
+    insignia(est.router.x, est.router.y, 23, fijo ? '#78909C' : '#E65100', 'router', 36);
+    pastilla(px(est.router.x), px(est.router.y) + 30, fijo ? '🔒 Fijo en este reto' : 'Router', fijo ? '#78909C' : '#E65100');
+    ctx.textBaseline = 'alphabetic'; ctx.lineCap = 'butt';
+    return res;
+  }
+
+  // ---------------------------------------------------------- panel
+  const barras = cal => `<span class="barras">${[1, 2, 3, 4].map(k => `<i style="background:${k <= cal ? ['', '#E53935', '#FB8C00', '#7CB342', '#2E7D32'][cal] : '#CFD8DC'}"></i>`).join('')}</span>`;
+  const VIA = { router: 'del router', mesh: 'de un nodo mesh', rep: 'de un repetidor', ap: 'de un punto de acceso' };
+  function pintar() {
+    const res = dibujar();
+    $('lista').innerHTML = res.map(a => `<li>${A.dibujo(a.d)}
+      <span class="nom">${a.n}<small>Necesita ${a.vmin} Mb/s · señal ${VIA[a.nodo]}</small></span>
+      ${barras(a.cal)}<span class="vel ${a.bien ? 'ok' : 'no'}">${a.v} Mb/s ${a.bien ? '✔' : '✘'}</span></li>`).join('');
+    const bien = res.filter(a => a.bien).length;
+    $('resumen').innerHTML = `<b style="color:${bien === 6 ? 'var(--ok)' : 'var(--mal)'}">${bien} de 6 bien</b>`;
+    document.querySelectorAll('[data-banda]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.banda === est.banda)));
+    $('micro').setAttribute('aria-checked', String(est.micro));
+    $('microEstado').innerHTML = est.micro ? '<b>Encendido</b>' : '<b>Apagado</b>';
+    botones();
+    if (est.modo === 'retos') comprobar(res); else guardarLibre();
+    burbuja();
+  }
+  function botones() {
+    const c = conf(), n = est.ext.length;
+    let motivo = '';
+    const lleno = n >= MAX_EXT;
+    $('addMesh').disabled = c.sinExt || (c.soloMesh && n >= 1) || lleno;
+    $('addRep').disabled = c.sinExt || c.soloMesh || lleno;
+    $('addAp').disabled = c.sinExt || c.soloMesh || c.sinAp || lleno;
+    if (c.sinExt) motivo = 'En este reto no se pueden añadir equipos: solo cuenta dónde está el router.';
+    else if (c.soloMesh) motivo = n ? 'En este reto, solo un nodo mesh: arrástralo por el plano.' : 'En este reto solo vale un nodo mesh.';
+    else if (lleno) motivo = 'Máximo 3 equipos. Quita alguno para añadir otro.';
+    else if (c.sinAp) motivo = 'El punto de acceso con cable está en el simulador libre.';
+    $('cuenta').textContent = c.sinExt ? '' : `${n} de ${c.soloMesh ? 1 : MAX_EXT}`;
+    $('quitar').disabled = !n;
+    $('reiniciar').disabled = c.fijo;
+    $('descargar').hidden = est.modo !== 'libre';
+    const fijo = c.fijo;
+    $('ayuda').innerHTML = (fijo
+      ? '<span>🔒 <b>En este reto el router no se mueve.</b></span>'
+      : '<span>✋ <b>Arrastra</b> el router' + (c.sinExt ? '' : ' y los equipos añadidos') + '.</span>') +
+      (est.modo === 'retos' && est.reto === 1 ? '<span>👆 <b>Haz clic</b> en los aparatos que van mal.</span>' : '') +
+      '<span>🖱️ Pasa el ratón por <b>paredes, objetos y aparatos</b> para ver los datos.</span>' +
+      (motivo ? `<span class="motivo">⛔ ${motivo}</span>` : '');
+  }
+  // Aviso animado «Arrástrame» encima del router, hasta que se mueva por primera vez
+  function burbuja() {
+    const b = $('burbuja'), c = conf();
+    const mostrar = !est.drag && !c.fijo && !est.movido;
+    b.hidden = !mostrar; if (!mostrar) return;
+    b.textContent = '✋ ¡Arrástrame!';
+    const r = cv.getBoundingClientRect(), k = r.width / (cv.width / DPR);
+    b.style.left = (cv.offsetLeft + Math.max(60, px(est.router.x) * k)) + 'px';
+    b.style.top = (cv.offsetTop + (px(est.router.y) - 28) * k) + 'px';
+  }
+  function estado(ok, txt) { const e = $('estado'); e.className = 'estado ' + (ok ? 'ok' : 'no'); e.textContent = txt; }
+  function superar(n) {
+    if (est.drag) return;   // solo cuenta al soltar, no al pasar por encima mientras se arrastra
+    if (!est.hechos.has(n)) { est.hechos.add(n); UD4.guardar('wifi-hechos', [...est.hechos]); UD4.aviso('¡Reto ' + n + ' superado!'); pintarRetos(); }
+    $('sigReto').hidden = n >= 5;
+  }
+  function comprobar(res) {
+    const bien = res.filter(a => a.bien).length, mov = res.find(a => a.id === 'movil'), con = res.find(a => a.id === 'consola');
+    if (est.reto === 2) {
+      const ok = bien >= 5 && est.ext.length === 0;
+      estado(ok, ok ? `✔ ${bien} de 6 aparatos bien. ¡Conseguido!` : `${bien} de 6 aparatos bien. Necesitas al menos 5.`);
+      if (ok) superar(2);
+    } else if (est.reto === 3) {
+      const ok = con.v > 300;
+      estado(ok, ok ? `✔ La consola va a ${con.v} Mb/s. ¡Leo está contento!` : `La consola va a ${con.v} Mb/s. Necesita más de 300.`);
+      if (ok) superar(3);
+    } else if (est.reto === 4) {
+      const mesh = est.ext.filter(e => e.tipo === 'mesh').length;
+      const ok = bien === 6 && mesh === 1 && est.ext.length === 1;
+      estado(ok, ok ? '✔ Los 6 aparatos van bien con un solo nodo mesh.' : mesh ? `${bien} de 6 aparatos bien. Arrastra el nodo mesh a otro sitio.` : 'Pulsa «Nodo mesh» y arrástralo por el plano.');
+      if (ok) superar(4);
+    } else if (est.reto === 5) {
+      if (est.micro && est.banda === '24' && !mov.bien) est.vioFallo = true;
+      const ok = est.vioFallo && est.micro && est.banda === '5' && mov.bien;
+      estado(ok, ok ? '✔ Resuelto: el microondas solo molesta en 2,4 GHz.'
+        : !est.vioFallo ? 'Primero: 2,4 GHz y microondas encendido. ¿El móvil de la cocina va mal? (Si no, aleja un poco el router).'
+                        : 'Has visto el problema. Ahora arréglalo sin apagar el microondas.');
+      if (ok) superar(5);
+    }
+    if (est.hechos.size >= 5 && !$('cert').dataset.hecho) {
+      $('cert').dataset.hecho = '1';
+      UD4.certificado($('cert'), 'el simulador de cobertura Wi-Fi', 'Los 5 retos superados');
+    }
+  }
+  function pintarRetos() {
+    $('retos').innerHTML = [1, 2, 3, 4, 5].map(n => `<button data-reto="${n}" aria-pressed="${est.reto === n}" class="${est.hechos.has(n) ? 'hecho' : ''}">Reto ${n}</button>`).join('');
+    $('retos').querySelectorAll('button').forEach(b => b.onclick = () => ponerReto(+b.dataset.reto));
+  }
+  function ponerReto(n) {
+    est.reto = n; const r = RETOS[n];
+    if (r.fijo) est.router = { ...ROUTER_INICIO };
+    est.ext = r.soloMesh || r.sinExt ? [] : est.ext.filter(e => e.tipo !== 'ap' || !r.sinAp);
+    est.vioFallo = false; est.movido = false; est.marcados.clear();
+    if (n === 5) { est.banda = '24'; est.micro = false; }
+    $('retoTexto').innerHTML = `<b>${r.t}</b><br>${r.txt}`;
+    $('retoForm').innerHTML = n === 1 ? formReto1() : '';
+    if (n === 1) { $('r1ok').onclick = comprobarReto1; }
+    $('sigReto').hidden = !(est.hechos.has(n) && n < 5);
+    pintarRetos(); pintar();
+    if (n === 1) { pintarMarcados(); estado(est.hechos.has(1), est.hechos.has(1) ? '✔ Reto superado.' : ''); }
+  }
+  function formReto1() {
+    return `<div class="marcados" id="marcados"></div>
+      <select id="r1causa"><option value="">¿Qué se interpone?</option>
+        <option value="d">La distancia: el Wi-Fi solo llega a 5 metros</option>
+        <option value="o">El muro de carga, el baño y los pilares</option>
+        <option value="c">La cocina y el microondas</option>
+        <option value="p">La pecera del salón</option></select><br>
+      <button id="r1ok" type="button">Comprobar</button>`;
+  }
+  function pintarMarcados() {
+    const el = $('marcados'); if (!el) return;
+    const n = P.APARATOS.filter(a => est.marcados.has(a.id)).map(a => a.n.split(' (')[0]);
+    el.innerHTML = n.length ? '<b>Marcados:</b> ' + n.join(', ') : '👆 Haz clic en el plano sobre los aparatos que van mal (otra vez para desmarcar).';
+  }
+  function comprobarReto1() {
+    const malos = P.evaluar(ROUTER_INICIO, [], est.banda, est.micro).filter(a => !a.bien).map(a => a.id).sort().join();
+    const marcados = [...est.marcados].sort().join();
+    if (marcados !== malos) return estado(false, 'Revisa los aparatos: mira los ✘ del plano y de la lista.');
+    if ($('r1causa').value !== 'o') return estado(false, 'Los aparatos están bien. Pasa el ratón por el camino entre el router y ellos: ¿qué hay?');
+    estado(true, '✔ Exacto: muro de carga, baño (azulejos y espejo) y pilares.'); superar(1);
+  }
+  $('sigReto').onclick = () => ponerReto(Math.min(5, est.reto + 1));
+
+  // ---------------------------------------------------------- modos
+  function guardarLibre() { UD4.guardar('wifi-libre', { router: est.router, ext: est.ext, banda: est.banda, micro: est.micro }); }
+  function ponerModo(m) {
+    est.modo = m;
+    document.querySelectorAll('[data-modo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === m)));
+    $('cajaRetos').hidden = m !== 'retos'; $('cajaLibre').hidden = m !== 'libre';
+    history.replaceState(null, '', m === 'libre' ? '#libre' : location.pathname + location.search);
+    if (m === 'libre') {
+      const g = UD4.leer('wifi-libre', null);
+      Object.assign(est, { router: { ...ROUTER_INICIO }, ext: [], banda: '5', micro: false, movido: false }, g || {}, { movido: !!g });
+      pintar();
+    } else ponerReto(est.reto);
+  }
+  document.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => ponerModo(b.dataset.modo));
+
+  // ---------------------------------------------------------- ratón y dedo
+  function metros(ev) {
+    const r = cv.getBoundingClientRect(), k = (cv.width / DPR) / r.width;
+    return { x: ((ev.clientX - r.left) * k - M) / E, y: ((ev.clientY - r.top) * k - M) / E, cx: ev.clientX - r.left + cv.offsetLeft, cy: ev.clientY - r.top + cv.offsetTop };
+  }
+  const dentro = p => ({ x: Math.min(P.ANCHO - 0.2, Math.max(0.2, p.x)), y: Math.min(P.ALTO - 0.2, Math.max(0.2, p.y)) });
+  const aparatoEn = p => P.APARATOS.find(a => Math.hypot(a.x - p.x, a.y - p.y) < 0.4);
+  cv.addEventListener('pointerdown', ev => {
+    const p = metros(ev);
+    const cands = [...est.ext.map(e => ({ obj: e })), { obj: est.router, router: true }];
+    for (const c of cands.reverse()) {
+      if (Math.hypot(c.obj.x - p.x, c.obj.y - p.y) < 0.5) {
+        if (c.router && conf().fijo) { UD4.aviso(est.reto === 1 ? 'En este reto el router se queda ahí. Haz clic en los aparatos que van mal.' : 'En este reto el router no se puede mover. Mueve el nodo mesh.'); return; }
+        est.drag = c.obj; cv.setPointerCapture(ev.pointerId); cv.style.cursor = 'grabbing'; $('burbuja').hidden = true; return;
+      }
+    }
+    const ap = aparatoEn(p);
+    if (ap && est.modo === 'retos' && est.reto === 1) {
+      est.marcados.has(ap.id) ? est.marcados.delete(ap.id) : est.marcados.add(ap.id);
+      pintarMarcados(); pintar(); return;
+    }
+    mostrarTip(p);   // con el dedo no hay «pasar por encima»: al tocar se ve la información
+  });
+  let pendiente = false;
+  cv.addEventListener('pointermove', ev => {
+    const p = metros(ev);
+    if (est.drag) {
+      Object.assign(est.drag, dentro(p)); $('tip').style.display = 'none';
+      if (est.drag === est.router) est.movido = true;
+      if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; pintar(); }); }
+      return;
+    }
+    if (ev.pointerType === 'mouse') mostrarTip(p);
+  });
+  const soltar = () => { if (est.drag) { est.drag = null; pintar(); } cv.style.cursor = 'default'; };
+  cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
+  cv.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
+  window.addEventListener('resize', burbuja);
+  if (window.ResizeObserver) new ResizeObserver(burbuja).observe(cv);
+
+  function distSeg(px_, py_, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy;
+    const t = l ? Math.max(0, Math.min(1, ((px_ - x1) * dx + (py_ - y1) * dy) / l)) : 0;
+    return Math.hypot(px_ - x1 - t * dx, py_ - y1 - t * dy);
+  }
+  function mostrarTip(p) {
+    let html = '';
+    const ap = aparatoEn(p);
+    const sobre = [...est.ext, est.router].find(o => Math.hypot(o.x - p.x, o.y - p.y) < 0.5);
+    const movible = sobre && !(sobre === est.router && conf().fijo);
+    cv.style.cursor = movible ? 'grab' : ap && est.modo === 'retos' && est.reto === 1 ? 'pointer' : 'default';
+    if (sobre) {
+      html = sobre === est.router ? `<div class="tip-fila">${A.dibujo('router')}<span><b>Router</b><br>${conf().fijo ? 'En este reto no se mueve' : 'Arrástralo para moverlo'}</span></div>`
+        : `<div class="tip-fila">${A.dibujo(EQUIPOS[sobre.tipo].d)}<span><b>${EQUIPOS[sobre.tipo].n}</b><br>${EQUIPOS[sobre.tipo].exp}</span></div>`;
+    } else if (ap) {
+      const r = P.evaluar(est.router, est.ext, est.banda, est.micro).find(a => a.id === ap.id);
+      html = `<div class="tip-fila">${A.dibujo(ap.d)}<span><b>${ap.n}</b><br>Señal: ${Math.round(r.s)} dBm (${P.NOMBRE_CAL[r.cal]})<br>Velocidad: ${r.v} Mb/s · necesita ${ap.vmin}</span></div>`;
+    } else {
+      const o = P.OBJETOS.find(([x, y, w, h]) => p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h);
+      const w = o ? null : P.PAREDES.concat(P.ESPEJOS).map(w => [distSeg(p.x, p.y, ...w.slice(0, 4)), w]).sort((a, b) => a[0] - b[0])[0];
+      const mat = o ? o[4] : (w && w[0] < 0.14 ? w[1][4] : null);
+      if (mat) {
+        const m = P.MATERIALES[mat];
+        html = `<div class="tip-fila">${A.dibujo('m_' + mat)}<span><b>${m.n}</b><br>Quita ${m.db[0]} dB en 2,4 GHz y ${m.db[1]} dB en 5 GHz` + (mat === 'micro' ? '<br>Encendido, interfiere en 2,4 GHz' : '') + '</span></div>';
+      } else if (Math.hypot(p.x - P.ROSETA.x, p.y - P.ROSETA.y) < 0.3) html = `<div class="tip-fila">${A.dibujo('roseta')}<span><b>Roseta óptica</b><br>Aquí termina la fibra</span></div>`;
+    }
+    const tip = $('tip');
+    if (!html) { tip.style.display = 'none'; return; }
+    tip.innerHTML = html; tip.style.display = 'block';
+    const ancho = $('lienzo').clientWidth;
+    tip.style.left = Math.max(0, Math.min(p.cx + 14, ancho - 275)) + 'px'; tip.style.top = (p.cy + 14) + 'px';
+  }
+
+  // ---------------------------------------------------------- botones
+  $('microIc').innerHTML = A.dibujo('m_micro');
+  $('leyIconos').innerHTML = [['router', 'Router'], ['mesh', 'Nodo mesh'], ['repetidor', 'Repetidor'], ['ap', 'Punto de acceso']]
+    .map(([d, n]) => `<span class="ley-ic">${A.dibujo(d)}${n}</span>`).join('') + '<span class="ley-ic"><svg class="ilu" viewBox="0 0 26 18"><path d="M1 9 H25" stroke="#1E88E5" stroke-width="3" stroke-dasharray="5 3"/></svg>Cable de red</span>';
+  for (const [id, t] of [['addMesh', 'mesh'], ['addRep', 'rep'], ['addAp', 'ap']]) {
+    const q = EQUIPOS[t];
+    $(id).innerHTML = `${A.dibujo(q.d)}<span>+ ${q.n}<small>${q.corto}</small></span>`; $(id).title = q.exp;
+    $(id).onclick = () => { est.ext.push({ ...sitioLibre(), tipo: t }); pintar(); UD4.aviso(`${q.n} añadido: arrástralo por el plano`); };
+  }
+  document.querySelectorAll('[data-banda]').forEach(b => b.onclick = () => { est.banda = b.dataset.banda; pintar(); });
+  $('micro').onclick = () => { est.micro = !est.micro; pintar(); };
+  const sitioLibre = () => ({ x: 6.8 + est.ext.length * 0.9, y: 4.1 });
+  $('quitar').onclick = () => { est.ext = []; pintar(); };
+  $('reiniciar').onclick = () => { est.router = { ...ROUTER_INICIO }; pintar(); };
+  $('descargar').onclick = () => {
+    const a = document.createElement('a'); a.download = 'wifi-piso-marta.png'; a.href = cv.toDataURL('image/png'); a.click();
+  };
+
+  pintarRetos();
+  ponerModo(location.hash === '#libre' ? 'libre' : 'retos');
+})();
+</script>
+</body>
+</html>

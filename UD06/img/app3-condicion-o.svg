@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="695" height="128" viewBox="0 0 695 128" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Condición con o</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="695" height="128" rx="12" fill="#F5F5F5"/>
+<path d="M20.0 20.0 h-5 v10 h5 z" fill="#77AB41" stroke="#598030"/>
+<rect x="20.0" y="14.0" width="655.6" height="96" rx="5" fill="#77AB41" stroke="#598030"/>
+<text x="28.0" y="43.5" class="t"></text>
+<path d="M40.0 27.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="40.0" y="21.0" width="534.5" height="36" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="48.0" y="43.5" class="t">comparar textos</text>
+<path d="M181.5 31.0 h-5 v10 h5 z" fill="#439970" stroke="#327254"/>
+<rect x="181.5" y="25.0" width="238.0" height="28" rx="5" fill="#439970" stroke="#327254"/>
+<rect x="189.5" y="29.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="195.5" y="43.5" class="t">CampoRespuesta ▾</text>
+<text x="330.9" y="43.5" class="t">.</text>
+<rect x="345.0" y="29.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="351.0" y="43.5" class="t">Texto ▾</text>
+<text x="425.5" y="43.5" class="t">=</text>
+<path d="M445.6 33.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="445.6" y="27.0" width="116.9" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="451.6" y="43.5" class="t">“</text>
+<rect x="461.6" y="30.0" width="82.9" height="18" rx="4" fill="#FFFFFF"/>
+<text x="466.6" y="43.5" class="tc">cervantes</text>
+<text x="547.5" y="43.5" class="t">”</text>
+<text x="28.0" y="89.5" class="t">o</text>
+<path d="M48.1 73.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="48.1" y="67.0" width="615.5" height="36" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="56.1" y="89.5" class="t">comparar textos</text>
+<path d="M189.6 77.0 h-5 v10 h5 z" fill="#439970" stroke="#327254"/>
+<rect x="189.6" y="71.0" width="238.0" height="28" rx="5" fill="#439970" stroke="#327254"/>
+<rect x="197.6" y="75.0" width="135.4" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="203.6" y="89.5" class="t">CampoRespuesta ▾</text>
+<text x="339.0" y="89.5" class="t">.</text>
+<rect x="353.1" y="75.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#285B43" stroke-opacity="0.5"/>
+<text x="359.1" y="89.5" class="t">Texto ▾</text>
+<text x="433.6" y="89.5" class="t">=</text>
+<path d="M453.7 79.0 h-5 v10 h5 z" fill="#B32D5E" stroke="#862146"/>
+<rect x="453.7" y="73.0" width="197.9" height="24" rx="5" fill="#B32D5E" stroke="#862146"/>
+<text x="459.7" y="89.5" class="t">“</text>
+<rect x="469.7" y="76.0" width="163.9" height="18" rx="4" fill="#FFFFFF"/>
+<text x="474.7" y="89.5" class="tc">miguel de cervantes</text>
+<text x="636.6" y="89.5" class="t">”</text>
+</svg>

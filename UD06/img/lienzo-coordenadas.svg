@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Coordenadas del Lienzo: x hacia la derecha, y hacia abajo</title>
+<rect width="860" height="330" rx="14" fill="#FFFDF7"/>
+<rect x="60" y="40" width="300" height="220" fill="#FFFFFF" stroke="#546E7A" stroke-width="3"/>
+<path d="M60 40 h330" stroke="#1E88E5" stroke-width="3" marker-end="url(#fa)"/>
+<path d="M60 40 v250" stroke="#E53935" stroke-width="3" marker-end="url(#fr)"/>
+<defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E88E5"/></marker><marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E53935"/></marker></defs>
+<text x="400" y="45" font-size="18" font-weight="700" fill="#1E88E5" text-anchor="middle">x</text>
+<text x="60" y="312" font-size="18" font-weight="700" fill="#E53935" text-anchor="middle">y</text>
+<text x="48" y="34" font-size="13" font-weight="700" fill="#546E7A" text-anchor="end">(0, 0)</text>
+<path d="M60 160 H240 V40" stroke="#B0BEC5" stroke-dasharray="5 4" fill="none"/>
+<circle cx="240" cy="160" r="9" fill="#E65100"/>
+<text x="232" y="150" font-size="14" font-weight="700" fill="#E65100" text-anchor="end">x = 180, y = 120</text>
+<path d="M246 168 q14 18 24 28" stroke="#FFCCBC" stroke-width="16" stroke-linecap="round" fill="none"/>
+<text x="150" y="30" font-size="12" font-weight="400" fill="#1E88E5" text-anchor="middle">180 píxeles</text>
+<text x="52" y="105" font-size="12" font-weight="400" fill="#E53935" text-anchor="end">120</text>
+<text x="640" y="80" font-size="15" font-weight="400" fill="#263238" text-anchor="middle">Cuando tocas el Lienzo, el evento</text>
+<text x="640" y="102" font-size="15" font-weight="400" fill="#263238" text-anchor="middle">«Tocado» trae dos parámetros:</text>
+<text x="640" y="140" font-size="16" font-weight="700" fill="#1E88E5" text-anchor="middle">x: cuánto a la derecha</text>
+<text x="640" y="166" font-size="16" font-weight="700" fill="#E53935" text-anchor="middle">y: cuánto hacia abajo</text>
+<text x="640" y="210" font-size="15" font-weight="400" fill="#263238" text-anchor="middle">Se miden en píxeles desde</text>
+<text x="640" y="232" font-size="15" font-weight="400" fill="#263238" text-anchor="middle">la esquina de arriba a la izquierda</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Roboto, Helvetica, Arial, sans-serif">
+  <title>Ruta de apps de la unidad</title>
+  <rect width="900" height="330" rx="16" fill="#FFFDF7"/>
+  <text x="450" y="36" font-size="20" font-weight="700" fill="#263238" text-anchor="middle">Tu ruta: de un botón a un juego completo</text>
+  <path d="M90 170 C 200 120, 250 220, 360 170 S 540 120, 630 170 S 760 220, 820 170" fill="none" stroke="#FFCC80" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>
+
+  <g text-anchor="middle">
+    <circle cx="90" cy="170" r="46" fill="#FFF3E0" stroke="#FB8C00" stroke-width="3"/>
+    <text x="90" y="182" font-size="34">🗣️</text>
+    <text x="90" y="245" font-size="15" font-weight="700" fill="#263238">1. Botón que habla</text>
+    <text x="90" y="265" font-size="13" fill="#546E7A">Eventos</text>
+
+    <circle cx="270" cy="170" r="46" fill="#E3F2FD" stroke="#1E88E5" stroke-width="3"/>
+    <text x="270" y="182" font-size="34">🦜</text>
+    <text x="270" y="245" font-size="15" font-weight="700" fill="#263238">2. Loro políglota</text>
+    <text x="270" y="265" font-size="13" fill="#546E7A">Propiedades y voz</text>
+
+    <circle cx="450" cy="170" r="46" fill="#F3E5F5" stroke="#8E24AA" stroke-width="3"/>
+    <text x="450" y="182" font-size="34">❓</text>
+    <text x="450" y="245" font-size="15" font-weight="700" fill="#263238">3. Quiz: 1 pregunta</text>
+    <text x="450" y="265" font-size="13" fill="#546E7A">Condiciones (si...)</text>
+
+    <circle cx="630" cy="170" r="46" fill="#FFEBEE" stroke="#E53935" stroke-width="3"/>
+    <text x="630" y="182" font-size="34">❤️</text>
+    <text x="630" y="245" font-size="15" font-weight="700" fill="#263238">4. Puntos y vidas</text>
+    <text x="630" y="265" font-size="13" fill="#546E7A">Variables</text>
+
+    <circle cx="810" cy="170" r="46" fill="#E8F5E9" stroke="#43A047" stroke-width="3"/>
+    <text x="810" y="182" font-size="34">🏆</text>
+    <text x="810" y="245" font-size="15" font-weight="700" fill="#263238">5. Quiz completo</text>
+    <text x="810" y="265" font-size="13" fill="#546E7A">Listas</text>
+  </g>
+  <rect x="370" y="70" width="510" height="34" rx="17" fill="#F3E5F5" opacity="0.7"/>
+  <text x="630" y="93" font-size="14" font-weight="700" fill="#6A1B9A" text-anchor="middle">La misma app crece en cada sesión</text>
+  <text x="450" y="305" font-size="14" fill="#546E7A" text-anchor="middle">Al final, personalizas tu quiz con tu propio tema: es tu primera app «de verdad».</text>
+</svg>

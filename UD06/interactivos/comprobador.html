@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprobador de apps</title>
+<style>
+  :root {
+    --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A; --blanco: #FFFFFF;
+    --ok: #2E7D32; --ok-fondo: #E8F5E9; --mal: #C62828; --mal-fondo: #FFEBEE; --acento: #E65100;
+    --azul: #1E88E5; --rejilla: #CFD8DC; --cabecera: #ECEFF1; --estrella: #F9A825; --estrella-fondo: #FFFDE7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fondo: #1E1F24; --tarjeta: #2B2A22; --borde: #C68A00; --texto: #ECEFF1; --suave: #B0BEC5; --blanco: #26272D;
+      --ok: #81C784; --ok-fondo: #1F3322; --mal: #EF9A9A; --mal-fondo: #3A2226; --acento: #FFB74D;
+      --azul: #64B5F6; --rejilla: #3C4148; --cabecera: #33373D; --estrella: #FFD54F; --estrella-fondo: #2F2C1E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --fondo: #1E1F24; --tarjeta: #2B2A22; --borde: #C68A00; --texto: #ECEFF1; --suave: #B0BEC5; --blanco: #26272D;
+    --ok: #81C784; --ok-fondo: #1F3322; --mal: #EF9A9A; --mal-fondo: #3A2226; --acento: #FFB74D;
+    --azul: #64B5F6; --rejilla: #3C4148; --cabecera: #33373D; --estrella: #FFD54F; --estrella-fondo: #2F2C1E;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 920px; margin: 0 auto; padding: 14px 16px 24px; }
+  h1 { font-size: 21px; margin: 0 0 4px; }
+  .sub { color: var(--suave); margin: 0 0 12px; font-size: 15px; }
+  label.reto { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-weight: 700; margin-bottom: 10px; }
+  select { font: inherit; padding: 6px 10px; border: 2px solid var(--borde); border-radius: 10px; background: var(--blanco); color: var(--texto); max-width: 100%; }
+  .suelta { display: block; border: 3px dashed var(--borde); border-radius: 16px; background: var(--blanco); padding: 22px 14px; text-align: center; cursor: pointer; font-size: 17px; }
+  .suelta.encima { background: var(--tarjeta); border-color: var(--acento); }
+  .suelta b { color: var(--acento); }
+  .suelta small { display: block; color: var(--suave); margin-top: 6px; font-size: 13px; }
+  .suelta input { display: none; }
+  .resultado { margin-top: 14px; }
+  .cabecera { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cabecera .archivo { font-weight: 700; word-break: break-all; }
+  .cuenta { font-size: 22px; font-weight: 800; color: var(--acento); white-space: nowrap; }
+  .cuenta.todo { color: var(--ok); }
+  .barra { height: 12px; background: var(--cabecera); border-radius: 999px; overflow: hidden; margin: 6px 0 12px; }
+  .barra div { height: 100%; background: var(--ok); width: 0; transition: width .4s; }
+  ul.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  ul.lista li { background: var(--blanco); border: 2px solid var(--rejilla); border-radius: 12px; padding: 9px 12px 9px 44px; position: relative; line-height: 1.4; }
+  ul.lista li::before { position: absolute; left: 12px; top: 7px; font-size: 20px; font-weight: 800; }
+  ul.lista li.ok { border-color: var(--ok); background: var(--ok-fondo); }
+  ul.lista li.ok::before { content: "✔"; color: var(--ok); }
+  ul.lista li.mal { border-color: var(--mal); background: var(--mal-fondo); }
+  ul.lista li.mal::before { content: "✘"; color: var(--mal); }
+  ul.lista.extra li.mal { border-color: var(--rejilla); background: var(--blanco); }
+  ul.lista.extra li.mal::before { content: "☆"; color: var(--suave); }
+  ul.lista.extra li.ok { border-color: var(--estrella); background: var(--estrella-fondo); }
+  ul.lista.extra li.ok::before { content: "★"; color: var(--estrella); }
+  ul.lista .pista { display: block; font-size: 14px; color: var(--suave); margin-top: 3px; }
+  ul.lista li.ok .pista { display: none; }
+  h2.extras { font-size: 16px; margin: 16px 0 8px; color: var(--suave); }
+  .aviso { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--tarjeta); border: 2px solid var(--borde); line-height: 1.45; }
+  .aviso.mal { background: var(--mal-fondo); border-color: var(--mal); }
+  .aviso.ok { background: var(--ok-fondo); border-color: var(--ok); font-weight: 700; }
+  details.esquema { margin-top: 14px; background: var(--blanco); border: 2px solid var(--rejilla); border-radius: 12px; padding: 8px 12px; }
+  details.esquema summary { cursor: pointer; font-weight: 700; }
+  .esq { font-size: 14px; margin-top: 8px; }
+  .esq div { padding: 2px 0; display: flex; gap: 8px; align-items: baseline; }
+  .esq .pant { display: block; margin: 8px 0 4px; color: var(--acento); }
+  .esq .est { flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 6px; background: var(--cabecera); color: var(--suave); min-width: 120px; text-align: center; }
+  .esq .ev .est { background: #B18E35; color: #fff; }
+  .esq .va .est { background: #D05F2D; color: #fff; }
+  .esq .pr .est { background: #7C5385; color: #fff; }
+  .esq .txt { overflow-wrap: anywhere; }
+  .ico { vertical-align: middle; }
+  .privado { color: var(--suave); font-size: 13px; margin-top: 14px; }
+  @media (max-width: 520px) { .esq .est { min-width: 90px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Comprobador de apps</h1>
+  <p class="sub">Abre aquí tu proyecto de App Inventor (<code>.aia</code>) y comprueba si el reto de la sesión está bien hecho.</p>
+
+  <label class="reto">Reto: <select id="reto"></select></label>
+
+  <label class="suelta" id="suelta">
+    <input type="file" id="archivo" accept=".aia">
+    <svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="#fff" stroke="#E65100" stroke-width="2"/><path d="M10 18.5h4" stroke="#E65100" stroke-width="2" stroke-linecap="round"/><path d="M9 7h6M9 10h6M9 13h4" stroke="#1E88E5" stroke-width="1.8" stroke-linecap="round"/></svg> <b>Arrastra aquí tu proyecto .aia</b> o pulsa para elegirlo
+    <small>En App Inventor: Proyectos → Exportar a mi ordenador el proyecto (.aia) seleccionado.</small>
+  </label>
+
+  <div class="resultado" id="resultado"></div>
+
+  <p class="privado"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="#546E7A"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#546E7A" stroke-width="2"/></svg> Tu proyecto no sale de tu ordenador: el comprobador lo lee aquí mismo, en el navegador, y no lo envía a ningún sitio.</p>
+</div>
+
+<script src="comprobador.js"></script>
+</body>
+</html>

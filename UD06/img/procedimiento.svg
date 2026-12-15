@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310" viewBox="0 0 860 310" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Un procedimiento agrupa bloques que se repiten y se usa con llamar</title>
+<rect width="860" height="310" rx="14" fill="#FFFDF7"/>
+<text x="200" y="30" font-size="15" font-weight="700" fill="#E53935" text-anchor="middle">Sin procedimiento: bloques repetidos</text>
+<rect x="30" y="50" width="340" height="34" rx="6" fill="#B18E35"/><text x="42" y="72.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">cuando BotónTirar.Clic (sale un 1)</text>
+<rect x="50" y="86" width="300" height="26" rx="6" fill="#D05F2D"/><text x="62" y="104.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">cambiar el turno</text>
+<rect x="50" y="114" width="300" height="26" rx="6" fill="#266643"/><text x="62" y="132.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">escribir las etiquetas</text>
+<rect x="30" y="160" width="340" height="34" rx="6" fill="#B18E35"/><text x="42" y="182.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">cuando BotónPlantarse.Clic</text>
+<rect x="50" y="196" width="300" height="26" rx="6" fill="#D05F2D"/><text x="62" y="214.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">cambiar el turno</text>
+<rect x="50" y="224" width="300" height="26" rx="6" fill="#266643"/><text x="62" y="242.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">escribir las etiquetas</text>
+<text x="640" y="30" font-size="15" font-weight="700" fill="#43A047" text-anchor="middle">Con procedimiento: se define una vez</text>
+<rect x="470" y="50" width="340" height="34" rx="6" fill="#7C5385"/><text x="482" y="72.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">como procedimiento cambiarTurno</text>
+<rect x="490" y="86" width="300" height="26" rx="6" fill="#D05F2D"/><text x="502" y="104.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">cambiar el turno</text>
+<rect x="490" y="114" width="300" height="26" rx="6" fill="#266643"/><text x="502" y="132.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">escribir las etiquetas</text>
+<rect x="470" y="160" width="340" height="34" rx="6" fill="#B18E35"/><text x="482" y="182.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">cuando BotónTirar.Clic</text>
+<rect x="490" y="196" width="200" height="26" rx="6" fill="#7C5385"/><text x="502" y="214.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">llamar cambiarTurno</text>
+<rect x="470" y="236" width="340" height="34" rx="6" fill="#B18E35"/><text x="482" y="258.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">cuando BotónPlantarse.Clic</text>
+<rect x="490" y="272" width="200" height="26" rx="6" fill="#7C5385"/><text x="502" y="290.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">llamar cambiarTurno</text>
+<path d="M440 40 v260" stroke="#CFD8DC" stroke-width="2" stroke-dasharray="6 5"/>
+</svg>

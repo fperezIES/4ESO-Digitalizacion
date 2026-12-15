@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1035" height="176" viewBox="0 0 1035 176" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Mostrar la primera pregunta al abrir la app</title>
+<style>.t{font-size:13px;font-weight:700;fill:#FFFFFF} .tc{font-size:13px;font-weight:700;fill:#263238}</style>
+<rect width="1035" height="176" rx="12" fill="#F5F5F5"/>
+<g stroke="#846A27" stroke-width="1.2">
+<rect x="14" y="14" width="1001.7" height="144.0" rx="14" fill="none"/>
+</g>
+<rect x="14" y="14.0" width="1001.7" height="30.5" fill="#B18E35"/>
+<rect x="14" y="44.0" width="82.8" height="98.5" fill="#B18E35"/>
+<rect x="14" y="142.0" width="1001.7" height="16.5" fill="#B18E35"/>
+<rect x="14" y="14" width="1001.7" height="144.0" rx="14" fill="none" stroke="#846A27" stroke-width="1.2"/>
+<text x="22.0" y="33.5" class="t">cuando</text>
+<rect x="76.6" y="19.0" width="94.9" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#6A551F" stroke-opacity="0.5"/>
+<text x="82.6" y="33.5" class="t">Pantalla1 ▾</text>
+<text x="177.5" y="33.5" class="t">.Inicializar</text>
+<text x="22" y="61.0" class="t">ejecutar</text>
+<rect x="96.8" y="44.0" width="918.9" height="98.0" fill="#FFFFFF"/>
+<path d="M96.8 44.0 v98.0" stroke="#846A27" stroke-width="1.2"/>
+<path d="M98.8 50 q0 -4 4 -4 h10 l4 5 h12 l4 -5 h874.8999999999999 q4 0 4 4 v86 q0 4 -4 4 h-874.8999999999999 l-4 5 h-12 l-4 -5 h-10 q-4 0 -4 -4 z" fill="#266643" stroke="#1C4C32" stroke-width="1.2"/>
+<text x="106.8" y="97.5" class="t">poner</text>
+<rect x="153.3" y="83.0" width="151.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="159.3" y="97.5" class="t">EtiquetaPregunta ▾</text>
+<text x="310.9" y="97.5" class="t">.</text>
+<rect x="325.0" y="83.0" width="62.5" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#163D28" stroke-opacity="0.5"/>
+<text x="331.0" y="97.5" class="t">Texto ▾</text>
+<text x="393.5" y="97.5" class="t">como</text>
+<path d="M437.9 59.0 h-5 v10 h5 z" fill="#49A6D4" stroke="#367C9F"/>
+<rect x="437.9" y="53.0" width="555.8" height="80" rx="5" fill="#49A6D4" stroke="#367C9F"/>
+<text x="445.9" y="78.5" class="t">seleccionar elemento de la lista</text>
+<text x="711.1" y="78.5" class="t">lista</text>
+<path d="M763.6 66.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="763.6" y="60.0" width="218.1" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="771.6" y="78.5" class="t">tomar</text>
+<rect x="818.1" y="64.0" width="151.6" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="824.1" y="78.5" class="t">global preguntas ▾</text>
+<text x="499.9" y="116.5" class="t">índice</text>
+<path d="M560.5 104.0 h-5 v10 h5 z" fill="#D05F2D" stroke="#9C4721"/>
+<rect x="560.5" y="98.0" width="193.8" height="28" rx="5" fill="#D05F2D" stroke="#9C4721"/>
+<text x="568.5" y="116.5" class="t">tomar</text>
+<rect x="615.0" y="102.0" width="127.3" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#7C391B" stroke-opacity="0.5"/>
+<text x="621.0" y="116.5" class="t">global número ▾</text>
+</svg>

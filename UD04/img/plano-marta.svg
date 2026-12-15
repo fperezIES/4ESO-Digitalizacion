@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="609" viewBox="0 0 792 609" font-family="Roboto, Helvetica, Arial, sans-serif">
+<title>Plano del piso de Marta</title>
+<rect width="792" height="609" fill="#FFFFFF"/>
+<rect x="24.0" y="24.0" width="217.0" height="217.0" fill="#FFF8E1"/>
+<rect x="241.0" y="24.0" width="124.0" height="217.0" fill="#E0F7FA"/>
+<rect x="365.0" y="24.0" width="186.0" height="217.0" fill="#FFF8E1"/>
+<rect x="551.0" y="24.0" width="217.0" height="217.0" fill="#FFF8E1"/>
+<rect x="24.0" y="241.0" width="744.0" height="74.4" fill="#F5F5F5"/>
+<rect x="24.0" y="315.4" width="155.0" height="173.6" fill="#F5F5F5"/>
+<rect x="179.0" y="315.4" width="217.0" height="173.6" fill="#FFF3E0"/>
+<rect x="396.0" y="315.4" width="372.0" height="173.6" fill="#F1F8E9"/>
+<rect x="228.6" y="228.6" width="24.8" height="24.8" rx="3" fill="#455A64" stroke="#455A64" stroke-width="1"/>
+<rect x="538.6" y="228.6" width="24.8" height="24.8" rx="3" fill="#455A64" stroke="#455A64" stroke-width="1"/>
+<rect x="383.6" y="303.0" width="24.8" height="24.8" rx="3" fill="#455A64" stroke="#455A64" stroke-width="1"/>
+<rect x="166.6" y="464.2" width="24.8" height="24.8" rx="3" fill="#455A64" stroke="#455A64" stroke-width="1"/>
+<rect x="619.2" y="464.2" width="24.8" height="24.8" rx="3" fill="#455A64" stroke="#455A64" stroke-width="1"/>
+<rect x="253.4" y="33.3" width="99.2" height="43.4" rx="3" fill="#B2EBF2" stroke="#455A64" stroke-width="1"/>
+<rect x="185.2" y="433.2" width="43.4" height="46.5" rx="3" fill="#B0BEC5" stroke="#455A64" stroke-width="1"/>
+<rect x="272.0" y="442.5" width="80.6" height="37.2" rx="3" fill="#90A4AE" stroke="#455A64" stroke-width="1"/>
+<rect x="355.7" y="442.5" width="34.1" height="27.9" rx="3" fill="#78909C" stroke="#455A64" stroke-width="1"/>
+<rect x="405.3" y="334.0" width="62.0" height="24.8" rx="3" fill="#81D4FA" stroke="#455A64" stroke-width="1"/>
+<line x1="24.0" y1="24.0" x2="768.0" y2="24.0" stroke="#37474F" stroke-width="13.6" stroke-linecap="square"/>
+<line x1="768.0" y1="24.0" x2="768.0" y2="489.0" stroke="#37474F" stroke-width="13.6" stroke-linecap="square"/>
+<line x1="768.0" y1="489.0" x2="24.0" y2="489.0" stroke="#37474F" stroke-width="13.6" stroke-linecap="square"/>
+<line x1="24.0" y1="489.0" x2="24.0" y2="24.0" stroke="#37474F" stroke-width="13.6" stroke-linecap="square"/>
+<line x1="24.0" y1="241.0" x2="98.4" y2="241.0" stroke="#5D4037" stroke-width="12.4" stroke-linecap="square"/>
+<line x1="98.4" y1="241.0" x2="148.0" y2="241.0" stroke="#BCAAA4" stroke-width="3.7" stroke-linecap="square" stroke-dasharray="6 4"/>
+<line x1="148.0" y1="241.0" x2="272.0" y2="241.0" stroke="#5D4037" stroke-width="12.4" stroke-linecap="square"/>
+<line x1="272.0" y1="241.0" x2="321.6" y2="241.0" stroke="#BCAAA4" stroke-width="3.7" stroke-linecap="square" stroke-dasharray="6 4"/>
+<line x1="321.6" y1="241.0" x2="420.8" y2="241.0" stroke="#5D4037" stroke-width="12.4" stroke-linecap="square"/>
+<line x1="420.8" y1="241.0" x2="470.4" y2="241.0" stroke="#BCAAA4" stroke-width="3.7" stroke-linecap="square" stroke-dasharray="6 4"/>
+<line x1="470.4" y1="241.0" x2="631.6" y2="241.0" stroke="#5D4037" stroke-width="12.4" stroke-linecap="square"/>
+<line x1="631.6" y1="241.0" x2="681.2" y2="241.0" stroke="#BCAAA4" stroke-width="3.7" stroke-linecap="square" stroke-dasharray="6 4"/>
+<line x1="681.2" y1="241.0" x2="768.0" y2="241.0" stroke="#5D4037" stroke-width="12.4" stroke-linecap="square"/>
+<line x1="241.0" y1="24.0" x2="241.0" y2="241.0" stroke="#4DB6AC" stroke-width="7.4" stroke-linecap="square"/>
+<line x1="365.0" y1="24.0" x2="365.0" y2="241.0" stroke="#4DB6AC" stroke-width="7.4" stroke-linecap="square"/>
+<line x1="551.0" y1="24.0" x2="551.0" y2="241.0" stroke="#8D6E63" stroke-width="6.2" stroke-linecap="square"/>
+<line x1="179.0" y1="315.4" x2="179.0" y2="489.0" stroke="#8D6E63" stroke-width="6.2" stroke-linecap="square"/>
+<line x1="179.0" y1="315.4" x2="210.0" y2="315.4" stroke="#8D6E63" stroke-width="6.2" stroke-linecap="square"/>
+<line x1="210.0" y1="315.4" x2="259.6" y2="315.4" stroke="#BCAAA4" stroke-width="3.7" stroke-linecap="square" stroke-dasharray="6 4"/>
+<line x1="259.6" y1="315.4" x2="396.0" y2="315.4" stroke="#8D6E63" stroke-width="6.2" stroke-linecap="square"/>
+<line x1="396.0" y1="315.4" x2="396.0" y2="489.0" stroke="#8D6E63" stroke-width="6.2" stroke-linecap="square"/>
+<line x1="396.0" y1="315.4" x2="458.0" y2="315.4" stroke="#8D6E63" stroke-width="6.2" stroke-linecap="square"/>
+<line x1="458.0" y1="315.4" x2="557.2" y2="315.4" stroke="#BCAAA4" stroke-width="3.7" stroke-linecap="square" stroke-dasharray="6 4"/>
+<line x1="247.2" y1="185.2" x2="247.2" y2="228.6" stroke="#90CAF9" stroke-width="4.3" stroke-linecap="square"/>
+<text x="132.5" y="123.2" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Dormitorio de Elena</text>
+<text x="303.0" y="160.4" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Baño</text>
+<text x="458.0" y="123.2" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Dormitorio de Marta</text>
+<text x="659.5" y="123.2" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Dormitorio de Leo</text>
+<text x="445.6" y="278.2" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Pasillo</text>
+<text x="101.5" y="371.2" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Recibidor</text>
+<text x="287.5" y="371.2" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Cocina</text>
+<text x="582.0" y="402.2" font-size="14" font-weight="700" fill="#546E7A" text-anchor="middle">Salón</text>
+<rect x="31.5" y="276.4" width="16" height="16" rx="3" fill="#43A047" stroke="#1B5E20" stroke-width="2"/>
+<g transform="translate(51.5 267.0) scale(0.440)"><line x1="24" y1="34" x2="16" y2="4" stroke="#78909C" stroke-width="5" stroke-linecap="round"/> <line x1="76" y1="34" x2="84" y2="4" stroke="#78909C" stroke-width="5" stroke-linecap="round"/> <path d="M12 30 H88 L96 40 H4 Z" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.5" stroke-linejoin="round"/> <rect x="4" y="40" width="92" height="20" rx="3" fill="#FFFFFF" stroke="#90A4AE" stroke-width="1.5"/> <g fill="#43A047"><circle cx="16" cy="50" r="2.4"/><circle cx="27" cy="50" r="2.4"/><circle cx="38" cy="50" r="2.4"/><circle cx="49" cy="50" r="2.4"/><circle cx="60" cy="50" r="2.4"/></g> <circle cx="71" cy="50" r="2.4" fill="#CFD8DC"/><circle cx="82" cy="50" r="2.4" fill="#43A047"/> <rect x="12" y="60" width="10" height="4" fill="#B0BEC5"/><rect x="78" y="60" width="10" height="4" fill="#B0BEC5"/></g>
+<text x="51.5" y="312.4" font-size="12.5" fill="#1B5E20" font-weight="700">Roseta óptica y router</text>
+<line x1="24.0" y1="408.4" x2="24.0" y2="464.2" stroke="#FFFFFF" stroke-width="10"/>
+<text x="32" y="440.3" font-size="11.5" fill="#546E7A">Entrada</text>
+<circle cx="55.0" cy="55.0" r="17" fill="#FFFFFF" stroke="#E65100" stroke-width="2.5"/>
+<g transform="translate(42.0 45.9) scale(0.260)"><rect x="20" y="10" width="60" height="40" rx="3" fill="#37474F"/><rect x="24" y="14" width="52" height="32" fill="#81D4FA"/> <path d="M10 52 H90 L96 61 H4 Z" fill="#B0BEC5" stroke="#78909C" stroke-width="1.5" stroke-linejoin="round"/><rect x="42" y="54" width="16" height="3" rx="1" fill="#90A4AE"/></g>
+<circle cx="507.6" cy="67.4" r="17" fill="#FFFFFF" stroke="#E65100" stroke-width="2.5"/>
+<g transform="translate(494.6 58.3) scale(0.260)"><rect x="20" y="10" width="60" height="40" rx="3" fill="#37474F"/><rect x="24" y="14" width="52" height="32" fill="#81D4FA"/> <path d="M10 52 H90 L96 61 H4 Z" fill="#B0BEC5" stroke="#78909C" stroke-width="1.5" stroke-linejoin="round"/><rect x="42" y="54" width="16" height="3" rx="1" fill="#90A4AE"/></g>
+<circle cx="730.8" cy="61.2" r="17" fill="#FFFFFF" stroke="#E65100" stroke-width="2.5"/>
+<g transform="translate(717.8 52.1) scale(0.260)"><path d="M22 20 Q50 13 78 20 Q95 24 95 47 Q95 62 84 62 Q76 62 70 50 H30 Q24 62 16 62 Q5 62 5 47 Q5 24 22 20 Z" fill="#37474F" stroke="#263238" stroke-width="2"/> <rect x="15" y="31" width="17" height="5.5" rx="1" fill="#90A4AE"/><rect x="20.75" y="25.25" width="5.5" height="17" rx="1" fill="#90A4AE"/> <circle cx="74" cy="27" r="3.6" fill="#EF5350"/><circle cx="82" cy="34" r="3.6" fill="#42A5F5"/><circle cx="66" cy="34" r="3.6" fill="#FFCA28"/><circle cx="74" cy="41" r="3.6" fill="#66BB6A"/> <circle cx="39" cy="44" r="5.5" fill="#263238" stroke="#607D8B" stroke-width="1.5"/><circle cx="61" cy="44" r="5.5" fill="#263238" stroke="#607D8B" stroke-width="1.5"/></g>
+<circle cx="743.2" cy="451.8" r="17" fill="#FFFFFF" stroke="#E65100" stroke-width="2.5"/>
+<g transform="translate(730.2 442.7) scale(0.260)"><rect x="10" y="6" width="80" height="48" rx="3" fill="#212121"/> <rect x="14" y="10" width="72" height="40" fill="#4FC3F7"/> <path d="M14 50 L36 28 L50 40 L62 30 L86 50 Z" fill="#2E7D32"/><circle cx="72" cy="20" r="5" fill="#FFF176"/> <rect x="44" y="54" width="12" height="5" fill="#424242"/><rect x="30" y="59" width="40" height="4" rx="2" fill="#424242"/></g>
+<circle cx="309.2" cy="408.4" r="17" fill="#FFFFFF" stroke="#E65100" stroke-width="2.5"/>
+<g transform="translate(296.2 399.3) scale(0.260)"><rect x="35" y="4" width="30" height="62" rx="5" fill="#263238"/><rect x="38" y="10" width="24" height="48" rx="1" fill="#81D4FA"/> <rect x="45" y="6" width="10" height="2" rx="1" fill="#455A64"/><circle cx="50" cy="62" r="1.8" fill="#90A4AE"/></g>
+<circle cx="45.7" cy="464.2" r="17" fill="#FFFFFF" stroke="#E65100" stroke-width="2.5"/>
+<g transform="translate(32.7 455.1) scale(0.260)"><path d="M26 46 V60 H12" stroke="#90A4AE" stroke-width="4" fill="none" stroke-linecap="round"/> <rect x="14" y="24" width="56" height="24" rx="9" fill="#FAFAFA" stroke="#90A4AE" stroke-width="2"/> <path d="M18 24 Q42 16 74 22" stroke="#CFD8DC" stroke-width="4" fill="none" stroke-linecap="round"/> <circle cx="68" cy="36" r="10" fill="#263238"/><circle cx="68" cy="36" r="4.5" fill="#42A5F5"/><circle cx="66" cy="34" r="1.5" fill="#E3F2FD"/> <circle cx="24" cy="36" r="2" fill="#EF5350"/></g>
+<rect x="24" y="520" width="22" height="12" rx="2" fill="#5D4037"/>
+<text x="54" y="531" font-size="13" fill="#263238">Muro de carga</text>
+<rect x="214" y="520" width="22" height="12" rx="2" fill="#8D6E63"/>
+<text x="244" y="531" font-size="13" fill="#263238">Tabique</text>
+<rect x="404" y="520" width="22" height="12" rx="2" fill="#4DB6AC"/>
+<text x="434" y="531" font-size="13" fill="#263238">Tabique con azulejos</text>
+<rect x="594" y="520" width="22" height="12" rx="2" fill="#BCAAA4"/>
+<text x="624" y="531" font-size="13" fill="#263238">Puerta</text>
+<rect x="24" y="546" width="22" height="12" rx="2" fill="#455A64"/>
+<text x="54" y="557" font-size="13" fill="#263238">Pilar de hormigón</text>
+<rect x="214" y="546" width="22" height="12" rx="2" fill="#B0BEC5"/>
+<text x="244" y="557" font-size="13" fill="#263238">Electrodomésticos</text>
+<rect x="404" y="546" width="22" height="12" rx="2" fill="#81D4FA"/>
+<text x="434" y="557" font-size="13" fill="#263238">Agua (pecera, bañera)</text>
+<rect x="594" y="546" width="22" height="12" rx="2" fill="#90CAF9"/>
+<text x="624" y="557" font-size="13" fill="#263238">Espejo</text>
+<g transform="translate(24.0 578.2) scale(0.280)"><rect x="20" y="10" width="60" height="40" rx="3" fill="#37474F"/><rect x="24" y="14" width="52" height="32" fill="#81D4FA"/> <path d="M10 52 H90 L96 61 H4 Z" fill="#B0BEC5" stroke="#78909C" stroke-width="1.5" stroke-linejoin="round"/><rect x="42" y="54" width="16" height="3" rx="1" fill="#90A4AE"/></g>
+<text x="56" y="593" font-size="13" fill="#263238">Portátiles</text>
+<g transform="translate(134.0 578.2) scale(0.280)"><path d="M22 20 Q50 13 78 20 Q95 24 95 47 Q95 62 84 62 Q76 62 70 50 H30 Q24 62 16 62 Q5 62 5 47 Q5 24 22 20 Z" fill="#37474F" stroke="#263238" stroke-width="2"/> <rect x="15" y="31" width="17" height="5.5" rx="1" fill="#90A4AE"/><rect x="20.75" y="25.25" width="5.5" height="17" rx="1" fill="#90A4AE"/> <circle cx="74" cy="27" r="3.6" fill="#EF5350"/><circle cx="82" cy="34" r="3.6" fill="#42A5F5"/><circle cx="66" cy="34" r="3.6" fill="#FFCA28"/><circle cx="74" cy="41" r="3.6" fill="#66BB6A"/> <circle cx="39" cy="44" r="5.5" fill="#263238" stroke="#607D8B" stroke-width="1.5"/><circle cx="61" cy="44" r="5.5" fill="#263238" stroke="#607D8B" stroke-width="1.5"/></g>
+<text x="166" y="593" font-size="13" fill="#263238">Consola</text>
+<g transform="translate(244.0 578.2) scale(0.280)"><rect x="10" y="6" width="80" height="48" rx="3" fill="#212121"/> <rect x="14" y="10" width="72" height="40" fill="#4FC3F7"/> <path d="M14 50 L36 28 L50 40 L62 30 L86 50 Z" fill="#2E7D32"/><circle cx="72" cy="20" r="5" fill="#FFF176"/> <rect x="44" y="54" width="12" height="5" fill="#424242"/><rect x="30" y="59" width="40" height="4" rx="2" fill="#424242"/></g>
+<text x="276" y="593" font-size="13" fill="#263238">Tele</text>
+<g transform="translate(354.0 578.2) scale(0.280)"><rect x="35" y="4" width="30" height="62" rx="5" fill="#263238"/><rect x="38" y="10" width="24" height="48" rx="1" fill="#81D4FA"/> <rect x="45" y="6" width="10" height="2" rx="1" fill="#455A64"/><circle cx="50" cy="62" r="1.8" fill="#90A4AE"/></g>
+<text x="386" y="593" font-size="13" fill="#263238">Móvil</text>
+<g transform="translate(464.0 578.2) scale(0.280)"><path d="M26 46 V60 H12" stroke="#90A4AE" stroke-width="4" fill="none" stroke-linecap="round"/> <rect x="14" y="24" width="56" height="24" rx="9" fill="#FAFAFA" stroke="#90A4AE" stroke-width="2"/> <path d="M18 24 Q42 16 74 22" stroke="#CFD8DC" stroke-width="4" fill="none" stroke-linecap="round"/> <circle cx="68" cy="36" r="10" fill="#263238"/><circle cx="68" cy="36" r="4.5" fill="#42A5F5"/><circle cx="66" cy="34" r="1.5" fill="#E3F2FD"/> <circle cx="24" cy="36" r="2" fill="#EF5350"/></g>
+<text x="496" y="593" font-size="13" fill="#263238">Cámara</text>
+<text x="584" y="593" font-size="13" fill="#546E7A">Piso: 12 × 7,5 m</text>
+<line x1="706" y1="589" x2="768" y2="589" stroke="#263238" stroke-width="3"/>
+<line x1="706" y1="583" x2="706" y2="595" stroke="#263238" stroke-width="2"/><line x1="768" y1="583" x2="768" y2="595" stroke="#263238" stroke-width="2"/>
+<text x="737" y="579" font-size="12" text-anchor="middle" fill="#263238">1 m</text>
+</svg>

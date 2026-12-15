@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rompe la red</title>
+<style>
+  :root { --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A; --ok: #2E7D32; --mal: #C62828; --acento: #E65100; --azul: #1E88E5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 1080px; margin: 0 auto; padding: 10px 14px 18px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .pestanas { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  button { font: inherit; cursor: pointer; border: 2px solid #90A4AE; background: #fff; border-radius: 10px; padding: 6px 11px; font-weight: 700; color: var(--texto); font-size: 14px; }
+  button[aria-pressed="true"], .pestanas button.activa { background: var(--acento); border-color: var(--acento); color: #fff; }
+  button.hecho::after { content: " ✔"; color: var(--ok); }
+  button.activa.hecho::after, button[aria-pressed="true"].hecho::after { color: #fff; }
+  .oculto { display: none !important; }
+  .bloque { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 10px 12px; }
+  .txt { font-size: 14.5px; line-height: 1.45; }
+  .estado { font-weight: 700; margin-top: 6px; } .estado.ok { color: var(--ok); } .estado.no { color: var(--mal); }
+  /* historia */
+  .linea { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+  .hueco { min-height: 108px; border: 2px dashed #B0BEC5; border-radius: 10px; padding: 4px; display: flex; flex-direction: column; align-items: stretch; background: #fff; }
+  .hueco .anio { font-weight: 700; color: var(--acento); text-align: center; font-size: 15px; margin-bottom: 4px; }
+  .hueco.bien { border-color: var(--ok); border-style: solid; background: #E8F5E9; } .hueco.malh { border-color: var(--mal); border-style: solid; background: #FFEBEE; }
+  .hueco.sobre { border-color: var(--azul); background: #E3F2FD; }
+  .carta { background: #fff; border: 2px solid #90A4AE; border-radius: 9px; padding: 5px 7px; font-size: 13px; line-height: 1.3; cursor: grab; user-select: none; touch-action: none; }
+  .carta b { display: block; font-size: 13.5px; }
+  .carta .ic svg { display: block; width: 72px; height: 50px; margin: 2px auto 4px; overflow: visible; }
+  .hueco .carta .ic svg { width: 56px; height: 39px; }
+  .carta.elegida { outline: 3px solid var(--azul); }
+  .mazo { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; padding: 6px; border-radius: 10px; background: #FAFAFA; border: 1px solid #ECEFF1; }
+  .mazo .carta { flex: 0 1 190px; }
+  @media (max-width: 760px) { .linea { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* red */
+  .red { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, 1fr); gap: 12px; align-items: start; }
+  @media (max-width: 800px) { .red { grid-template-columns: 1fr; } }
+  #grafo { width: 100%; height: auto; background: #fff; border: 2px solid #ECEFF1; border-radius: 12px; touch-action: manipulation; }
+  .n { cursor: pointer; }
+  .fila { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  #cert:empty { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Rompe la red</h1>
+  <div class="pestanas">
+    <button data-tab="historia" class="activa">Historia</button>
+    <button data-tab="red">Rompe la red</button>
+  </div>
+
+  <section id="historia">
+    <div class="bloque txt">Arrastra cada hito a su año (o haz clic en una tarjeta y después en un hueco). Cuando los tengas todos, pulsa <b>Comprobar</b>.</div>
+    <div class="linea" id="linea"></div>
+    <div class="mazo" id="mazo"></div>
+    <div class="fila"><button id="hComprobar">Comprobar</button><button id="hReiniciar">Empezar de nuevo</button></div>
+    <div class="estado" id="hEstado"></div>
+  </section>
+
+  <section id="red" class="oculto">
+    <div class="red">
+      <div>
+        <svg id="grafo" viewBox="0 0 640 400" aria-label="Red de nodos"></svg>
+      </div>
+      <div class="bloque">
+        <div class="pestanas" id="retos"></div>
+        <div class="txt" id="retoTxt"></div>
+        <div class="fila">
+          <button id="enviar">✉️ Enviar mensaje de A a B</button>
+          <button id="reparar">🔧 Reparar todo</button>
+        </div>
+        <div class="estado" id="rEstado"></div>
+      </div>
+    </div>
+  </section>
+  <div id="cert" class="bloque" style="margin-top:12px"></div>
+</div>
+<script src="comun.js"></script>
+<script src="aparatos.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id), A = window.APARATOS;
+  const hechos = new Set(UD4.leer('red-hechos', []));
+  function superar(k) { if (!hechos.has(k)) { hechos.add(k); UD4.guardar('red-hechos', [...hechos]); pintarRetos(); certificado(); } }
+  function certificado() {
+    const pest = document.querySelector('[data-tab="historia"]'); pest.classList.toggle('hecho', hechos.has('historia'));
+    document.querySelector('[data-tab="red"]').classList.toggle('hecho', ['r1', 'r2', 'r3'].every(k => hechos.has(k)));
+    if (['historia', 'r1', 'r2', 'r3'].every(k => hechos.has(k)) && !$('cert').dataset.hecho) {
+      $('cert').dataset.hecho = '1';
+      UD4.certificado($('cert'), 'Rompe la red (historia de Internet y redes distribuidas)', 'Historia ordenada y 3 retos superados');
+    }
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('activa', x === b));
+    $('historia').classList.toggle('oculto', b.dataset.tab !== 'historia');
+    $('red').classList.toggle('oculto', b.dataset.tab !== 'red');
+  });
+
+  // ================================================================ HISTORIA
+  const HITOS = [
+    [1957, 'Sputnik', 'La URSS lanza el primer satélite. Estados Unidos se asusta.', 'sputnik'],
+    [1958, 'Nace ARPA', 'Agencia del Ministerio de Defensa para investigar.', 'pentagono'],
+    [1964, 'Paquetes', 'Paul Baran propone una red distribuida y mensajes en paquetes.', 'paquetes'],
+    [1969, 'ARPANET', '4 universidades conectadas. Primer mensaje: «LO».', 'arpanet'],
+    [1971, 'Correo con @', 'Primer correo electrónico entre ordenadores.', 'correo'],
+    [1983, 'TCP/IP', 'El «idioma» común: nace Internet tal como la conocemos.', 'internet'],
+    [1991, 'La web', 'Tim Berners-Lee publica páginas con enlaces desde el CERN.', 'web'],
+    [2007, 'Smartphone', 'Internet en el bolsillo.', 'movil']
+  ];
+  let elegida = null;
+  function crearHistoria() {
+    $('linea').innerHTML = HITOS.map(h => `<div class="hueco" data-anio="${h[0]}"><div class="anio">${h[0]}</div></div>`).join('');
+    const orden = HITOS.map((h, i) => i).sort(() => Math.random() - 0.5);
+    $('mazo').innerHTML = orden.map(i => `<div class="carta" data-anio="${HITOS[i][0]}"><span class="ic">${A.dibujo(HITOS[i][3])}</span><b>${HITOS[i][1]}</b>${HITOS[i][2]}</div>`).join('');
+    $('hEstado').textContent = '';
+    document.querySelectorAll('.carta').forEach(prepararCarta);
+    document.querySelectorAll('.hueco, #mazo').forEach(h => h.addEventListener('click', ev => {
+      if (elegida && (ev.target === h || ev.target.classList.contains('anio'))) colocar(elegida, h);
+    }));
+  }
+  function colocar(carta, destino) {
+    if (destino.classList.contains('hueco')) {
+      const otra = destino.querySelector('.carta');
+      if (otra && otra !== carta) $('mazo').appendChild(otra);
+    }
+    destino.appendChild(carta); carta.classList.remove('elegida'); elegida = null;
+    document.querySelectorAll('.hueco').forEach(h => h.classList.remove('bien', 'malh'));
+  }
+  function prepararCarta(c) {
+    c.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (elegida === c) { c.classList.remove('elegida'); elegida = null; return; }
+      document.querySelectorAll('.carta').forEach(x => x.classList.remove('elegida'));
+      if (elegida && c.parentElement.classList.contains('hueco')) { colocar(elegida, c.parentElement); return; }
+      elegida = c; c.classList.add('elegida');
+    });
+    // arrastrar con ratón o dedo
+    c.addEventListener('pointerdown', ev => {
+      const r = c.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top;
+      let movido = false, fantasma = null;
+      const mover = e => {
+        if (!movido && Math.hypot(e.clientX - ev.clientX, e.clientY - ev.clientY) < 6) return;
+        if (!movido) { movido = true; fantasma = c.cloneNode(true); Object.assign(fantasma.style, { position: 'fixed', width: r.width + 'px', pointerEvents: 'none', opacity: .9, zIndex: 9 }); document.body.appendChild(fantasma); }
+        fantasma.style.left = (e.clientX - dx) + 'px'; fantasma.style.top = (e.clientY - dy) + 'px';
+        document.querySelectorAll('.hueco').forEach(h => h.classList.remove('sobre'));
+        const h = document.elementFromPoint(e.clientX, e.clientY)?.closest('.hueco'); if (h) h.classList.add('sobre');
+      };
+      const fin = e => {
+        document.removeEventListener('pointermove', mover); document.removeEventListener('pointerup', fin);
+        document.querySelectorAll('.hueco').forEach(h => h.classList.remove('sobre'));
+        if (!movido) return;
+        fantasma.remove();
+        const dest = document.elementFromPoint(e.clientX, e.clientY)?.closest('.hueco, #mazo');
+        if (dest) colocar(c, dest);
+        c.addEventListener('click', ev2 => ev2.stopImmediatePropagation(), { once: true, capture: true });
+      };
+      document.addEventListener('pointermove', mover); document.addEventListener('pointerup', fin);
+    });
+  }
+  $('hComprobar').onclick = () => {
+    let bien = 0, vacios = 0;
+    document.querySelectorAll('.hueco').forEach(h => {
+      const c = h.querySelector('.carta');
+      h.classList.remove('bien', 'malh');
+      if (!c) { vacios++; return; }
+      if (c.dataset.anio === h.dataset.anio) { bien++; h.classList.add('bien'); } else h.classList.add('malh');
+    });
+    const e = $('hEstado');
+    if (vacios) { e.className = 'estado no'; e.textContent = `Faltan ${vacios} hitos por colocar.`; return; }
+    if (bien === HITOS.length) { e.className = 'estado ok'; e.textContent = '✔ ¡Historia ordenada!'; superar('historia'); }
+    else { e.className = 'estado no'; e.textContent = `${bien} de ${HITOS.length} bien. Los rojos están en otro año.`; }
+  };
+  $('hReiniciar').onclick = crearHistoria;
+
+  // ================================================================ RED
+  const NS = 'http://www.w3.org/2000/svg';
+  const REDES = {
+    central: {
+      nodos: { C: [320, 200], A: [120, 200], B: [520, 200], n1: [200, 70], n2: [320, 50], n3: [440, 70], n4: [200, 330], n5: [320, 350], n6: [440, 330] },
+      aristas: [['C', 'A'], ['C', 'B'], ['C', 'n1'], ['C', 'n2'], ['C', 'n3'], ['C', 'n4'], ['C', 'n5'], ['C', 'n6']]
+    },
+    distribuida: {
+      nodos: { A: [60, 200], B: [580, 200], a: [150, 90], b: [160, 210], c: [150, 320], d: [260, 60], e: [270, 160], f: [255, 260],
+               g: [270, 350], h: [380, 80], i: [370, 190], j: [385, 300], k: [480, 100], l: [490, 210], m: [480, 320] },
+      aristas: [['A', 'a'], ['A', 'b'], ['A', 'c'], ['a', 'b'], ['b', 'c'], ['a', 'd'], ['a', 'e'], ['b', 'e'], ['b', 'f'], ['c', 'f'], ['c', 'g'],
+        ['d', 'e'], ['e', 'f'], ['f', 'g'], ['d', 'h'], ['e', 'i'], ['e', 'h'], ['f', 'i'], ['f', 'j'], ['g', 'j'], ['h', 'i'], ['i', 'j'],
+        ['h', 'k'], ['i', 'l'], ['i', 'k'], ['j', 'l'], ['j', 'm'], ['k', 'l'], ['l', 'm'], ['k', 'B'], ['l', 'B'], ['m', 'B']]
+    }
+  };
+  const RETOS_RED = {
+    r1: { red: 'central', t: 'Reto 1 · Red centralizada', txt: 'Haz clic en los nodos para destruirlos. ¿Cuántos tienes que destruir para que <b>A y B queden incomunicados</b>? Hazlo con el mínimo y pulsa <b>Enviar</b>.' },
+    r2: { red: 'distribuida', t: 'Reto 2 · Red distribuida', txt: 'Destruye <b>3 nodos</b> cualesquiera (ni A ni B) y pulsa <b>Enviar</b>. ¿Sigue llegando el mensaje? Fíjate en el camino de cada paquete.' },
+    r3: { red: 'distribuida', t: 'Reto 3 · Aísla A', txt: 'Ahora al revés: deja A y B incomunicados destruyendo <b>el menor número posible</b> de nodos. Después pulsa <b>Enviar</b>.' }
+  };
+  let reto = 'r1', rotos = new Set(), animando = false;
+  const red = () => REDES[RETOS_RED[reto].red];
+  function vecinos(n, g, sin) {
+    return g.aristas.filter(a => a.includes(n)).map(a => a[0] === n ? a[1] : a[0]).filter(v => !sin.has(v));
+  }
+  function camino(g, sin, azar) {   // BFS con orden de vecinos al azar: cada paquete puede ir por un camino distinto
+    const prev = { A: null }, cola = ['A'];
+    while (cola.length) {
+      const n = cola.shift();
+      if (n === 'B') break;
+      const vs = vecinos(n, g, sin); if (azar) vs.sort(() => Math.random() - 0.5);
+      for (const v of vs) if (!(v in prev)) { prev[v] = n; cola.push(v); }
+    }
+    if (!('B' in prev)) return null;
+    const c = []; for (let n = 'B'; n; n = prev[n]) c.unshift(n); return c;
+  }
+  function corteMinimo(g) {   // menor número de nodos (sin A ni B) que separa A de B, por fuerza bruta
+    const libres = Object.keys(g.nodos).filter(n => n !== 'A' && n !== 'B');
+    for (let k = 1; k <= libres.length; k++) {
+      const comb = (ini, sel) => {
+        if (sel.length === k) return !camino(g, new Set(sel), false);
+        for (let i = ini; i < libres.length; i++) if (comb(i + 1, sel.concat(libres[i]))) return true;
+        return false;
+      };
+      if (comb(0, [])) return k;
+    }
+    return libres.length;
+  }
+  function dibujarRed() {
+    const g = red(), s = $('grafo'); s.innerHTML = '';
+    const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); s.appendChild(e); return e; };
+    for (const [a, b] of g.aristas) {
+      const roto = rotos.has(a) || rotos.has(b);
+      el('line', { x1: g.nodos[a][0], y1: g.nodos[a][1], x2: g.nodos[b][0], y2: g.nodos[b][1], stroke: roto ? '#ECEFF1' : '#90A4AE', 'stroke-width': 3, 'stroke-dasharray': roto ? '4 5' : '' });
+    }
+    for (const [n, [x, y]] of Object.entries(g.nodos)) {
+      const extremo = n === 'A' || n === 'B', roto = rotos.has(n);
+      const grupo = document.createElementNS(NS, 'g'); grupo.setAttribute('class', 'n'); s.appendChild(grupo);
+      const centro = n === 'C', rad = extremo ? 30 : centro ? 30 : 21;
+      const c = document.createElementNS(NS, 'circle');
+      Object.entries({ cx: x, cy: y, r: rad, fill: roto ? '#FFEBEE' : extremo ? '#E3F2FD' : '#FFFFFF',
+        stroke: roto ? '#C62828' : extremo ? '#1E88E5' : (centro ? '#E65100' : '#90A4AE'), 'stroke-width': 3 }).forEach(([k, v]) => c.setAttribute(k, v));
+      grupo.appendChild(c);
+      // el dibujo: ordenador (A y B), central (centro de la red centralizada) o router; si está destruido, una explosión
+      const ancho = extremo ? 46 : centro ? 46 : 32, d = roto ? 'explosion' : extremo ? 'pc' : centro ? 'central' : 'router_red';
+      const ic = document.createElementNS(NS, 'g');
+      ic.setAttribute('transform', `translate(${x - ancho / 2} ${y - ancho * 0.35}) scale(${ancho / 100})`);
+      ic.innerHTML = A.fuente(d); grupo.appendChild(ic);
+      if (extremo || centro) {
+        const t = document.createElementNS(NS, 'text');
+        Object.entries({ x, y: y + rad + 16, 'text-anchor': 'middle', 'font-size': extremo ? 17 : 12.5, 'font-weight': 700, fill: centro ? '#E65100' : '#1565C0' }).forEach(([k, v]) => t.setAttribute(k, v));
+        t.textContent = extremo ? n : 'Centro'; grupo.appendChild(t);
+      }
+      if (!extremo) grupo.addEventListener('click', () => { if (animando) return; rotos.has(n) ? rotos.delete(n) : rotos.add(n); $('rEstado').textContent = ''; dibujarRed(); });
+    }
+    const p = el('text', { x: 14, y: 390, 'font-size': 14, fill: '#546E7A' }); p.textContent = `Nodos destruidos: ${rotos.size}`;
+  }
+  function animar(caminos, alFinal) {
+    animando = true;
+    const g = red(), s = $('grafo'), colores = ['#E65100', '#1E88E5', '#2E7D32'];
+    let vivos = caminos.length;
+    caminos.forEach((c, i) => {
+      const r = document.createElementNS(NS, 'g');   // el paquete: un sobre de color
+      r.innerHTML = `<rect x="-11" y="-8" width="22" height="16" rx="2" fill="${colores[i]}" stroke="#fff" stroke-width="1.5"/><path d="M-11 -7 L0 2 L11 -7" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+      s.appendChild(r);
+      let tramo = 0, t0 = null; const dur = 380;
+      const paso = ts => {
+        if (t0 === null) t0 = ts + i * 160;
+        const f = Math.max(0, (ts - t0) / dur);
+        if (f >= 1) { tramo++; t0 = ts; }
+        if (tramo >= c.length - 1) { r.remove(); if (--vivos === 0) { animando = false; alFinal(); } return; }
+        const [x1, y1] = g.nodos[c[tramo]], [x2, y2] = g.nodos[c[tramo + 1]], k = Math.min(1, f);
+        r.setAttribute('transform', `translate(${x1 + (x2 - x1) * k} ${y1 + (y2 - y1) * k})`);
+        requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    });
+  }
+  function estado(ok, txt) { const e = $('rEstado'); e.className = 'estado ' + (ok ? 'ok' : 'no'); e.textContent = txt; }
+  $('enviar').onclick = () => {
+    if (animando) return;
+    const g = red(), c0 = camino(g, rotos, false);
+    if (!c0) {
+      const min = corteMinimo(g);
+      if (reto === 'r1') {
+        rotos.size === 1 ? (estado(true, '✔ ¡No llega! Bastó con destruir el centro: 1 nodo.'), superar('r1')) : estado(false, `No llega, pero has destruido ${rotos.size}. Se puede con menos.`);
+      } else if (reto === 'r3') {
+        rotos.size === min ? (estado(true, `✔ ¡Aislado con ${min} nodos! Es el mínimo: hay que cortar todas las salidas de A (o de B).`), superar('r3'))
+                           : estado(false, `No llega, pero has destruido ${rotos.size}. Se puede con ${min}.`);
+      } else estado(false, '✘ El mensaje no llega. En este reto tiene que llegar: repara algún nodo.');
+      return;
+    }
+    const caminos = [c0, camino(g, rotos, true), camino(g, rotos, true)];
+    estado(true, 'Enviando 3 paquetes…');
+    animar(caminos, () => {
+      const distintos = new Set(caminos.map(c => c.join())).size;
+      if (reto === 'r2' && rotos.size >= 3) { estado(true, `✔ ¡Llega! Con ${rotos.size} nodos destruidos, los paquetes buscan otro camino (${distintos} caminos distintos).`); superar('r2'); }
+      else if (reto === 'r2') estado(true, `Llega por ${distintos} camino(s). Ahora destruye al menos 3 nodos y vuelve a enviar.`);
+      else if (reto === 'r1') estado(true, 'Llega: todo pasa por el centro. Destruye nodos y vuelve a probar.');
+      else estado(true, `Llega por ${distintos} camino(s). Sigue destruyendo nodos.`);
+    });
+  };
+  $('reparar').onclick = () => { if (!animando) { rotos.clear(); $('rEstado').textContent = ''; dibujarRed(); } };
+  function pintarRetos() {
+    $('retos').innerHTML = Object.keys(RETOS_RED).map(k => `<button data-r="${k}" aria-pressed="${k === reto}" class="${hechos.has(k) ? 'hecho' : ''}">Reto ${k[1]}</button>`).join('');
+    $('retos').querySelectorAll('button').forEach(b => b.onclick = () => { if (!animando) ponerReto(b.dataset.r); });
+  }
+  function ponerReto(k) {
+    reto = k; rotos.clear();
+    $('retoTxt').innerHTML = `<b>${RETOS_RED[k].t}</b><br>${RETOS_RED[k].txt}`; $('rEstado').textContent = '';
+    pintarRetos(); dibujarRed();
+  }
+
+  crearHistoria(); ponerReto('r1'); certificado();
+  // Abrir directamente una pestaña con el enlace (#averias, #red...), como en la presentación de la unidad
+  const tabHash = document.querySelector(`[data-tab="${location.hash.slice(1)}"]`); if (tabHash) tabHash.click();
+})();
+</script>
+</body>
+</html>
