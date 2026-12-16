@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Así viaja un mensaje en paquetes</title>
+<style>
+  :root { --fondo: #FFFDF7; --tarjeta: #FFF8E1; --borde: #FFB300; --texto: #263238; --suave: #546E7A; --ok: #2E7D32; --mal: #C62828; --acento: #E65100; --azul: #1E88E5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  .app { max-width: 1080px; margin: 0 auto; padding: 10px 14px 14px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .barra { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  button { font: inherit; cursor: pointer; border: 2px solid #90A4AE; background: #fff; border-radius: 10px; padding: 6px 12px; font-weight: 700; color: var(--texto); font-size: 14px; }
+  button.principal { background: var(--acento); border-color: var(--acento); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  .pasos { display: flex; gap: 5px; margin-left: auto; }
+  .pasos span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #B0BEC5; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #90A4AE; background: #fff; }
+  .pasos span.hecho { border-color: var(--ok); color: var(--ok); }
+  .pasos span.actual { border-color: var(--acento); background: var(--acento); color: #fff; }
+  .bloque { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 9px 12px; font-size: 16px; line-height: 1.4; min-height: 3.2em; }
+  #escena { display: block; width: 100%; height: auto; margin-top: 8px; background: #fff; border: 2px solid #ECEFF1; border-radius: 12px; }
+  /* A pantalla completa (presentación): que quepa entera en la ventana */
+  body.pantalla .app { max-width: none; height: 100vh; display: flex; flex-direction: column; padding: 12px 22px; }
+  body.pantalla h1 { font-size: 26px; }
+  body.pantalla .bloque { font-size: 20px; }
+  body.pantalla button { font-size: 17px; }
+  body.pantalla #escena { flex: 1; min-height: 0; }
+  text { font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>📦 Así viaja un mensaje en paquetes</h1>
+  <div class="barra">
+    <button id="todo" class="principal">▶ Ver animación</button>
+    <button id="paso">Siguiente paso ⏭</button>
+    <button id="reiniciar">↺ Empezar de nuevo</button>
+    <div class="pasos" id="pasos" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+  </div>
+  <div class="bloque" id="texto" role="status" aria-live="polite"></div>
+  <svg id="escena" viewBox="0 0 760 470" role="img" aria-label="Animación: un mensaje se parte en paquetes que viajan por caminos distintos y se juntan al llegar"></svg>
+</div>
+<script src="aparatos.js"></script>
+<script>
+(function () {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg', A = window.APARATOS, $ = id => document.getElementById(id);
+  if (location.hash === '#pantalla') document.body.classList.add('pantalla');
+  const s = $('escena');
+
+  // La red: la misma red distribuida de «Rompe la red», ensanchada para dejar arriba sitio a los mensajes
+  const BASE = { A: [60, 200], B: [580, 200], a: [150, 90], b: [160, 210], c: [150, 320], d: [260, 60], e: [270, 160], f: [255, 260],
+    g: [270, 350], h: [380, 80], i: [370, 190], j: [385, 300], k: [480, 100], l: [490, 210], m: [480, 320] };
+  const N = {}; for (const [k, [x, y]] of Object.entries(BASE)) N[k] = [80 + (x - 60) * 600 / 520, 150 + (y - 60) * 290 / 290];
+  const ARISTAS = [['A', 'a'], ['A', 'b'], ['A', 'c'], ['a', 'b'], ['b', 'c'], ['a', 'd'], ['a', 'e'], ['b', 'e'], ['b', 'f'], ['c', 'f'], ['c', 'g'],
+    ['d', 'e'], ['e', 'f'], ['f', 'g'], ['d', 'h'], ['e', 'i'], ['e', 'h'], ['f', 'i'], ['f', 'j'], ['g', 'j'], ['h', 'i'], ['i', 'j'],
+    ['h', 'k'], ['i', 'l'], ['i', 'k'], ['j', 'l'], ['j', 'm'], ['k', 'l'], ['l', 'm'], ['k', 'B'], ['l', 'B'], ['m', 'B']];
+
+  const MENSAJE = '¿QUEDAMOS A LAS 5 EN EL PARQUE?';
+  const TROZOS = ['¿QUEDAMOS', 'A LAS 5', 'EN EL', 'PARQUE?'];
+  const COLORES = ['#E65100', '#1E88E5', '#2E7D32', '#8E24AA'];
+  // Caminos de cada paquete. El 4 iba por j, pero j se avería y sigue por f. Salen en orden 1, 2, 3, 4 y llegan 2, 3, 1, 4.
+  const CAMINOS = [['A', 'a', 'd', 'e', 'i', 'h', 'k', 'B'], ['A', 'b', 'e', 'i', 'l', 'B'], ['A', 'a', 'd', 'h', 'k', 'B'], ['A', 'c', 'g', 'f', 'i', 'l', 'm', 'B']];
+  const AVERIA = { paquete: 3, en: 'g', roto: 'j' };
+  const TRAMO = 520, SALIDA = 420;            // ms por tramo y separación entre salidas
+  const FILA_Y = 62, filaX = i => 75 + i * 112, BANDEJA_X = i => 345 + i * 110;
+
+  const TEXTOS = [
+    'Pulsa <b>▶ Ver animación</b> para verla entera o <b>Siguiente paso</b> para ir poco a poco.',
+    '<b>1 · El mensaje.</b> Ana escribe a Luis desde su móvil. Para viajar por Internet, el mensaje no va entero…',
+    '<b>2 · Se parte en paquetes.</b> Cada paquete lleva un <b>trozo</b> del mensaje, su <b>número</b> y la <b>dirección</b> de Luis, como un sobre.',
+    '<b>3 · Cada paquete viaja por su cuenta.</b> Los routers los mandan por el camino que esté libre: cada uno puede ir por uno distinto.',
+    '<b>4 · Se ordenan y se juntan.</b> El portátil de Luis coloca los paquetes por su número y junta los trozos. ¡Mensaje completo!'
+  ];
+
+  let paso = 0, gen = 0, ocupado = false, paquetes = [], llegadas = [], capas = {};
+  const CANCELADO = {};
+
+  // ---------- utilidades ----------
+  function el(tag, at, padre) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in at) e.setAttribute(k, at[k]);
+    (padre || s).appendChild(e); return e;
+  }
+  function texto(txt, at, padre) { const t = el('text', at, padre); t.textContent = txt; return t; }
+  const vivo = g => { if (g !== gen) throw CANCELADO; };
+  function espera(ms, g) { return new Promise((ok, no) => setTimeout(() => (g === gen ? ok() : no(CANCELADO)), ms)); }
+  function anima(ms, g, fn) {
+    return new Promise((ok, no) => {
+      let t0 = null;
+      const f = ts => {
+        if (g !== gen) return no(CANCELADO);
+        if (t0 === null) t0 = ts;
+        const k = Math.min(1, (ts - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        fn(e, k);
+        k < 1 ? requestAnimationFrame(f) : ok();
+      };
+      requestAnimationFrame(f);
+    });
+  }
+  const pon = (p, x, y, esc) => { p.x = x; p.y = y; p.esc = esc; p.g.setAttribute('transform', `translate(${x} ${y}) scale(${esc})`); };
+
+  // ---------- escena ----------
+  function dibujar() {
+    s.innerHTML = '';
+    texto('Ana', { x: 18, y: 24, 'font-size': 15, 'font-weight': 700, fill: '#1565C0' });
+    texto('Luis', { x: 742, y: 24, 'font-size': 15, 'font-weight': 700, fill: '#1565C0', 'text-anchor': 'end' });
+    el('line', { x1: 10, y1: 118, x2: 750, y2: 118, stroke: '#ECEFF1', 'stroke-width': 2 });
+    texto('Internet: una red de routers', { x: 14, y: 462, 'font-size': 13, fill: '#90A4AE' });
+    capas.lineas = el('g', {});
+    for (const [a, b] of ARISTAS) el('line', { x1: N[a][0], y1: N[a][1], x2: N[b][0], y2: N[b][1], stroke: '#CFD8DC', 'stroke-width': 3 }, capas.lineas);
+    capas.rastros = el('g', {});
+    capas.nodos = el('g', {});
+    for (const [n, [x, y]] of Object.entries(N)) {
+      const extremo = n === 'A' || n === 'B', g = el('g', { id: 'n-' + n }, capas.nodos);
+      el('circle', { cx: x, cy: y, r: extremo ? 36 : 20, fill: extremo ? '#E3F2FD' : '#fff', stroke: extremo ? '#1E88E5' : '#90A4AE', 'stroke-width': 3 }, g);
+      const ancho = extremo ? 62 : 32, ic = el('g', { transform: `translate(${x - ancho / 2} ${y - ancho * 0.35}) scale(${ancho / 100})` }, g);
+      ic.innerHTML = A.fuente(n === 'A' ? 'movil' : n === 'B' ? 'portatil' : 'router_red');
+      if (extremo) texto(n === 'A' ? 'Ana' : 'Luis', { x, y: y + 54, 'font-size': 16, 'font-weight': 700, fill: '#1565C0', 'text-anchor': 'middle' }, g);
+    }
+    capas.arriba = el('g', {});
+    capas.paquetes = el('g', {});
+  }
+  function bocadillo(x, y, w, color, txt, padre) {
+    const g = el('g', { transform: `translate(${x} ${y})` }, padre);
+    el('rect', { x: 0, y: 0, width: w, height: 46, rx: 12, fill: '#fff', stroke: color, 'stroke-width': 3 }, g);
+    texto(txt, { x: w / 2, y: 30, 'font-size': 19, 'font-weight': 700, fill: '#263238', 'text-anchor': 'middle' }, g);
+    return g;
+  }
+  function crearPaquete(i) {
+    const g = el('g', {}, capas.paquetes), c = COLORES[i];
+    el('rect', { x: -50, y: -24, width: 100, height: 48, rx: 6, fill: c, stroke: '#fff', 'stroke-width': 2 }, g);
+    el('path', { d: 'M-50 -22 L0 2 L50 -22', fill: 'none', stroke: '#fff', 'stroke-width': 1.6, opacity: .55 }, g);
+    texto(TROZOS[i], { x: 0, y: 16, 'font-size': 15, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, g);
+    el('circle', { cx: -46, cy: -22, r: 13, fill: '#fff', stroke: c, 'stroke-width': 2.5 }, g);
+    texto(String(i + 1), { x: -46, y: -16.5, 'font-size': 15, 'font-weight': 700, fill: c, 'text-anchor': 'middle' }, g);
+    texto('→ Luis', { x: 47, y: -10, 'font-size': 9.5, 'font-weight': 700, fill: '#fff', 'text-anchor': 'end', opacity: .9 }, g);
+    return { i, g, x: 0, y: 0, esc: 1 };
+  }
+
+  // ---------- pasos ----------
+  async function paso1(g) {
+    const b = bocadillo(30, 36, 370, '#1E88E5', MENSAJE, capas.arriba); b.id = 'msg';
+    b.setAttribute('opacity', 0);
+    await anima(500, g, e => b.setAttribute('opacity', e));
+  }
+  async function paso2(g) {
+    const b = document.getElementById('msg');
+    paquetes = TROZOS.map((_, i) => crearPaquete(i));
+    // los trozos salen del bocadillo y se separan
+    paquetes.forEach(p => { pon(p, 215, FILA_Y, .4); p.g.setAttribute('opacity', 0); });
+    await anima(500, g, e => b.setAttribute('opacity', 1 - e));
+    b.remove();
+    await anima(900, g, e => paquetes.forEach(p => { pon(p, 215 + (filaX(p.i) - 215) * e, FILA_Y, .4 + .6 * e); p.g.setAttribute('opacity', Math.min(1, e * 2)); }));
+  }
+  async function recorrer(p, g) {
+    const c = CAMINOS[p.i], color = COLORES[p.i], off = (p.i - 1.5) * 3.2;
+    await espera(p.i * SALIDA, g);
+    // del renglón de arriba al móvil de Ana
+    const x0 = p.x, y0 = p.y;
+    await anima(600, g, e => pon(p, x0 + (N.A[0] - x0) * e, y0 + (N.A[1] - y0) * e, 1 - .5 * e));
+    for (let t = 0; t < c.length - 1; t++) {
+      const [x1, y1] = N[c[t]], [x2, y2] = N[c[t + 1]];
+      if (p.i === AVERIA.paquete && c[t] === AVERIA.en) await averia(p, g);
+      const rastro = el('line', { x1: x1 + off, y1: y1 + off, x2: x1 + off, y2: y1 + off, stroke: color, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: .55 }, capas.rastros);
+      await anima(TRAMO, g, (e, k) => {
+        pon(p, x1 + (x2 - x1) * k, y1 + (y2 - y1) * k, .5);
+        rastro.setAttribute('x2', x1 + (x2 - x1) * k + off); rastro.setAttribute('y2', y1 + (y2 - y1) * k + off);
+      });
+    }
+    // llega: sube a la bandeja de Luis, en el orden de llegada
+    const hueco = llegadas.push(p.i) - 1;
+    const xa = p.x, ya = p.y;
+    await anima(650, g, e => pon(p, xa + (BANDEJA_X(hueco) - xa) * e, ya + (FILA_Y - ya) * e, .5 + .5 * e));
+  }
+  async function averia(p, g) {
+    const [x, y] = N[AVERIA.roto], nodo = document.getElementById('n-' + AVERIA.roto);
+    nodo.querySelector('circle').setAttribute('fill', '#FFEBEE'); nodo.querySelector('circle').setAttribute('stroke', '#C62828');
+    const ic = nodo.querySelector('g'); ic.innerHTML = A.fuente('explosion');
+    ic.setAttribute('transform', `translate(${x - 24} ${y - 17}) scale(.48)`);
+    capas.lineas.querySelectorAll('line').forEach(l => {
+      const toca = [[l.getAttribute('x1'), l.getAttribute('y1')], [l.getAttribute('x2'), l.getAttribute('y2')]].some(([a, b]) => Math.abs(a - x) < 1 && Math.abs(b - y) < 1);
+      if (toca) { l.setAttribute('stroke', '#FFCDD2'); l.setAttribute('stroke-dasharray', '5 6'); }
+    });
+    const aviso = texto('¡Avería!', { x, y: y + 38, 'font-size': 15, 'font-weight': 700, fill: '#C62828', 'text-anchor': 'middle' }, capas.arriba);
+    $('texto').innerHTML = TEXTOS[3] + '<br>💥 <b>¡Se ha averiado un router!</b> El paquete 4 no se pierde: busca <b>otro camino</b>.';
+    const duda = texto('↺', { x: p.x + 20, y: p.y - 16, 'font-size': 22, 'font-weight': 700, fill: '#C62828' }, capas.arriba);
+    await espera(1300, g);
+    duda.remove(); aviso.setAttribute('opacity', .6);
+  }
+  async function paso3(g) {
+    llegadas = [];
+    await Promise.all(paquetes.map(p => recorrer(p, g)));
+    vivo(g);
+    $('texto').innerHTML = TEXTOS[3] + `<br>📬 Han llegado <b>desordenados</b>: ${llegadas.map(i => i + 1).join(', ')}. ¿Cómo sabe Luis el orden? Por el <b>número</b> de cada paquete.`;
+  }
+  async function paso4(g) {
+    // 1) se ordenan por su número
+    const desde = paquetes.map(p => p.x);
+    await anima(900, g, e => paquetes.forEach(p => pon(p, desde[p.i] + (BANDEJA_X(p.i) - desde[p.i]) * e, FILA_Y + Math.sin(e * Math.PI) * (p.i % 2 ? 26 : -26) * (desde[p.i] !== BANDEJA_X(p.i)), 1)));
+    await espera(500, g);
+    // 2) se juntan en el mensaje completo
+    const cx = (BANDEJA_X(0) + BANDEJA_X(3)) / 2, ini = paquetes.map(p => p.x);
+    await anima(700, g, e => paquetes.forEach(p => { pon(p, ini[p.i] + (cx - ini[p.i]) * e, FILA_Y, 1 - .4 * e); p.g.setAttribute('opacity', 1 - e); }));
+    const b = bocadillo(355, 36, 375, '#2E7D32', MENSAJE, capas.arriba);
+    b.setAttribute('opacity', 0);
+    texto('✔ completo', { x: 375, y: 106, 'font-size': 13, 'font-weight': 700, fill: '#2E7D32', 'text-anchor': 'end' }, b);
+    await anima(500, g, e => b.setAttribute('opacity', e));
+  }
+  const PASOS = [paso1, paso2, paso3, paso4];
+
+  // ---------- control ----------
+  function marcar() {
+    [...$('pasos').children].forEach((d, i) => { d.className = i < paso ? 'hecho' : ''; if (ocupado && i === paso - 1) d.className = 'actual'; });
+    $('paso').disabled = ocupado || paso >= PASOS.length;
+    $('todo').disabled = ocupado;
+    $('todo').textContent = paso >= PASOS.length ? '▶ Ver otra vez' : '▶ Ver animación';
+  }
+  async function siguiente() {
+    const g = gen;
+    paso++; ocupado = true; marcar();
+    $('texto').innerHTML = TEXTOS[paso];
+    await PASOS[paso - 1](g);
+    ocupado = false; marcar();
+  }
+  function reiniciar() {
+    gen++; paso = 0; ocupado = false; paquetes = []; llegadas = [];
+    dibujar(); $('texto').innerHTML = TEXTOS[0]; marcar();
+  }
+  const seguro = f => () => f().catch(e => { if (e !== CANCELADO) throw e; });
+  $('paso').onclick = seguro(siguiente);
+  $('reiniciar').onclick = reiniciar;
+  $('todo').onclick = seguro(async () => {
+    if (paso >= PASOS.length || paso > 0) reiniciar();
+    const g = gen;
+    while (paso < PASOS.length) {
+      await siguiente(); vivo(g);
+      if (paso < PASOS.length) await espera(paso === 3 ? 3200 : 1700, g);
+    }
+  });
+  reiniciar();
+})();
+</script>
+</body>
+</html>
