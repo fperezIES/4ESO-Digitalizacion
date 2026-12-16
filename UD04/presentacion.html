@@ -53,6 +53,7 @@
 .reveal img, .reveal .fig { margin: 0 auto; display: block; }
 .reveal .fig { max-height: 500px; max-width: 100%; width: auto; }
 .reveal .fig.alta { max-height: 560px; }
+.reveal iframe.video { display: block; margin: .3em auto 0; width: 896px; height: 504px; border: 0; border-radius: 12px; }
 .reveal .pie { text-align: center; font-size: .6em; color: var(--suave); margin-top: .3em; }
 .centro { text-align: center; }
 
@@ -223,17 +224,35 @@ kbd { background: #fff; border: 1px solid #B0BEC5; border-bottom-width: 3px; bor
 </section>
 
 <section>
-  <h2>1969: «LO»</h2>
-  <div class="rejilla c2" style="align-items:center">
+  <h2>Vídeo: así viajan los paquetes</h2>
+  <iframe class="video" data-subtitulos="es" src="https://www.youtube.com/embed/AYdF7b3nMto?enablejsapi=1&amp;cc_load_policy=1&amp;cc_lang_pref=es&amp;hl=es" title="Vídeo: así viajan los paquetes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p class="creditos centro">En inglés, con subtítulos en castellano. Habla Vint Cerf, uno de los creadores de Internet. Vídeo: Code.org</p>
+</section>
+
+<section>
+  <h2>1969: nace ARPANET</h2>
+  <div class="rejilla c2" style="grid-template-columns:3fr 2fr; align-items:center">
     <div>
-      <img class="fig" style="max-height:300px; border-radius:10px" src="img/fotos/arpanet-1969.jpg" alt="Boceto de ARPANET con 4 nodos">
+      <img class="fig" style="max-height:500px; border-radius:10px" src="img/fotos/arpanet-1969.jpg" alt="Boceto de ARPANET con 4 nodos">
       <p class="creditos centro">ARPANET en diciembre de 1969. DARPA, dominio público</p>
     </div>
     <div>
-      <p><b>ARPANET</b> une 4 universidades. El primer mensaje iba a ser <b>LOGIN</b>…</p>
+      <p><b>ARPANET</b> une <b>4 universidades</b> de Estados Unidos.</p>
+      <div class="caja info"><p>Es la «abuela» de Internet. En el dibujo, cada <b>círculo</b> es una universidad (UCLA, SRI, UCSB, Utah) y cada <b>cuadrado</b>, su ordenador.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>1969: «LO»</h2>
+  <div class="rejilla c2" style="grid-template-columns:2fr 3fr; align-items:center">
+    <div>
+      <p>El primer mensaje iba a ser <b>LOGIN</b>…</p>
       <div class="caja fragment"><p>…pero el sistema se colgó en la «G». Solo llegó <b>«LO»</b>. 😅</p></div>
-      <img class="fig fragment" style="max-height:200px; border-radius:10px" src="img/fotos/imp-log.jpg" alt="Registro del primer mensaje">
-      <p class="creditos centro fragment">Cuaderno de UCLA: «Talked to SRI host to host». Foto: Andrew Adams, CC BY-SA 2.0</p>
+    </div>
+    <div class="fragment">
+      <img class="fig" style="max-height:500px; border-radius:10px" src="img/fotos/imp-log.jpg" alt="Registro del primer mensaje">
+      <p class="creditos centro">Cuaderno de UCLA: «Talked to SRI host to host». Foto: Andrew Adams, CC BY-SA 2.0</p>
     </div>
   </div>
 </section>
@@ -350,6 +369,12 @@ kbd { background: #fff; border: 1px solid #B0BEC5; border-bottom-width: 3px; bor
   </div>
   <div class="caja fragment"><p>Si se corta un cable, ¿qué hacen los paquetes? (Piensa en la sesión 1.)</p></div>
   <p class="centro fragment"><span class="respuesta">Buscan otro camino: llegan, pero con más retraso</span></p>
+</section>
+
+<section>
+  <h2>Vídeo: ¿y si se corta un cable?</h2>
+  <iframe class="video" data-subtitulos="es" src="https://www.youtube.com/embed/IiccMHqXxVo?enablejsapi=1&amp;cc_load_policy=1&amp;cc_lang_pref=es&amp;hl=es" title="Vídeo: ¿y si se corta un cable?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p class="creditos centro">En inglés, con subtítulos en castellano (traducción automática de YouTube). Vídeo: Cleo Abram</p>
 </section>
 
 <section>
@@ -706,6 +731,7 @@ kbd { background: #fff; border: 1px solid #B0BEC5; border-bottom-width: 3px; bor
 <script src="../reveal/dist/reveal.js"></script>
 <script src="../reveal/plugin/notes/notes.js"></script>
 <script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../js/youtube-subtitulos.js"></script>
 <script>
 Reveal.initialize({
   width: 1280,
